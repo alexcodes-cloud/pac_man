@@ -10,6 +10,7 @@
   },
   "levels": [
     {
+      "level_name": 1,
       "width": 21,
       "height": 21,
       "seed": 42,
@@ -17,6 +18,7 @@
       "pacgums": 42
     },
     {
+      "level_name": 2,
       "width": 25,
       "height": 25,
       "seed": -1,
@@ -24,6 +26,7 @@
       "pacgums": 80
     },
     {
+		"level_name": 3,
       "width": 31,
       "height": 31,
       "seed": -1,
