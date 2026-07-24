@@ -1,0 +1,34 @@
+{
+  "highscore_filename": "highscores.json",
+  "player": {
+    "hearts": 3
+  },
+  "score": {
+    "pacgum": 10,
+    "super_pacgum": 50,
+    "ghost": 200
+  },
+  "levels": [
+    {
+      "width": 21,
+      "height": 21,
+      "seed": 42,
+      "time_limit": 90,
+      "pacgums": 42
+    },
+    {
+      "width": 25,
+      "height": 25,
+      "seed": -1,
+      "time_limit": 120,
+      "pacgums": 80
+    },
+    {
+      "width": 31,
+      "height": 31,
+      "seed": -1,
+      "time_limit": 150,
+      "pacgums": 130
+    }
+  ]
+}
