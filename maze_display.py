@@ -5,16 +5,17 @@ from mazegenerator import MazeGenerator
 class MazeWindow(arcade.Window):
     def __init__(self):
 
+        super().__init__(
+            title="Maze", resizable=True
+        )
         self.background_color = arcade.color.BLACK
-        self.CELL_SIZE = 32
         self.WALL_THICKNESS = 3
         self.WALL_COLOR = arcade.color.CYAN
-        self.MAZE_WIDTH = 20
-        self.MAZE_HEIGHT = 20
+        self.MAZE_WIDTH = 30
+        self.MAZE_HEIGHT = 15
+        self.CELL_SIZE = min(self.width / self.MAZE_WIDTH, self.height - 300 / self.MAZE_HEIGHT)
         self.WINDOW_WIDTH = self.MAZE_WIDTH * self.CELL_SIZE
-        self.WINDOW_HEIGHT =self.MAZE_HEIGHT * self.CELL_SIZE
-
-        super().__init__(self.WINDOW_WIDTH, self.WINDOW_HEIGHT, "Maze", resizable=True)
+        self.WINDOW_HEIGHT = self.MAZE_HEIGHT * self.CELL_SIZE
 
         maze_gen = MazeGenerator(
             size=(self.MAZE_WIDTH, self.MAZE_HEIGHT)
@@ -29,10 +30,14 @@ class MazeWindow(arcade.Window):
         for row in range(self.MAZE_HEIGHT):
 
             for col in range(self.MAZE_WIDTH):
+
                 cell = self.maze[row][col]
 
-                x = col * self.CELL_SIZE
-                y = self.WINDOW_HEIGHT - (row + 1) * self.CELL_SIZE
+                offset_x = (self.width - self.WINDOW_WIDTH) / 2
+                offset_y = (self.height - self.WINDOW_HEIGHT) / 2
+
+                x = offset_x + col * self.CELL_SIZE
+                y = offset_y + self.WINDOW_HEIGHT - (row + 1) * self.CELL_SIZE
 
                 if cell & 1:  # North
                     arcade.draw_line(
