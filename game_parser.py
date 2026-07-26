@@ -68,14 +68,14 @@ class Parse:
         if len(levels) == 0:
             raise ParseError("'levels' cannot be empty")
 
-        level_keys = [
-            "level_name",
-            "width",
-            "height",
-            "seed",
-            "time_limit",
-            "pacgums"
-        ]
+        level_keys = {
+            "level_name": 1,
+            "width": 40,
+            "height": 40,
+            "seed": 42, # (-1 random)
+            "time_limit": 90,
+            "pacgums": 30 #        (width * hight) - 4
+        }
 
         for i, level in enumerate(levels, start=1):
             if not isinstance(level, dict):
@@ -111,6 +111,6 @@ class Parse:
 
 if __name__ == "__main__":
     try:
-        data = Parse.parse_config_file("game_config.json")
+        data = Parse.parse_config_file("./json_data/game_config.json")
     except ParseError as msg:
         print(msg)
