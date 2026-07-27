@@ -72,6 +72,10 @@ class MazeWindow(arcade.View):
                         self.WALL_COLOR, self.WALL_THICKNESS
                     )
 
+    def on_key_press(self, key, modifiers):
+        if key == arcade.key.ESCAPE or key == arcade.key.M:
+            self.window.show_view(self.window.menu)
+
 
 def main():
     view = arcade.Window()
