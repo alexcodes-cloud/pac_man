@@ -3,9 +3,9 @@ import arcade
 class HighScoresView(arcade.View):
 
     SCORES = [
-        ("Yassine", 9800),
+        ("Yassine", -9800),
         ("Brahim", 7500),
-        ("yel-azim", 6200),
+        ("yel-azim", -6200),
         ("blidriss", 4100)
     ]
 
@@ -24,6 +24,12 @@ class HighScoresView(arcade.View):
             (255, 220, 0), font_size=28,
             anchor_x="center", anchor_y="center", bold=True,
         )
+
+        # DIR RA SWAB W SORTIHOM GBILA :(
+
+        self.SCORES = sorted(
+            self.SCORES, key=lambda t: t[1], reverse=True
+            )
 
         for i, (name, score) in enumerate(self.SCORES):
             color = (0, 220, 255) if i == 0 else (255, 255, 255)
