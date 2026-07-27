@@ -1,20 +1,34 @@
 import arcade
 from game_menu import StartView
-
-CELL_SIZE = 32
-WIDTH = 20 * CELL_SIZE
-HEIGHT = 20 * CELL_SIZE
+from game_leaderboard import HighScoresView
+from maze_display import MazeWindow
+from game_parser import Parse, ParseError
 
 class main_window(arcade.Window):
-    pass
+    def __init__(self):
+        super().__init__(center_window=True)
+
+        self.parsed_data = Parse()
+        """
+            Need Data from parser i think i should get it here
+            if it valid or raise an error if something can't skipp it :)
+        """
+
+        self.menu = StartView()
+        self.game = None
+        self.board = HighScoresView()
+
+        self.show_view(self.menu)
+
+    def create_new_game(self):
+        self.game = MazeWindow()
+        self.show_view(self.game)
+
 
 
 def main():
-    window = arcade.Window(WIDTH, HEIGHT, "Maze", resizable=True)
-    window.background_color = arcade.color.BLACK
-    window.show_view(StartView())
+    window = main_window()
     window.run()
-
 
 if __name__ == "__main__":
     main()

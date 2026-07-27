@@ -168,8 +168,10 @@ class StartView(arcade.View):
                 self._show_high_scores()
 
     def _start_game(self):
-        from maze_display import MazeWindow
-        self.window.show_view(MazeWindow())
+        if not self.window.game:
+            self.window.create_new_game()
+        else:
+            self.window.show_view(self.game)
 
     def _show_high_scores(self):
-        self.window.show_view(HighScoresView())
+        self.window.show_view(self.window.board)
