@@ -7,6 +7,10 @@ class ParseError(Exception):
 
 class Parse:
     @staticmethod
+    def ParseWarn(msg: str):
+        print(f"[Parse Warning]: {msg}")
+
+    @staticmethod
     def parse_config_file(file_name: str):
         try:
             with open(file_name) as file:
@@ -17,94 +21,89 @@ class Parse:
             raise ParseError(
                 f"Invalid JSON: {e.msg} (line {e.lineno}, column {e.colno})"
             )
-        required_keys = [
-            "highscore_filename",
-            "player",
-            "score",
-            "levels"
-        ]
-        for key in required_keys:
-            if key not in json_data:
-                raise ParseError(
-                    f"Missing required key: '{key}'"
-                )
+
+        player_defaults = {"hearts": 3}
+        if ("player" not in json_data or
+                not isinstance(json_data["player"], dict)):
+            Parse.ParseWarn("'player' must be a dict. Using defaults.")
+            json_data["player"] = player_defaults.copy()
+
         player = json_data["player"]
-        if not isinstance(player, dict):
-            raise ParseError("'player' must be a dict")
-
-        if "hearts" not in player:
-            raise ParseError(
-                "Missing required key: 'hearts' inside the player dict"
+        if (not isinstance(player.get("hearts"), int) or
+                player.get("hearts", 0) <= 0):
+            Parse.ParseWarn(
+                f"player 'hearts' must be an int > 0. "
+                f"Using default: {player_defaults['hearts']}"
             )
+            player["hearts"] = player_defaults["hearts"]
 
-        if not isinstance(player["hearts"], int):
-            raise ParseError("player 'hearts' must be an integer")
-
-        if player["hearts"] <= 0:
-            raise ParseError("player 'hearts' must be > 0")
-
+        score_defaults = {
+            "pacgum": 10,
+            "super_pacgum": 50,
+            "ghost": 200
+        }
+        if ("score" not in json_data or
+                not isinstance(json_data["score"], dict)):
+            Parse.ParseWarn("'score' must be a dict. Using defaults.")
+            json_data["score"] = score_defaults.copy()
         score = json_data["score"]
-        if not isinstance(score, dict):
-            raise ParseError("'score' must be a dict")
 
-        score_keys = [
-            "pacgum",
-            "super_pacgum",
-            "ghost"
-        ]
-
-        for key in score_keys:
-            if key not in score:
-                raise ParseError(f"Missing required key: inside score '{key}'")
-            if not isinstance(score[key], int):
-                raise ParseError(f"score {key} must be an integer")
-            if score[key] <= 0:
-                raise ParseError(f"score {key} must be > 0")
-
-        levels = json_data["levels"]
-        if not isinstance(levels, list):
-            raise ParseError("'levels' must be a list of dict items")
-
-        if len(levels) == 0:
-            raise ParseError("'levels' cannot be empty")
+        for key, default_val in score_defaults.items():
+            if not isinstance(score.get(key), int) or score.get(key, 0) <= 0:
+                Parse.ParseWarn(
+                    f"score '{key}' must be an int > 0. "
+                    f"Using default: {default_val}"
+                )
+                score[key] = default_val
 
         level_keys = {
             "level_name": 1,
             "width": 40,
             "height": 40,
-            "seed": 42, # (-1 random)
+            "seed": 42,
             "time_limit": 90,
-            "pacgums": 30 #        (width * hight) - 4
+            "pacgums": 30
         }
+        if ("levels" not in json_data or
+                not isinstance(json_data["levels"], list) or
+                len(json_data["levels"]) == 0):
+            Parse.ParseWarn(
+                "'levels' must be a non-empty list. Using defaults."
+            )
+            json_data["levels"] = [level_keys.copy()]
+        levels = json_data["levels"]
 
         for i, level in enumerate(levels, start=1):
             if not isinstance(level, dict):
-                raise ParseError(f"Level {i} must be a dict")
+                Parse.ParseWarn(
+                    f"Level {i} must be a dict. Replacing with defaults."
+                )
+                levels[i - 1] = level_keys.copy()
+                continue
 
-            for key in level_keys:
+            for key, default_val in level_keys.items():
                 if key not in level:
-                    raise ParseError(
-                        f"Missing required key {key} in level {i}"
+                    Parse.ParseWarn(
+                        f"Level {i}: missing '{key}'. "
+                        f"Using default: '{default_val}'"
                     )
+                    level[key] = default_val
+                    continue
 
-            if not isinstance(level["level_name"], int):
-                raise ParseError(f"Level {i}: 'level_name' must be an integer")
-
-            if level["level_name"] <= 0:
-                raise ParseError(f"Level {i}: 'level_name' must be > 0")
-
-            for key in ("width", "height", "time_limit", "pacgums"):
                 if not isinstance(level[key], int):
-                    raise ParseError(
-                        f"Level {i}: '{key}' must be an integer"
+                    Parse.ParseWarn(
+                        f"Level {i}: '{key}' must be an int. "
+                        f"Using default: '{default_val}'"
                     )
-                if level[key] <= 0:
-                    raise ParseError(
-                        f"Level {i}: 'key' must be > 0"
-                    )
+                    level[key] = default_val
+                    continue
 
-            if not isinstance(level["seed"], int):
-                raise ParseError(f"Level {i}: 'seed' must be an integer")
+                if key != "seed" and level[key] <= 0:
+                    Parse.ParseWarn(
+                        f"Level {i}: '{key}' must be > 0. "
+                        f"Using default: '{default_val}'"
+                    )
+                    level[key] = default_val
 
         return json_data
 

@@ -9,7 +9,11 @@ class MazeWindow(arcade.View):
         self.background_color = arcade.color.BLACK
         self.TOP_MARGIN = 80
         self.BOTTOM_MARGIN = 80
-        self.available_height = self.height - self.TOP_MARGIN - self.BOTTOM_MARGIN
+        self.available_height = (
+            self.height
+            - self.TOP_MARGIN
+            - self.BOTTOM_MARGIN
+        )
         self.WALL_THICKNESS = 6
         self.WALL_COLOR = arcade.color.CYAN
         self.MAZE_WIDTH = 30
@@ -54,8 +58,8 @@ class MazeWindow(arcade.View):
                         self.WALL_THICKNESS
                     )
                 if cell & 2:  # East
-                    arcade.draw_line(x + self.CELL_SIZE,
-                        y,
+                    arcade.draw_line(
+                        x + self.CELL_SIZE, y,
                         x + self.CELL_SIZE,
                         y + self.CELL_SIZE,
                         self.WALL_COLOR,
