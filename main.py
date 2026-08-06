@@ -25,10 +25,6 @@ class main_window(arcade.Window):
         self.show_view(self.game)
 
 
-
-def main():
+if __name__ == "__main__":
     window = main_window()
     window.run()
-
-if __name__ == "__main__":
-    main()

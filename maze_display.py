@@ -32,9 +32,11 @@ class MazeWindow(arcade.View):
     def on_draw(self):
 
         self.clear()
+        self.draw_maze()
 
+    def draw_maze(self):
         for row in range(self.MAZE_HEIGHT):
-
+        
             for col in range(self.MAZE_WIDTH):
 
                 cell = self.maze[row][col]
