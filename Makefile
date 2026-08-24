@@ -1,5 +1,5 @@
 run:
-	python3 main.py
+	python3 -m src
 
 maze:
 	python3 maze_display.py
