@@ -57,7 +57,7 @@ class Parse:
                 score[key] = default_val
 
         level_keys = {
-            "level_name": 1,
+            "level": 1,
             "width": 40,
             "height": 40,
             "seed": 42,
@@ -90,6 +90,16 @@ class Parse:
                     level[key] = default_val
                     continue
 
+<<<<<<< HEAD:src/game_parser.py
+            if not isinstance(level["level"], int):
+                raise ParseError(f"Level {i}: 'level' must be an integer")
+
+            if level["level"] <= 0:
+                raise ParseError(f"Level {i}: 'level_' must be > 0")
+
+            for key in ("width", "height", "time_limit", "pacgums"):
+=======
+>>>>>>> 642e770fb7b874bd4e1e85042735d393d188fb3e:game_parser.py
                 if not isinstance(level[key], int):
                     Parse.ParseWarn(
                         f"Level {i}: '{key}' must be an int. "
