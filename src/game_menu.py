@@ -1,5 +1,5 @@
 import arcade
-from game_leaderboard import HighScoresView
+from .game_leaderboard import HighScoresView
 
 
 class StartView(arcade.View):
@@ -171,7 +171,7 @@ class StartView(arcade.View):
         if not self.window.game:
             self.window.create_new_game()
         else:
-            self.window.show_view(self.game)
+            self.window.show_view(self.window.game)
 
     def _show_high_scores(self):
         self.window.show_view(self.window.board)

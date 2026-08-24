@@ -69,7 +69,7 @@ class Parse:
             raise ParseError("'levels' cannot be empty")
 
         level_keys = {
-            "level_name": 1,
+            "level": 1,
             "width": 40,
             "height": 40,
             "seed": 42, # (-1 random)
@@ -87,11 +87,11 @@ class Parse:
                         f"Missing required key {key} in level {i}"
                     )
 
-            if not isinstance(level["level_name"], int):
-                raise ParseError(f"Level {i}: 'level_name' must be an integer")
+            if not isinstance(level["level"], int):
+                raise ParseError(f"Level {i}: 'level' must be an integer")
 
-            if level["level_name"] <= 0:
-                raise ParseError(f"Level {i}: 'level_name' must be > 0")
+            if level["level"] <= 0:
+                raise ParseError(f"Level {i}: 'level_' must be > 0")
 
             for key in ("width", "height", "time_limit", "pacgums"):
                 if not isinstance(level[key], int):
