@@ -1,5 +1,6 @@
 import arcade
 
+
 class HighScoresView(arcade.View):
 
     SCORES = [

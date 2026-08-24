@@ -4,7 +4,6 @@ run:
 maze:
 	python3 maze_display.py
 
-# ADD This two if you want to run them speratly (see how in the maze file cs there a views now ;) .)
 menu:
 	python3 game_menu.py
 
@@ -15,3 +14,14 @@ leaderboard:
 install:
 	pip install mazegenerator-00001-py3-none-any.whl
 	unzip -l mazegenerator-00001-py3-none-any.whl
+
+clean:
+	rm -rf __pycache__
+
+lint:
+	flake8 .
+	mypy . --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs
+
+lint-strict:
+	 flake8 .
+	 mypy . --strict

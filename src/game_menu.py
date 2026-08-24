@@ -1,5 +1,8 @@
 import arcade
+<<<<<<< HEAD:src/game_menu.py
 from .game_leaderboard import HighScoresView
+=======
+>>>>>>> 642e770fb7b874bd4e1e85042735d393d188fb3e:game_menu.py
 
 
 class StartView(arcade.View):
@@ -29,13 +32,25 @@ class StartView(arcade.View):
         self.text_blink = True
         self.text_blink_timer = 0.0
 
-        self.logo = arcade.load_texture("./menu_pics/pacman_logo.png")
-        self.normal_pacman = arcade.load_texture("./menu_pics/pacman_normal.png")
-        self.reversed_pacman = arcade.load_texture("./menu_pics/pacman_reversed.png")
-        self.coin = arcade.load_texture("./menu_pics/coin.png")
+        self.logo = arcade.load_texture(
+            "./menu_pics/pacman_logo.png"
+        )
+        self.normal_pacman = arcade.load_texture(
+            "./menu_pics/pacman_normal.png"
+        )
+        self.reversed_pacman = arcade.load_texture(
+            "./menu_pics/pacman_reversed.png"
+        )
+        self.coin = arcade.load_texture(
+            "./menu_pics/coin.png"
+        )
 
     def on_update(self, delta_time):
-        self.pacman_offset += self.pacman_speed * self.pacman_direction * delta_time
+        self.pacman_offset += (
+            self.pacman_speed
+            * self.pacman_direction
+            * delta_time
+        )
         if self.pacman_offset >= 8:
             self.pacman_offset = 8
             self.pacman_direction = -1
@@ -43,7 +58,11 @@ class StartView(arcade.View):
             self.pacman_offset = -8
             self.pacman_direction = 1
 
-        self.logo_scale += self.logo_scale_speed * self.logo_scale_direction * delta_time
+        self.logo_scale += (
+            self.logo_scale_speed
+            * self.logo_scale_direction
+            * delta_time
+        )
         if self.logo_scale >= 0.58:
             self.logo_scale = 0.58
             self.logo_scale_direction = -1
@@ -59,7 +78,11 @@ class StartView(arcade.View):
             self.coin_width = 70
             self.coin_direction = -1
 
-        self.border_width += self.border_speed * self.border_direction * delta_time
+        self.border_width += (
+            self.border_speed
+            * self.border_direction
+            * delta_time
+        )
         if self.border_width >= 5:
             self.border_width = 5
             self.border_direction = -1
@@ -124,7 +147,9 @@ class StartView(arcade.View):
 
         # highscore button
         hs_btn_color = (255, 220, 0) if self.hovered_hs else (20, 20, 60)
-        arcade.draw_rect_filled(arcade.XYWH(cx, cy - 160, 450, 54), hs_btn_color)
+        arcade.draw_rect_filled(
+            arcade.XYWH(cx, cy - 160, 450, 54), hs_btn_color
+        )
         arcade.draw_rect_outline(
             arcade.XYWH(cx, cy - 160, 450, 54),
             (0, 220, 255), int(self.border_width),
