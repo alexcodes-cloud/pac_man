@@ -1,8 +1,5 @@
 import arcade
-<<<<<<< HEAD:src/game_menu.py
 from .game_leaderboard import HighScoresView
-=======
->>>>>>> 642e770fb7b874bd4e1e85042735d393d188fb3e:game_menu.py
 
 
 class StartView(arcade.View):
