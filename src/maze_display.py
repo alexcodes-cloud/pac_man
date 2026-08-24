@@ -39,7 +39,6 @@ class MazeWindow(arcade.View):
         self.clear()
         self.draw_maze()
 
-<<<<<<< HEAD:src/maze_display.py
         self.draw_maze()
         self.draw_pacman()
 
@@ -65,9 +64,6 @@ class MazeWindow(arcade.View):
             )
         )
 
-
-=======
->>>>>>> 642e770fb7b874bd4e1e85042735d393d188fb3e:maze_display.py
     def draw_maze(self):
         for row in range(self.MAZE_HEIGHT):
         
