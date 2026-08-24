@@ -16,22 +16,6 @@
       "seed": 42,
       "time_limit": 90,
       "pacgums": 42
-    },
-    {
-      "level": 2,
-      "width": 25,
-      "height": 25,
-      "seed": -1,
-      "time_limit": 120,
-      "pacgums": 80
-    },
-    {
-      "level": 3,
-      "width": 31,
-      "height": 31,
-      "seed": -1,
-      "time_limit": 150,
-      "pacgums": 130
     }
   ]
 }

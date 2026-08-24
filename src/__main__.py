@@ -3,6 +3,7 @@ from .game_menu import StartView
 from .game_leaderboard import HighScoresView
 from .maze_display import MazeWindow
 from .game_parser import Parse, ParseError
+from .pac_man import PacMan
 
 class main_window(arcade.Window):
     def __init__(self):
@@ -19,11 +20,16 @@ class main_window(arcade.Window):
         self.menu = StartView()
         self.game = None
         self.board = HighScoresView()
+        self.pac_man = None
 
         self.show_view(self.menu)
 
     def create_new_game(self):
-        self.game = MazeWindow()
+        self.pac_man = PacMan(
+            3, 10, 10, 10, 0, 0
+        )
+        
+        self.game = MazeWindow(self.pac_man)
         self.show_view(self.game)
 
 
