@@ -1,17 +1,9 @@
 import arcade
-<<<<<<< HEAD:src/__main__.py
 from .game_menu import StartView
 from .game_leaderboard import HighScoresView
 from .maze_display import MazeWindow
 from .game_parser import Parse, ParseError
 from .pac_man import PacMan
-=======
-from game_menu import StartView
-from game_leaderboard import HighScoresView
-from maze_display import MazeWindow
-from game_parser import Parse
-
->>>>>>> 642e770fb7b874bd4e1e85042735d393d188fb3e:main.py
 
 class main_window(arcade.Window):
     def __init__(self):
