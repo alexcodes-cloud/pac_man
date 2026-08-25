@@ -1,6 +1,12 @@
 import arcade
 from mazegenerator import MazeGenerator
+from enum import Enum
 
+class Directions(Enum):
+    UP = 1
+    DOWN = 4
+    LEFT = 8
+    RIGHT = 2
 
 class MazeWindow(arcade.View):
     def __init__(self, pac_man=None):
@@ -110,13 +116,48 @@ class MazeWindow(arcade.View):
 
         if key==arcade.key.UP:
             self.pac_man.image = self.pac_man.up
+            if self.border_check(self.pac_man.x, self.pac_man.y - 1) and\
+                self.wall_check(Directions.UP):
+                self.pac_man.y -= 1
+
         elif key==arcade.key.DOWN:
             self.pac_man.image = self.pac_man.down
+            if self.border_check(self.pac_man.x, self.pac_man.y + 1) and\
+                self.wall_check(Directions.DOWN):
+                self.pac_man.y += 1
+
         elif key==arcade.key.RIGHT:
             self.pac_man.image = self.pac_man.right
-            self.pac_man.x += 1
+            if self.border_check(self.pac_man.x + 1, self.pac_man.y) and\
+                self.wall_check(Directions.RIGHT):
+                self.pac_man.x += 1
         elif key==arcade.key.LEFT:
             self.pac_man.image = self.pac_man.left
+            if self.border_check(self.pac_man.x - 1, self.pac_man.y) and\
+                self.wall_check(Directions.LEFT):
+                self.pac_man.x -= 1
+    def border_check(self, x, y):
+        if 0 <= x < self.MAZE_WIDTH and\
+            0 <= y < self.MAZE_HEIGHT:
+            return True
+        return False
+
+    def wall_check(self, direction: str):
+        if direction == Directions.RIGHT:
+            if not self.maze[self.pac_man.y][self.pac_man.x] & 2:
+                return True
+        elif direction == Directions.LEFT:
+            if not self.maze[self.pac_man.y][self.pac_man.x] & 8:
+                return True
+        elif direction == Directions.UP:
+            if not self.maze[self.pac_man.y][self.pac_man.x] & 1:
+                return True
+        elif direction == Directions.DOWN:
+            if not self.maze[self.pac_man.y][self.pac_man.x] & 4:
+                return True
+
+        return False
+
 
 def main():
     view = arcade.Window()
