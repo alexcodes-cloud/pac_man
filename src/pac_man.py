@@ -17,10 +17,10 @@ class PacMan:
         self.hearts = hearts
 
         # texture
-        self.texture = arcade.load_texture("/home/blidriss/Desktop/pac_man/gif/pac.gif")
-        self.left = arcade.load_texture("/home/blidriss/Desktop/pac_man/gif/left.gif")
-        self.right = arcade.load_texture("/home/blidriss/Desktop/pac_man/gif/right.gif")
-        self.up = arcade.load_texture("/home/blidriss/Desktop/pac_man/gif/up.gif")
-        self.down = arcade.load_texture("/home/blidriss/Desktop/pac_man/gif/down.gif")
+        self.texture = arcade.load_texture("./gif/pac.gif")
+        self.left = arcade.load_texture("./gif/left.gif")
+        self.right = arcade.load_texture("./gif/right.gif")
+        self.up = arcade.load_texture("./gif/up.gif")
+        self.down = arcade.load_texture("./gif/down.gif")
         self.image = self.texture
 
