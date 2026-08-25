@@ -155,7 +155,6 @@ class MazeWindow(arcade.View):
         elif direction == Directions.DOWN:
             if not self.maze[self.pac_man.y][self.pac_man.x] & 4:
                 return True
-
         return False
 
 
