@@ -137,12 +137,27 @@ class MazeWindow(arcade.View):
                 self.wall_check(Directions.LEFT):
                 self.pac_man.x -= 1
     def border_check(self, x, y):
+        """
+            Use it to check if you out of the border (out of maze range)
+        """
         if 0 <= x < self.MAZE_WIDTH and\
             0 <= y < self.MAZE_HEIGHT:
             return True
         return False
 
     def wall_check(self, direction: str):
+        """
+            Take the direction where you want to move and check if the wall open or not 
+            by binary check
+            ex:
+            direction == Left == West == (1,0,0,0)
+            maze[self.pac_man.y][self.pac_man.x] & 8 ==>  (8 == 0b1000)
+            
+            if it open well get 0 else 1
+            because 1000 & 1000 == 1 ||| 0000 & 1000 == 0
+
+            i do my best to explain hhhh sry if it not clear, (delete the explain whene done with it)
+        """
         if direction == Directions.RIGHT:
             if not self.maze[self.pac_man.y][self.pac_man.x] & 2:
                 return True
