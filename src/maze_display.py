@@ -116,34 +116,22 @@ class MazeWindow(arcade.View):
 
         if key==arcade.key.UP:
             self.pac_man.image = self.pac_man.up
-            if self.border_check(self.pac_man.x, self.pac_man.y - 1) and\
-                self.wall_check(Directions.UP):
+            if self.wall_check(Directions.UP):
                 self.pac_man.y -= 1
 
         elif key==arcade.key.DOWN:
             self.pac_man.image = self.pac_man.down
-            if self.border_check(self.pac_man.x, self.pac_man.y + 1) and\
-                self.wall_check(Directions.DOWN):
+            if self.wall_check(Directions.DOWN):
                 self.pac_man.y += 1
 
         elif key==arcade.key.RIGHT:
             self.pac_man.image = self.pac_man.right
-            if self.border_check(self.pac_man.x + 1, self.pac_man.y) and\
-                self.wall_check(Directions.RIGHT):
+            if self.wall_check(Directions.RIGHT):
                 self.pac_man.x += 1
         elif key==arcade.key.LEFT:
             self.pac_man.image = self.pac_man.left
-            if self.border_check(self.pac_man.x - 1, self.pac_man.y) and\
-                self.wall_check(Directions.LEFT):
+            if self.wall_check(Directions.LEFT):
                 self.pac_man.x -= 1
-    def border_check(self, x, y):
-        """
-            Use it to check if you out of the border (out of maze range)
-        """
-        if 0 <= x < self.MAZE_WIDTH and\
-            0 <= y < self.MAZE_HEIGHT:
-            return True
-        return False
 
     def wall_check(self, direction: str):
         """
@@ -159,16 +147,20 @@ class MazeWindow(arcade.View):
             i do my best to explain hhhh sry if it not clear, (delete the explain whene done with it)
         """
         if direction == Directions.RIGHT:
-            if not self.maze[self.pac_man.y][self.pac_man.x] & 2:
+            if 0 <= self.pac_man.x + 1 < self.MAZE_WIDTH and\
+                not self.maze[self.pac_man.y][self.pac_man.x] & 2:
                 return True
         elif direction == Directions.LEFT:
-            if not self.maze[self.pac_man.y][self.pac_man.x] & 8:
+            if 0 <= self.pac_man.x - 1 < self.MAZE_WIDTH and\
+                not self.maze[self.pac_man.y][self.pac_man.x] & 8:
                 return True
         elif direction == Directions.UP:
-            if not self.maze[self.pac_man.y][self.pac_man.x] & 1:
+            if 0 <= self.pac_man.y - 1 < self.MAZE_WIDTH and\
+                not self.maze[self.pac_man.y][self.pac_man.x] & 1:
                 return True
         elif direction == Directions.DOWN:
-            if not self.maze[self.pac_man.y][self.pac_man.x] & 4:
+            if 0 <= self.pac_man.y + 1 < self.MAZE_WIDTH and\
+                not self.maze[self.pac_man.y][self.pac_man.x] & 4:
                 return True
         return False
 
