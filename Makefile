@@ -17,6 +17,7 @@ install:
 clean:
 	rm -rf __pycache__
 	rm -rf src/__pycache__
+	rm -rf .mypy_cache
 
 lint:
 	flake8 .

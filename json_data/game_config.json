@@ -11,8 +11,8 @@
   "levels": [
     {
       "level": 1,
-      "width": 21,
-      "height": 21,
+      "width": 30,
+      "height": 15,
       "seed": 42,
       "time_limit": 90,
       "pacgums": 42

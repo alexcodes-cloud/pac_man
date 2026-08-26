@@ -10,8 +10,8 @@ class Directions(Enum):
     RIGHT = 2
 
 
-class MazeWindow(arcade.View):
-    def __init__(self, pac_man=None):
+class MazeView(arcade.View):
+    def __init__(self, pac_man, w, h):
 
         super().__init__()
         self.background_color = arcade.color.BLACK
@@ -24,8 +24,8 @@ class MazeWindow(arcade.View):
         )
         self.WALL_THICKNESS = 6
         self.WALL_COLOR = arcade.color.CYAN
-        self.MAZE_WIDTH = 30
-        self.MAZE_HEIGHT = 15
+        self.MAZE_WIDTH = w
+        self.MAZE_HEIGHT = h
 
         self.CELL_SIZE = min(
             self.width / self.MAZE_WIDTH,

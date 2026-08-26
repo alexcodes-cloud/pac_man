@@ -1,7 +1,7 @@
 import arcade
 from .game_menu import StartView
 from .game_leaderboard import HighScoresView
-from .maze_display import MazeWindow
+from .maze_display import MazeView
 from .game_parser import Parse
 from .pac_man import PacMan
 
@@ -12,12 +12,6 @@ class main_window(arcade.Window):
 
         self.parsed_data = Parse().parse_config_file(
             "./json_data/game_config.json")
-        """
-            work with it as a normal dict, everything is good in that parser,
-            'till now :)', it will raise an error only in the case of the json
-            is not valid in the file or the file is not found so start linking
-            the parser data to the views
-        """
 
         print(self.parsed_data)
 
@@ -29,11 +23,14 @@ class main_window(arcade.Window):
         self.show_view(self.menu)
 
     def create_new_game(self) -> None:
+        w = self.parsed_data["levels"][0].get("width")
+        h = self.parsed_data["levels"][0].get("height")
+
         self.pac_man = PacMan(
-            3, 10, 10, 10, 0, 0
+            3, 10, 10, 10, (w // 2) -1, h // 2
         )
 
-        self.game = MazeWindow(self.pac_man)
+        self.game = MazeView(self.pac_man, w, h)
         self.show_view(self.game)
 
 
