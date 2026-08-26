@@ -1,5 +1,4 @@
 import arcade
-from .game_leaderboard import HighScoresView
 
 
 class StartView(arcade.View):

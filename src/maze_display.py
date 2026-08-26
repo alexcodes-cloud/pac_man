@@ -2,11 +2,13 @@ import arcade
 from mazegenerator import MazeGenerator
 from enum import Enum
 
+
 class Directions(Enum):
     UP = 1
     DOWN = 4
     LEFT = 8
     RIGHT = 2
+
 
 class MazeWindow(arcade.View):
     def __init__(self, pac_man=None):
@@ -72,7 +74,6 @@ class MazeWindow(arcade.View):
 
     def draw_maze(self):
         for row in range(self.MAZE_HEIGHT):
-        
             for col in range(self.MAZE_WIDTH):
 
                 cell = self.maze[row][col]
@@ -114,53 +115,46 @@ class MazeWindow(arcade.View):
         if key == arcade.key.ESCAPE or key == arcade.key.M:
             self.window.show_view(self.window.menu)
 
-        if key==arcade.key.UP:
+        if key == arcade.key.UP:
             self.pac_man.image = self.pac_man.up
             if self.wall_check(Directions.UP):
                 self.pac_man.y -= 1
 
-        elif key==arcade.key.DOWN:
+        elif key == arcade.key.DOWN:
             self.pac_man.image = self.pac_man.down
             if self.wall_check(Directions.DOWN):
                 self.pac_man.y += 1
 
-        elif key==arcade.key.RIGHT:
+        elif key == arcade.key.RIGHT:
             self.pac_man.image = self.pac_man.right
             if self.wall_check(Directions.RIGHT):
                 self.pac_man.x += 1
-        elif key==arcade.key.LEFT:
+
+        elif key == arcade.key.LEFT:
             self.pac_man.image = self.pac_man.left
             if self.wall_check(Directions.LEFT):
                 self.pac_man.x -= 1
 
     def wall_check(self, direction: str):
         """
-            Take the direction where you want to move and check if the wall open or not 
-            by binary check
-            ex:
-            direction == Left == West == (1,0,0,0)
-            maze[self.pac_man.y][self.pac_man.x] & 8 ==>  (8 == 0b1000)
-            
-            if it open well get 0 else 1
-            because 1000 & 1000 == 1 ||| 0000 & 1000 == 0
-
-            i do my best to explain hhhh sry if it not clear, (delete the explain whene done with it)
+            Take the direction where you want to move and check
+            if the wall open or not by binary check
         """
         if direction == Directions.RIGHT:
             if 0 <= self.pac_man.x + 1 < self.MAZE_WIDTH and\
-                not self.maze[self.pac_man.y][self.pac_man.x] & 2:
+                    not self.maze[self.pac_man.y][self.pac_man.x] & 2:
                 return True
         elif direction == Directions.LEFT:
             if 0 <= self.pac_man.x - 1 < self.MAZE_WIDTH and\
-                not self.maze[self.pac_man.y][self.pac_man.x] & 8:
+                    not self.maze[self.pac_man.y][self.pac_man.x] & 8:
                 return True
         elif direction == Directions.UP:
             if 0 <= self.pac_man.y - 1 < self.MAZE_WIDTH and\
-                not self.maze[self.pac_man.y][self.pac_man.x] & 1:
+                    not self.maze[self.pac_man.y][self.pac_man.x] & 1:
                 return True
         elif direction == Directions.DOWN:
             if 0 <= self.pac_man.y + 1 < self.MAZE_WIDTH and\
-                not self.maze[self.pac_man.y][self.pac_man.x] & 4:
+                    not self.maze[self.pac_man.y][self.pac_man.x] & 4:
                 return True
         return False
 

@@ -2,14 +2,16 @@ import arcade
 from .game_menu import StartView
 from .game_leaderboard import HighScoresView
 from .maze_display import MazeWindow
-from .game_parser import Parse, ParseError
+from .game_parser import Parse
 from .pac_man import PacMan
 
+
 class main_window(arcade.Window):
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__(center_window=True)
 
-        self.parsed_data = Parse().parse_config_file("./json_data/game_config.json")
+        self.parsed_data = Parse().parse_config_file(
+            "./json_data/game_config.json")
         """
             work with it as a normal dict, everything is good in that parser,
             'till now :)', it will raise an error only in the case of the json
@@ -20,17 +22,17 @@ class main_window(arcade.Window):
         print(self.parsed_data)
 
         self.menu = StartView()
-        self.game = None
+        self.game: None | arcade.View = None
         self.board = HighScoresView()
         self.pac_man = None
 
         self.show_view(self.menu)
 
-    def create_new_game(self):
+    def create_new_game(self) -> None:
         self.pac_man = PacMan(
             3, 10, 10, 10, 0, 0
         )
-        
+
         self.game = MazeWindow(self.pac_man)
         self.show_view(self.game)
 

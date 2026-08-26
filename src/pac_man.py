@@ -1,9 +1,15 @@
 import arcade
 
+
 class PacMan:
     def __init__(
-            self, hearts, pacgum, super_pacgum, ghost, x=0, y=0
-        ):
+            self, hearts: int,
+            pacgum: int,
+            super_pacgum: int,
+            ghost: int,
+            x: int = 0, y: int = 0
+            ) -> None:
+
         # Position
         self.x = x
         self.y = y
@@ -23,4 +29,3 @@ class PacMan:
         self.up = arcade.load_texture("./gif/up.gif")
         self.down = arcade.load_texture("./gif/down.gif")
         self.image = self.texture
-
