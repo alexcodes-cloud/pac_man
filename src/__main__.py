@@ -25,12 +25,13 @@ class main_window(arcade.Window):
     def create_new_game(self) -> None:
         w = self.parsed_data["levels"][0].get("width")
         h = self.parsed_data["levels"][0].get("height")
+        pacgums_num = self.parsed_data["levels"][0].get("pacgums")
 
         self.pac_man = PacMan(
-            3, 10, 10, 10, (w // 2) -1, h // 2
+            3, 10, 10, 10, (w // 2) - 1, h // 2
         )
 
-        self.game = MazeView(self.pac_man, w, h)
+        self.game = MazeView(self.pac_man, w, h, pacgums_num)
         self.show_view(self.game)
 
 

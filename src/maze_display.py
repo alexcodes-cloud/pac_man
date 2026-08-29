@@ -11,7 +11,7 @@ class Directions(Enum):
 
 
 class MazeView(arcade.View):
-    def __init__(self, pac_man, w, h):
+    def __init__(self, pac_man, w, h, pacgums_num):
 
         super().__init__()
         self.background_color = arcade.color.BLACK
@@ -26,6 +26,7 @@ class MazeView(arcade.View):
         self.WALL_COLOR = arcade.color.CYAN
         self.MAZE_WIDTH = w
         self.MAZE_HEIGHT = h
+        self.pacgums_num = pacgums_num
 
         self.CELL_SIZE = min(
             self.width / self.MAZE_WIDTH,
@@ -41,6 +42,14 @@ class MazeView(arcade.View):
 
         self.maze = maze_gen.maze
         self.pac_man = pac_man
+
+        self.pacgums = set()
+
+        for row in range(self.MAZE_HEIGHT):
+            for col in range(self.MAZE_WIDTH):
+                if len(self.pacgums) >= self.pacgums_num:
+                    break
+                self.pacgums.add((col, row))
 
     def on_draw(self):
 
@@ -84,6 +93,17 @@ class MazeView(arcade.View):
                 x = offset_x + col * self.CELL_SIZE
                 y = offset_y + self.maze_h - (row + 1) * self.CELL_SIZE
 
+                center_x = x + self.CELL_SIZE / 2
+                center_y = y + self.CELL_SIZE / 2
+
+                if (col, row) in self.pacgums:
+                    arcade.draw_circle_filled(
+                        center_x,
+                        center_y,
+                        self.CELL_SIZE * 0.08,
+                        arcade.color.YELLOW
+                    )
+
                 if cell & 1:  # North
                     arcade.draw_line(
                         x, y + self.CELL_SIZE,
@@ -119,21 +139,33 @@ class MazeView(arcade.View):
             self.pac_man.image = self.pac_man.up
             if self.wall_check(Directions.UP):
                 self.pac_man.y -= 1
+                self.pacgums.discard(
+                    (self.pac_man.x, self.pac_man.y)
+                )
 
         elif key == arcade.key.DOWN:
             self.pac_man.image = self.pac_man.down
             if self.wall_check(Directions.DOWN):
                 self.pac_man.y += 1
+                self.pacgums.discard(
+                    (self.pac_man.x, self.pac_man.y)
+                )
 
         elif key == arcade.key.RIGHT:
             self.pac_man.image = self.pac_man.right
             if self.wall_check(Directions.RIGHT):
                 self.pac_man.x += 1
+                self.pacgums.discard(
+                    (self.pac_man.x, self.pac_man.y)
+                )
 
         elif key == arcade.key.LEFT:
             self.pac_man.image = self.pac_man.left
             if self.wall_check(Directions.LEFT):
                 self.pac_man.x -= 1
+                self.pacgums.discard(
+                    (self.pac_man.x, self.pac_man.y)
+                )
 
     def wall_check(self, direction: str):
         """
