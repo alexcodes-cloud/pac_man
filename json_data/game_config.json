@@ -11,7 +11,7 @@
   "levels": [
     {
       "level": 1,
-      "width": 30,
+      "width": 20,
       "height": 20,
       "seed": 42,
       "time_limit": 90,

@@ -1,6 +1,7 @@
 import arcade
 from mazegenerator import MazeGenerator
 from enum import Enum
+from .pac_man import PacMan
 
 
 class Directions(Enum):
@@ -11,21 +12,24 @@ class Directions(Enum):
 
 
 class MazeView(arcade.View):
-    def __init__(self, pac_man, w, h, pacgums_num):
+    def __init__(
+            self,
+            pac_man: PacMan,
+            width: int,
+            height: int,
+            pacgums_num: int
+            ) -> None:
 
         super().__init__()
-        self.background_color = arcade.color.BLACK
-        self.TOP_MARGIN = 80
-        self.BOTTOM_MARGIN = 80
-        self.available_height = (
-            self.height
-            - self.TOP_MARGIN
-            - self.BOTTOM_MARGIN
-        )
-        self.WALL_THICKNESS = 6
         self.WALL_COLOR = arcade.color.CYAN
-        self.MAZE_WIDTH = w
-        self.MAZE_HEIGHT = h
+        self.background_color = arcade.color.BLACK
+        self.MARGIN = 120
+        self.WALL_THICKNESS = 8
+        self.MAZE_WIDTH = width
+        self.MAZE_HEIGHT = height
+        
+        self.available_height = self.height - self.MARGIN
+
         self.pacgums_num = pacgums_num
 
         self.CELL_SIZE = min(
@@ -55,8 +59,6 @@ class MazeView(arcade.View):
 
         self.clear()
         self.draw_maze()
-
-        self.draw_maze()
         self.draw_pacman()
 
     def draw_pacman(self):
@@ -82,13 +84,14 @@ class MazeView(arcade.View):
         )
 
     def draw_maze(self):
+        offset_x = (self.width - self.maze_w) / 2
+        offset_y = (self.height - self.maze_h) / 2
+        
         for row in range(self.MAZE_HEIGHT):
             for col in range(self.MAZE_WIDTH):
 
                 cell = self.maze[row][col]
 
-                offset_x = (self.width - self.maze_w) / 2
-                offset_y = (self.height - self.maze_h) / 2
 
                 x = offset_x + col * self.CELL_SIZE
                 y = offset_y + self.maze_h - (row + 1) * self.CELL_SIZE
@@ -132,10 +135,12 @@ class MazeView(arcade.View):
                     )
 
     def on_key_press(self, key, modifiers):
-        if key == arcade.key.ESCAPE or key == arcade.key.M:
+        if key == arcade.key.ESCAPE or\
+              key == arcade.key.M:
             self.window.show_view(self.window.menu)
 
-        if key == arcade.key.UP:
+        if key == arcade.key.UP or\
+              key == arcade.key.W:
             self.pac_man.image = self.pac_man.up
             if self.wall_check(Directions.UP):
                 self.pac_man.y -= 1
@@ -143,7 +148,8 @@ class MazeView(arcade.View):
                     (self.pac_man.x, self.pac_man.y)
                 )
 
-        elif key == arcade.key.DOWN:
+        elif key == arcade.key.DOWN or\
+              key == arcade.key.S:
             self.pac_man.image = self.pac_man.down
             if self.wall_check(Directions.DOWN):
                 self.pac_man.y += 1
@@ -151,7 +157,8 @@ class MazeView(arcade.View):
                     (self.pac_man.x, self.pac_man.y)
                 )
 
-        elif key == arcade.key.RIGHT:
+        elif key == arcade.key.RIGHT or\
+              key == arcade.key.D:
             self.pac_man.image = self.pac_man.right
             if self.wall_check(Directions.RIGHT):
                 self.pac_man.x += 1
@@ -159,7 +166,8 @@ class MazeView(arcade.View):
                     (self.pac_man.x, self.pac_man.y)
                 )
 
-        elif key == arcade.key.LEFT:
+        elif key == arcade.key.LEFT or\
+              key == arcade.key.A:
             self.pac_man.image = self.pac_man.left
             if self.wall_check(Directions.LEFT):
                 self.pac_man.x -= 1
