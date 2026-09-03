@@ -50,5 +50,5 @@ class HighScoresView(arcade.View):
 
     def on_key_press(self, key, modifiers):
         if key in (arcade.key.ESCAPE, arcade.key.BACKSPACE):
-            from .game_menu import StartView
+            from game_menu import StartView
             self.window.show_view(StartView())

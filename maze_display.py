@@ -1,7 +1,6 @@
 import arcade
 from mazegenerator import MazeGenerator
 from enum import Enum
-from .pac_man import PacMan
 
 
 class Directions(Enum):
@@ -14,7 +13,7 @@ class Directions(Enum):
 class MazeView(arcade.View):
     def __init__(
             self,
-            pac_man: PacMan,
+            pac_man,
             width: int,
             height: int,
             pacgums_num: int
