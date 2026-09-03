@@ -1,5 +1,6 @@
 run:
-	python3 -m src
+	python3 pac_man.py game_config.json
+
 maze:
 	python3 maze_display.py
 
@@ -16,7 +17,6 @@ install:
 
 clean:
 	rm -rf __pycache__
-	rm -rf src/__pycache__
 	rm -rf .mypy_cache
 
 lint:
@@ -24,5 +24,5 @@ lint:
 	mypy . --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs
 
 lint-strict:
-	 flake8 src/
-	 mypy src/ --strict
+	 flake8
+	 mypy --strict
