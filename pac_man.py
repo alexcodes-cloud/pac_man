@@ -1,17 +1,18 @@
 import arcade
-from .game_menu import StartView
-from .game_leaderboard import HighScoresView
-from .maze_display import MazeView
-from .game_parser import Parse
-from .pac_man import PacMan
-
+from game_menu import StartView
+from game_leaderboard import HighScoresView
+from maze_display import MazeView
+from game_parser import Parse
+from player import PacMan
+import sys
 
 class main_window(arcade.Window):
     def __init__(self) -> None:
         super().__init__(center_window=True)
 
         self.parsed_data = Parse().parse_config_file(
-            "./json_data/game_config.json")
+            sys.argv[1]
+        )
 
         print(self.parsed_data)
 
