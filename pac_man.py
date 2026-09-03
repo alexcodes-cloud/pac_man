@@ -13,7 +13,6 @@ class main_window(arcade.Window):
         self.parsed_data = Parse().parse_config_file(
             sys.argv[1]
         )
-
         print(self.parsed_data)
 
         self.menu = StartView()
