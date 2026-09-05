@@ -1,4 +1,5 @@
 import arcade
+import random
 from mazegenerator import MazeGenerator
 from enum import Enum
 
@@ -26,7 +27,7 @@ class MazeView(arcade.View):
         self.WALL_THICKNESS = 8
         self.MAZE_WIDTH = width
         self.MAZE_HEIGHT = height
-        
+
         self.available_height = self.height - self.MARGIN
 
         self.pacgums_num = pacgums_num
@@ -46,13 +47,14 @@ class MazeView(arcade.View):
         self.maze = maze_gen.maze
         self.pac_man = pac_man
 
-        self.pacgums = set()
-
+        data = []
         for row in range(self.MAZE_HEIGHT):
             for col in range(self.MAZE_WIDTH):
-                if len(self.pacgums) >= self.pacgums_num:
-                    break
-                self.pacgums.add((col, row))
+                if self.maze[row][col] != 15:
+                    data.append((col, row))
+        self.pacgums = random.sample(data, self.pacgums_num)
+
+        self.pacgums_eaten = 0
 
     def on_draw(self):
 
@@ -138,41 +140,38 @@ class MazeView(arcade.View):
               key == arcade.key.M:
             self.window.show_view(self.window.menu)
 
-        if key == arcade.key.UP or\
-              key == arcade.key.W:
+        if key == arcade.key.UP or \
+                key == arcade.key.W:
             self.pac_man.image = self.pac_man.up
             if self.wall_check(Directions.UP):
                 self.pac_man.y -= 1
-                self.pacgums.discard(
-                    (self.pac_man.x, self.pac_man.y)
-                )
 
         elif key == arcade.key.DOWN or\
-              key == arcade.key.S:
+                key == arcade.key.S:
             self.pac_man.image = self.pac_man.down
             if self.wall_check(Directions.DOWN):
                 self.pac_man.y += 1
-                self.pacgums.discard(
-                    (self.pac_man.x, self.pac_man.y)
-                )
 
         elif key == arcade.key.RIGHT or\
-              key == arcade.key.D:
+                key == arcade.key.D:
             self.pac_man.image = self.pac_man.right
             if self.wall_check(Directions.RIGHT):
                 self.pac_man.x += 1
-                self.pacgums.discard(
-                    (self.pac_man.x, self.pac_man.y)
-                )
 
         elif key == arcade.key.LEFT or\
-              key == arcade.key.A:
+                key == arcade.key.A:
             self.pac_man.image = self.pac_man.left
             if self.wall_check(Directions.LEFT):
                 self.pac_man.x -= 1
-                self.pacgums.discard(
-                    (self.pac_man.x, self.pac_man.y)
-                )
+
+        pos = (self.pac_man.x, self.pac_man.y)
+        if pos in self.pacgums:
+            self.pacgums.remove(pos)
+            self.pacgums_eaten += 1
+
+            if self.pacgums_eaten == self.pacgums_num:
+                arcade.exit()
+                print("\033[32mYou've completed the game successfully !\033[0m")
 
     def wall_check(self, direction: str):
         """
