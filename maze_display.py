@@ -43,7 +43,7 @@ class MazeView(arcade.View):
         maze_gen = MazeGenerator(
             size=(self.MAZE_WIDTH, self.MAZE_HEIGHT)
         )
-
+        print(maze_gen)
         self.maze = maze_gen.maze
         self.pac_man = pac_man
 
@@ -52,6 +52,7 @@ class MazeView(arcade.View):
             for col in range(self.MAZE_WIDTH):
                 if self.maze[row][col] != 15:
                     data.append((col, row))
+        
         self.pacgums = random.sample(data, self.pacgums_num)
 
         self.pacgums_eaten = 0
@@ -62,6 +63,16 @@ class MazeView(arcade.View):
         self.draw_maze()
         self.draw_pacman()
 
+    def on_update(self, delta_time):
+        pos = (self.pac_man.x, self.pac_man.y)
+        if pos in self.pacgums:
+            self.pacgums.remove(pos)
+            self.pacgums_eaten += 1
+
+            if self.pacgums_eaten == self.pacgums_num:
+                arcade.exit()
+                print("\033[32mYou've completed the game successfully !\033[0m")
+    
     def draw_pacman(self):
         offset_x = (self.width - self.maze_w) / 2
         offset_y = (self.height - self.maze_h) / 2
@@ -164,14 +175,6 @@ class MazeView(arcade.View):
             if self.wall_check(Directions.LEFT):
                 self.pac_man.x -= 1
 
-        pos = (self.pac_man.x, self.pac_man.y)
-        if pos in self.pacgums:
-            self.pacgums.remove(pos)
-            self.pacgums_eaten += 1
-
-            if self.pacgums_eaten == self.pacgums_num:
-                arcade.exit()
-                print("\033[32mYou've completed the game successfully !\033[0m")
 
     def wall_check(self, direction: str):
         """
