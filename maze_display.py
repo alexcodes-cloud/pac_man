@@ -53,7 +53,11 @@ class MazeView(arcade.View):
                 if self.maze[row][col] != 15:
                     data.append((col, row))
         
-        self.pacgums = random.sample(data, self.pacgums_num)
+        self.pacgums = set(random.sample(data, self.pacgums_num))
+        """
+            Convert it to set to make it O(1) search i case we have a huge amount 
+            of pacgums 
+        """
 
         self.pacgums_eaten = 0
 
@@ -64,6 +68,11 @@ class MazeView(arcade.View):
         self.draw_pacman()
 
     def on_update(self, delta_time):
+        """
+            i add this method to solve the game logic 
+            like what happen in each state ans some future stuff we well 
+            descover it 
+        """
         pos = (self.pac_man.x, self.pac_man.y)
         if pos in self.pacgums:
             self.pacgums.remove(pos)
