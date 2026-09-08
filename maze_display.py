@@ -52,6 +52,13 @@ class MazeView(arcade.View):
             for col in range(self.MAZE_WIDTH):
                 if self.maze[row][col] != 15:
                     data.append((col, row))
+        """Crash was happen before this if if the number of pacgums larger then
+            cells random raise an error so if it larger make as the max (pacgums == to cells number)
+            add in parsing but for each level chech the cell number then decide ans make sure to 
+            remove 18 (42) cells.
+        """
+        if self.pacgums_num > len(data) - 18:
+            self.pacgums_num = len(data)
         
         self.pacgums = set(random.sample(data, self.pacgums_num))
         """
