@@ -54,7 +54,7 @@ class MazeView(arcade.View):
             for col in range(self.MAZE_WIDTH):
                 if self.maze[row][col] != 15 and\
                     (row, col) not in self.super_pg:
-                    available_cells.append((col, row))
+                    available_cells.append((row, col))
         """
             Crash was happen before this if if the number of pacgums larger then
             cells random raise an error so if it larger make as the max (pacgums == to cells number)
