@@ -28,7 +28,10 @@ class main_window(arcade.Window):
         pacgums_num = self.parsed_data["levels"][0].get("pacgums")
 
         self.pac_man = PacMan(
-            3, 10, 10, 10, (w // 2) - 1, h // 2
+            3, self.parsed_data["score"]["pacgum"],
+            self.parsed_data["score"]["super_pacgum"],
+            self.parsed_data["score"]["ghost"],
+            (w // 2) - 1, h // 2
         )
 
         self.game = MazeView(self.pac_man, w, h, pacgums_num)
