@@ -21,16 +21,19 @@ class MazeView(arcade.View):
             ) -> None:
 
         super().__init__()
-        self.WALL_COLOR = arcade.color.CYAN
+        self.WALL_COLOR = arcade.color.WHITE
         self.background_color = arcade.color.BLACK
-        self.MARGIN = 120
-        self.WALL_THICKNESS = 8
+        self.MARGIN = 100
+        self.WALL_THICKNESS = 2
         self.MAZE_WIDTH = width
         self.MAZE_HEIGHT = height
 
         self.available_height = self.height - self.MARGIN
 
+        self.super_pg = self.set_super_pg()
         self.pacgums_num = pacgums_num
+        print(self.super_pg, self.MAZE_WIDTH, self.MAZE_HEIGHT)
+        # exit()
 
         self.CELL_SIZE = min(
             self.width / self.MAZE_WIDTH,
@@ -43,30 +46,41 @@ class MazeView(arcade.View):
         maze_gen = MazeGenerator(
             size=(self.MAZE_WIDTH, self.MAZE_HEIGHT)
         )
-        print(maze_gen)
         self.maze = maze_gen.maze
         self.pac_man = pac_man
 
-        data = []
+        available_cells = []
         for row in range(self.MAZE_HEIGHT):
             for col in range(self.MAZE_WIDTH):
-                if self.maze[row][col] != 15:
-                    data.append((col, row))
-        """Crash was happen before this if if the number of pacgums larger then
+                if self.maze[row][col] != 15 and\
+                    (row, col) not in self.super_pg:
+                    available_cells.append((col, row))
+        """
+            Crash was happen before this if if the number of pacgums larger then
             cells random raise an error so if it larger make as the max (pacgums == to cells number)
             add in parsing but for each level chech the cell number then decide ans make sure to 
             remove 18 (42) cells.
         """
-        if self.pacgums_num > len(data) - 18:
-            self.pacgums_num = len(data)
+        if self.pacgums_num > len(available_cells):
+            self.pacgums_num = len(available_cells)
         
-        self.pacgums = set(random.sample(data, self.pacgums_num))
         """
             Convert it to set to make it O(1) search i case we have a huge amount 
             of pacgums 
         """
-
+        self.pacgums = set(random.sample(
+            available_cells,
+            self.pacgums_num)
+        )
         self.pacgums_eaten = 0
+        self.score = 0
+
+    def set_super_pg(self) -> set:
+        return {
+            (0, 0), (0, self.MAZE_WIDTH - 1),
+            (self.MAZE_HEIGHT - 1, 0),
+            (self.MAZE_HEIGHT - 1, self.MAZE_WIDTH - 1)
+        }
 
     def on_draw(self):
 
@@ -80,15 +94,23 @@ class MazeView(arcade.View):
             like what happen in each state ans some future stuff we well 
             descover it 
         """
-        pos = (self.pac_man.x, self.pac_man.y)
-        if pos in self.pacgums:
-            self.pacgums.remove(pos)
-            self.pacgums_eaten += 1
+        self.pac_gums_updates()
 
-            if self.pacgums_eaten == self.pacgums_num:
-                arcade.exit()
-                print("\033[32mYou've completed the game successfully !\033[0m")
-    
+    def draw_pac_gums(self, row: int, col: int, x, y):
+        if (row, col) in self.pacgums:
+            arcade.draw_circle_filled(
+                x, y,
+                self.CELL_SIZE * 0.08,
+                arcade.color.YELLOW
+            )
+        elif (row, col) in self.super_pg:
+            arcade.draw_circle_filled(
+                x, y,
+                self.CELL_SIZE * 0.15,
+                arcade.color.YELLOW
+            )
+
+
     def draw_pacman(self):
         offset_x = (self.width - self.maze_w) / 2
         offset_y = (self.height - self.maze_h) / 2
@@ -114,27 +136,28 @@ class MazeView(arcade.View):
     def draw_maze(self):
         offset_x = (self.width - self.maze_w) / 2
         offset_y = (self.height - self.maze_h) / 2
-        
+
         for row in range(self.MAZE_HEIGHT):
             for col in range(self.MAZE_WIDTH):
-
                 cell = self.maze[row][col]
-
 
                 x = offset_x + col * self.CELL_SIZE
                 y = offset_y + self.maze_h - (row + 1) * self.CELL_SIZE
 
                 center_x = x + self.CELL_SIZE / 2
                 center_y = y + self.CELL_SIZE / 2
+                self.draw_pac_gums(row, col, center_x, center_y)
 
-                if (col, row) in self.pacgums:
-                    arcade.draw_circle_filled(
-                        center_x,
-                        center_y,
-                        self.CELL_SIZE * 0.08,
-                        arcade.color.YELLOW
-                    )
-
+                if cell == 15:
+                    arcade.draw_rect_filled(
+                        arcade.XYWH(
+                            center_x,
+                            center_y,
+                            self.CELL_SIZE,
+                            self.CELL_SIZE,
+                        ),
+                        arcade.color.BLUE
+                        )
                 if cell & 1:  # North
                     arcade.draw_line(
                         x, y + self.CELL_SIZE,
@@ -214,6 +237,23 @@ class MazeView(arcade.View):
                     not self.maze[self.pac_man.y][self.pac_man.x] & 4:
                 return True
         return False
+
+    def pac_gums_updates(self):
+        """
+            score system:
+            check if pac_btc eat a gum or super one and remove and update score
+        """
+        pos = (self.pac_man.y, self.pac_man.x)
+
+        if pos in self.pacgums:
+            self.score += self.pac_man.pacgum
+            self.pacgums.remove(pos)
+        elif pos in self.super_pg:
+            self.score += self.pac_man.super_pacgum
+            self.super_pg.remove(pos)
+
+
+
 
 
 def main():
