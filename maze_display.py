@@ -2,6 +2,7 @@ import arcade
 import random
 from mazegenerator import MazeGenerator
 from enum import Enum
+import time
 
 
 class Directions(Enum):
@@ -30,6 +31,7 @@ class MazeView(arcade.View):
 
         self.available_height = self.height - self.MARGIN
 
+        self.pac_man = pac_man
         self.super_pg = self.set_super_pg()
         self.pacgums_num = pacgums_num
         print(self.super_pg, self.MAZE_WIDTH, self.MAZE_HEIGHT)
@@ -47,13 +49,13 @@ class MazeView(arcade.View):
             size=(self.MAZE_WIDTH, self.MAZE_HEIGHT)
         )
         self.maze = maze_gen.maze
-        self.pac_man = pac_man
 
         available_cells = []
         for row in range(self.MAZE_HEIGHT):
             for col in range(self.MAZE_WIDTH):
                 if self.maze[row][col] != 15 and\
-                    (row, col) not in self.super_pg:
+                    (row, col) not in self.super_pg and\
+                    (col, row) != (pac_man.x, pac_man.y):
                     available_cells.append((row, col))
         """
             Crash was happen before this if if the number of pacgums larger then
@@ -74,12 +76,14 @@ class MazeView(arcade.View):
         )
         self.pacgums_eaten = 0
         self.score = 0
+        self.time = time.time() + 30
 
     def set_super_pg(self) -> set:
         return {
             (0, 0), (0, self.MAZE_WIDTH - 1),
             (self.MAZE_HEIGHT - 1, 0),
-            (self.MAZE_HEIGHT - 1, self.MAZE_WIDTH - 1)
+            (self.MAZE_HEIGHT - 1, self.MAZE_WIDTH - 1),
+            (self.pac_man.x)
         }
 
     def on_draw(self):
@@ -88,6 +92,25 @@ class MazeView(arcade.View):
         self.draw_maze()
         self.draw_pacman()
 
+    def draw_score(self, x, y):
+        TEXT = "Score: "
+        arcade.draw_text(
+            TEXT, x, y, arcade.color.WHITE, 17,
+            font_name='Climate_Crisis/ClimateCrisis-Regular-VariableFont_YEAR.ttf', bold=True, italic=True
+        )
+        
+        SCORE = f"{self.score}"
+        arcade.draw_text(
+            SCORE, x + 85, y, arcade.color.WHITE, 14,
+            font_name='Climate_Crisis/ClimateCrisis-Regular-VariableFont_YEAR.ttf', bold=True, italic=True
+        )
+
+        TIME = f"Time: {int(self.time - time.time())}s"
+        arcade.draw_text(
+            TIME, x + (self.maze_w - 40) / 2, y, arcade.color.WHITE, 14,
+            font_name='Climate_Crisis/ClimateCrisis-Regular-VariableFont_YEAR.ttf', bold=True, italic=True
+        )
+
     def on_update(self, delta_time):
         """
             i add this method to solve the game logic 
@@ -95,6 +118,9 @@ class MazeView(arcade.View):
             descover it 
         """
         self.pac_gums_updates()
+        if int(self.time - time.time()) == 0:
+            print("TO " * 11, "TIME OUUUUUUUUUT")
+            arcade.exit()
 
     def draw_pac_gums(self, row: int, col: int, x, y):
         if (row, col) in self.pacgums:
@@ -136,6 +162,11 @@ class MazeView(arcade.View):
     def draw_maze(self):
         offset_x = (self.width - self.maze_w) / 2
         offset_y = (self.height - self.maze_h) / 2
+        self.draw_score(
+            offset_x, offset_y + (
+                self.maze_h + self.MARGIN * 0.15
+            )
+        )
 
         for row in range(self.MAZE_HEIGHT):
             for col in range(self.MAZE_WIDTH):
@@ -248,10 +279,10 @@ class MazeView(arcade.View):
         if pos in self.pacgums:
             self.score += self.pac_man.pacgum
             self.pacgums.remove(pos)
+            
         elif pos in self.super_pg:
             self.score += self.pac_man.super_pacgum
             self.super_pg.remove(pos)
-
 
 
 
