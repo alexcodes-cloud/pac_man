@@ -105,6 +105,7 @@ class MazeView(arcade.View):
             font_name='Climate_Crisis/ClimateCrisis-Regular-VariableFont_YEAR.ttf', bold=True, italic=True
         )
 
+        """Time keep counting if you out to menu it should stop i handle it later """
         TIME = f"Time: {int(self.time - time.time())}s"
         arcade.draw_text(
             TIME, x + (self.maze_w - 40) / 2, y, arcade.color.WHITE, 14,
