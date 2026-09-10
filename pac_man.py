@@ -8,7 +8,7 @@ import sys
 
 class main_window(arcade.Window):
     def __init__(self) -> None:
-        super().__init__(center_window=True)
+        super().__init__(center_window=True, title="PAC-ARGAZ")
 
         self.parsed_data = Parse().parse_config_file(
             sys.argv[1]
@@ -27,11 +27,13 @@ class main_window(arcade.Window):
         h = self.parsed_data["levels"][0].get("height")
         pacgums_num = self.parsed_data["levels"][0].get("pacgums")
 
+        w_p = w // 2 if w % 2 != 0 else (w // 2) - 1
+        h_p = h // 2
         self.pac_man = PacMan(
             3, self.parsed_data["score"]["pacgum"],
             self.parsed_data["score"]["super_pacgum"],
             self.parsed_data["score"]["ghost"],
-            (w // 2) - 1, h // 2
+            w_p, h_p
         )
 
         self.game = MazeView(self.pac_man, w, h, pacgums_num)
