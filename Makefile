@@ -15,7 +15,7 @@ install:
 uninstall:
 	rm -rf .venv
 
-clean:
+clean: uninstall
 	rm -rf __pycache__
 	rm -rf .mypy_cache
 
@@ -24,5 +24,5 @@ lint:
 	mypy . --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs
 
 lint-strict:
-	 flake8
-	 mypy --strict
+	flake8
+	mypy --strict
