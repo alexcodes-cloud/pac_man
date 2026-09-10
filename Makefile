@@ -1,19 +1,19 @@
+PY = .venv/bin/python3
+PIP = .venv/bin/pip3
+
 run:
-	python3 pac_man.py game_config.json
+	${PY} pac_man.py game_config.json
 
 maze:
 	python3 maze_display.py
 
-menu:
-	python3 game_menu.py
-
-leaderboard:
-	python3 game_leaderboard.py
-
-
 install:
-	pip install mazegenerator-00001-py3-none-any.whl
-	unzip -l mazegenerator-00001-py3-none-any.whl
+	python3 -m venv .venv
+	${PIP} install mazegenerator-00001-py3-none-any.whl
+	${PIP} install -r requirements.txt
+
+uninstall:
+	rm -rf .venv
 
 clean:
 	rm -rf __pycache__
