@@ -96,20 +96,20 @@ class MazeView(arcade.View):
         TEXT = "Score: "
         arcade.draw_text(
             TEXT, x, y, arcade.color.WHITE, 17,
-            font_name='Climate_Crisis/ClimateCrisis-Regular-VariableFont_YEAR.ttf', bold=True, italic=True
+            font_name='fonts/text_font.ttf', bold=True, italic=True
         )
         
         SCORE = f"{self.score}"
         arcade.draw_text(
             SCORE, x + 85, y, arcade.color.WHITE, 14,
-            font_name='Climate_Crisis/ClimateCrisis-Regular-VariableFont_YEAR.ttf', bold=True, italic=True
+            font_name='fonts/text_font.ttf', bold=True, italic=True
         )
 
         """Time keep counting if you out to menu it should stop i handle it later """
         TIME = f"Time: {int(self.time - time.time())}s"
         arcade.draw_text(
             TIME, x + (self.maze_w - 40) / 2, y, arcade.color.WHITE, 14,
-            font_name='Climate_Crisis/ClimateCrisis-Regular-VariableFont_YEAR.ttf', bold=True, italic=True
+            font_name='fonts/text_font.ttf', bold=True, italic=True
         )
 
     def on_update(self, delta_time):
