@@ -2,9 +2,9 @@ install:
 	uv sync
 
 run:
-	uv run 
+	uv run main.py
 
-clean: uninstall
+clean:
 	rm -rf __pycache__
 	rm -rf .mypy_cache
 
