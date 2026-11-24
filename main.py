@@ -1,8 +1,6 @@
-
 import pygame
 from mazegenerator import MazeGenerator
-
-print(dir(MazeGenerator))
+import mlx
 
 pygame.init()
 screen = pygame.display.set_mode((1280, 720), pygame.RESIZABLE)
