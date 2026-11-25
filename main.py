@@ -6,8 +6,7 @@ pygame.init()
 screen = pygame.display.set_mode((1280, 720), pygame.RESIZABLE)
 
 running = True
-MAZE = MazeUI(1, 1, 1,)
-
+MAZE = MazeUI(screen, 10, 10, 42)
 while running:
     screen.fill('black')
 
@@ -19,7 +18,7 @@ while running:
             if event.key == pygame.K_ESCAPE:
                 running = False
 
-    running = MAZE.render(screen)
+    running = MAZE.render()
 
     pygame.display.flip()
 

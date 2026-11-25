@@ -1,23 +1,32 @@
 from mazegenerator import MazeGenerator
 import pygame
+from draw import draw_line
 
+NORTH = ""
+SOUTH = ""
+WEST = ""
+EAST = ""
 
 class MazeUI:
-    def __init__(self, w: int, h: int, seed: int):
-        self.maze = MazeGenerator((w,h), seed=seed)
-        """
-            return example [[2, 3, 5, 2, 6], [2, 3, 5, 2, 6], [2, 3, 5, 2, 6]]
-        """
+    def __init__(self, screen, w: int, h: int, seed: int):
+        self.screen = screen
+        self.width = w
+        self.height = h
+        self.generator = MazeGenerator(
+            (self.width, self.height),
+            seed=seed
+        )
         self.lvl = 0
-        self.padding = 200
+        self.hud_h = 40
 
-    def render(self, surface) -> None:
+    def render(self) -> None:
         """Render Game Logic"""
         running = True
         
+        
         while running:
-            surface.fill("skyblue")
-
+            self.screen.fill("black")
+            
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     running = False
@@ -26,7 +35,6 @@ class MazeUI:
                         running = False
 
             self._draw_maze()
-
             pygame.display.flip()
 
         return running
@@ -35,7 +43,23 @@ class MazeUI:
         """
             Draw maze structure and its component .
         """
-        maze_struct = self.maze.maze
+
+        maze = self.generator.maze
+        start_y = self.hud_h
+        cell_size = min(self.screen.width // self.width, (self.screen.height - (start_y * 2)) // self.height)
+
+        start_x = (self.screen.width - (self.width * cell_size)) // 2
+        y = start_y
+        
+        for row in range(self.height):
+            x = start_x
+            for col in range(self.width):
+                draw_line(self.screen, x, y, x + cell_size, y, 'red')
+                draw_line(self.screen, x, y, x, y + cell_size, "red")
+                draw_line(self.screen, x, y + cell_size, x + cell_size, y + cell_size, "red")
+                draw_line(self.screen, x + cell_size, y, x + cell_size, y + cell_size, "red")
+                x += cell_size
+            y += cell_size
 
 
     def _ghosts(self) -> None:
@@ -43,20 +67,3 @@ class MazeUI:
 
     def _draw_pacgums(self) -> None:
         pass
-
-
-
-
-
-
-
-
-
-
-"""
-    maze 
-
-    leaderboard
-
-
-"""
