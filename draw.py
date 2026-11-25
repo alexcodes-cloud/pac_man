@@ -1,7 +1,6 @@
 """
     This file is for creating our methods that subject forbid like draw line and other ...
 """
-from typing import Any
 from pygame import Surface
 
 

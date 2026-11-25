@@ -15,7 +15,7 @@ while running:
         elif event.type == pygame.KEYDOWN:
             if event.key == pygame.K_ESCAPE:
                 running = False
-    draw_line(screen, 100, 200, 200, 200, "red")
+    draw_line(screen, 100, 200, 200, 200, "skyblue")
     pygame.display.flip()
 
 pygame.quit()
