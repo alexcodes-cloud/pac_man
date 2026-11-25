@@ -1,12 +1,13 @@
 """
-    This file is for creating our methods that subject forbed like draw line and other ...
+    This file is for creating our methods that subject forbid like draw line and other ...
 """
 from typing import Any
+from pygame import Surface
 
 
 def draw_line(
-        surface: Any, x1: int, y1: int,
-        x2: int, y2: int, color: Any
+        surface: Surface, x1: int, y1: int,
+        x2: int, y2: int, color: str
 ) -> None:
     """
         Bresenham's Line Algorithm for drawing
@@ -37,6 +38,3 @@ def draw_line(
         if e2 < dx:
             err += dx
             y1 += sy
-
-
-# We still need draw circle for the pacgums
