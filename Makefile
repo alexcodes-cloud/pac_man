@@ -1,5 +1,4 @@
 install:
-	unzip mazegenerator-00001.zip
 	uv sync
 
 run:
