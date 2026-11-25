@@ -1,21 +1,29 @@
 import pygame
 from mazegenerator import MazeGenerator
 from draw import draw_line
-
+from game_interface import MazeUI
 pygame.init()
 screen = pygame.display.set_mode((1280, 720), pygame.RESIZABLE)
 
 running = True
+MAZE = MazeUI(1, 1, 1,)
 
 while running:
+    screen.fill('black')
 
     for event in pygame.event.get():
+
         if event.type == pygame.QUIT:
             running = False
         elif event.type == pygame.KEYDOWN:
             if event.key == pygame.K_ESCAPE:
                 running = False
-    draw_line(screen, 100, 200, 200, 200, "skyblue")
+
+    running = MAZE.render(screen)
+
     pygame.display.flip()
 
 pygame.quit()
+class Window:
+    def __init__(self, width: int, hight: int  ) ->None:
+        pass
