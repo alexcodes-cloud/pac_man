@@ -9,8 +9,9 @@ def draw_line(
         x2: int, y2: int, color: Any
 ) -> None:
     """
-        Draw line from starting point (x1, y1)
-        to ending point (x2, y2) with given color.
+        Bresenham's Line Algorithm for drawing
+        line from starting point (x1, y1) to ending
+        point (x2, y2) with given color.
     """
 
     dx = abs(x2 - x1)
