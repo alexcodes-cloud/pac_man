@@ -6,7 +6,7 @@ pygame.init()
 screen = pygame.display.set_mode((1280, 720), pygame.RESIZABLE)
 
 running = True
-MAZE = MazeUI(screen, 10, 10, 42)
+MAZE = MazeUI(screen, 15, 15, 42)
 while running:
     screen.fill('black')
 

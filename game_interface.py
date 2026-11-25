@@ -54,10 +54,16 @@ class MazeUI:
         for row in range(self.height):
             x = start_x
             for col in range(self.width):
-                draw_line(self.screen, x, y, x + cell_size, y, 'red')
-                draw_line(self.screen, x, y, x, y + cell_size, "red")
-                draw_line(self.screen, x, y + cell_size, x + cell_size, y + cell_size, "red")
-                draw_line(self.screen, x + cell_size, y, x + cell_size, y + cell_size, "red")
+                cell = maze[row][col]
+
+                if cell & 0b0001:
+                    draw_line(self.screen, x, y, x + cell_size, y, 'red')
+                if cell & 0b1000:
+                    draw_line(self.screen, x, y, x, y + cell_size, "red")
+                if cell & 0b0100:
+                    draw_line(self.screen, x, y + cell_size, x + cell_size, y + cell_size, "red")
+                if cell & 0b0010:
+                    draw_line(self.screen, x + cell_size, y, x + cell_size, y + cell_size, "red")
                 x += cell_size
             y += cell_size
 
