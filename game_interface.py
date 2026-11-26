@@ -1,6 +1,6 @@
 from mazegenerator import MazeGenerator
 import pygame
-from draw import draw_line
+from draw import draw_line, draw_circle
 
 NORTH = ""
 SOUTH = ""
@@ -34,7 +34,11 @@ class MazeUI:
                     if event.key == pygame.K_ESCAPE:
                         running = False
 
-            self._draw_maze()
+            # self._draw_maze()
+            # fill the circle with the color
+            draw_circle(self.screen, 100, 100, 50, "yellow", True)
+            # draw the circle without filling
+            draw_circle(self.screen, 400, 400, 50, "yellow", False)
             pygame.display.flip()
 
         return running
