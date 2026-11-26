@@ -1,8 +1,8 @@
+run: install
+	uv run main.py
+
 install:
 	uv sync
-
-run:
-	uv run main.py
 
 clean:
 	rm -rf __pycache__
@@ -13,5 +13,5 @@ lint:
 	mypy . --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs
 
 lint-strict:
-	flake8
+	flake8 .
 	mypy --strict
