@@ -1,13 +1,11 @@
 from mazegenerator import MazeGenerator
 import pygame
-from draw import draw_line, draw_circle
+from helpers.draw import draw_line, draw_circle
+from Views.inteface import View
 
-NORTH = ""
-SOUTH = ""
-WEST = ""
-EAST = ""
 
-class MazeUI:
+
+class MazeUI(View):
     def __init__(self, screen, w: int, h: int, seed: int):
         self.screen = screen
         self.width = w
@@ -18,6 +16,10 @@ class MazeUI:
         )
         self.lvl = 0
         self.hud_h = 40
+        self.NORTH = 0b0001
+        self.SOUTH = 0b0100
+        self.WEST = 0b1000
+        self.EAST = 0b0010
 
     def render(self) -> None:
         """Render Game Logic"""
@@ -33,12 +35,8 @@ class MazeUI:
                 elif event.type == pygame.KEYDOWN:
                     if event.key == pygame.K_ESCAPE:
                         running = False
+            self._draw_maze()
 
-            # self._draw_maze()
-            # fill the circle with the color
-            draw_circle(self.screen, 100, 100, 50, "yellow", True)
-            # draw the circle without filling
-            draw_circle(self.screen, 400, 400, 50, "yellow", False)
             pygame.display.flip()
 
         return running
@@ -60,13 +58,13 @@ class MazeUI:
             for col in range(self.width):
                 cell = maze[row][col]
 
-                if cell & 0b0001:
+                if cell & self.NORTH:
                     draw_line(self.screen, x, y, x + cell_size, y, 'red')
-                if cell & 0b1000:
+                if cell & self.WEST:
                     draw_line(self.screen, x, y, x, y + cell_size, "red")
-                if cell & 0b0100:
+                if cell & self.SOUTH:
                     draw_line(self.screen, x, y + cell_size, x + cell_size, y + cell_size, "red")
-                if cell & 0b0010:
+                if cell & self.EAST:
                     draw_line(self.screen, x + cell_size, y, x + cell_size, y + cell_size, "red")
                 x += cell_size
             y += cell_size
