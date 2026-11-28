@@ -1,5 +1,5 @@
 run: install
-	uv run main.py
+	uv run pac_man.py
 
 install:
 	uv sync
