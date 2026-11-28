@@ -1,4 +1,4 @@
-from configue import game_configuer 
+from default_config import game_configuer 
 
 class Game:
     """
