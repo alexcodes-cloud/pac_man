@@ -6,16 +6,30 @@ from Views.inteface import View
 
 
 class MazeUI(View):
-    def __init__(self, screen, w: int, h: int, seed: int):
+    def __init__(
+            self, screen: pygame.Surface, configue: dict
+    ) -> None:
         self.screen = screen
-        self.width = w
-        self.height = h
+        self.configue = configue
+        self.level = configue.get("levels").pop(0)
+
+        """Init the maze configue base on the curent lvl"""
+        self.level_name = self.level.get('level')
+        self.height = self.level.get('width')
+        self.width = self.level.get('height')
+        self.seed = self.level.get('seed')
+        self.pacgums = self.level.get('pacgums')
+        self.time = self.level.get('time_limit')
+
+        """Generate the fk maze ."""
         self.generator = MazeGenerator(
             (self.width, self.height),
-            seed=seed
+            seed=self.seed
         )
-        self.lvl = 0
+
         self.hud_h = 40
+
+        """Directions"""
         self.NORTH = 0b0001
         self.SOUTH = 0b0100
         self.WEST = 0b1000
@@ -23,23 +37,12 @@ class MazeUI(View):
 
     def render(self) -> None:
         """Render Game Logic"""
-        running = True
-        
-        
-        while running:
-            self.screen.fill("black")
-            
-            for event in pygame.event.get():
-                if event.type == pygame.QUIT:
-                    running = False
-                elif event.type == pygame.KEYDOWN:
-                    if event.key == pygame.K_ESCAPE:
-                        running = False
-            self._draw_maze()
 
-            pygame.display.flip()
+        self._draw_maze()
 
-        return running
+    def event(self, key) -> None:
+        """Handle the View Events ."""
+        pass
 
     def _draw_maze(self) -> None:
         """

@@ -1,5 +1,6 @@
 import json
 from default_config import default_values
+import rich
 
 
 class ParseError(Exception):
@@ -9,10 +10,24 @@ class ParseError(Exception):
 class Config_Parser:
     @staticmethod
     def Print_Warning(msg: str):
-        print(f"Parse Warning: {msg}")
+        rich.print(
+            f"[red]Parse Warning: {msg}[/red]", end="\n\n"
+        )
 
     @staticmethod
-    def parse_config(file: str):
+    def parse_config(file: str = "") -> dict:
+        """
+            Add an empty string in case the configue file didnt recieved for the user
+            the subject required the program run with the folowing command:
+                    $ 'python3  pac_man.py  configue.json'
+            
+            But i think we should use the default game configue insted because they
+            mention only print warning and stik with defaults .
+        """
+
+        if not file:
+            raise ParseError(f"Config file didn't recieved !")
+
         try:
             with open(file) as f:
                 file_content = json.load(f)
@@ -154,7 +169,7 @@ class Config_Parser:
 
 if __name__ == "__main__":
     try:
-        data = Config_Parser.parse_config("./game_config.json")
+        data = Config_Parser.parse_config("game_config.json")
         print(data)
     except ParseError as msg:
         print(msg)
