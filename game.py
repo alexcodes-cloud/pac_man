@@ -1,4 +1,5 @@
-from default_config import game_configuer 
+from default_config import default_values
+
 
 class Game:
     """
@@ -7,11 +8,11 @@ class Game:
     def __init__(self, width: int, height: int) -> None:
         """
             Init the game component:
-            (maze view, leaderboard loading, configue parsing ...)
+            (maze view, leaderboard loading, config parsing ...)
         """
         self.width = width
         self.height = height
-        self.configue = game_configuer()
+        self.config = default_values
         self.mazeUi = None
         self.leaderBoard = None
         self.namePage = None

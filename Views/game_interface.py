@@ -1,19 +1,18 @@
-from mazegenerator import MazeGenerator
 import pygame
-from helpers.draw import draw_line, draw_circle
-from Views.inteface import View
-
+from Views.interface import View
+from helpers.draw import draw_line
+from mazegenerator import MazeGenerator
 
 
 class MazeUI(View):
     def __init__(
-            self, screen: pygame.Surface, configue: dict
+            self, screen: pygame.Surface, config: dict
     ) -> None:
         self.screen = screen
-        self.configue = configue
-        self.level = configue.get("levels").pop(0)
+        self.config = config
+        self.level = config.get("levels").pop(0)
 
-        """Init the maze configue base on the curent lvl"""
+        """Init the maze config base on the current lvl"""
         self.level_name = self.level.get('level')
         self.height = self.level.get('width')
         self.width = self.level.get('height')
@@ -51,11 +50,14 @@ class MazeUI(View):
 
         maze = self.generator.maze
         start_y = self.hud_h
-        cell_size = min(self.screen.width // self.width, (self.screen.height - (start_y * 2)) // self.height)
+        cell_size = min(
+            self.screen.width // self.width,
+            (self.screen.height - (start_y * 2)) // self.height
+        )
 
         start_x = (self.screen.width - (self.width * cell_size)) // 2
         y = start_y
-        
+
         for row in range(self.height):
             x = start_x
             for col in range(self.width):
@@ -66,12 +68,17 @@ class MazeUI(View):
                 if cell & self.WEST:
                     draw_line(self.screen, x, y, x, y + cell_size, "red")
                 if cell & self.SOUTH:
-                    draw_line(self.screen, x, y + cell_size, x + cell_size, y + cell_size, "red")
+                    draw_line(
+                        self.screen, x, y + cell_size, x + cell_size,
+                        y + cell_size, "red"
+                    )
                 if cell & self.EAST:
-                    draw_line(self.screen, x + cell_size, y, x + cell_size, y + cell_size, "red")
+                    draw_line(
+                        self.screen, x + cell_size, y, x + cell_size,
+                        y + cell_size, "red"
+                    )
                 x += cell_size
             y += cell_size
-
 
     def _ghosts(self) -> None:
         pass

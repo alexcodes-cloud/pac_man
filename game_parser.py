@@ -1,6 +1,7 @@
 import json
-from default_config import default_values
 import rich
+from typing import Any
+from default_config import default_values
 
 
 class ParseError(Exception):
@@ -9,7 +10,7 @@ class ParseError(Exception):
 
 class Config_Parser:
     @staticmethod
-    def Print_Warning(msg: str):
+    def Print_Warning(msg: str) -> None:
         rich.print(
             f"[red]Parse Warning: {msg}[/red]", end="\n\n"
         )
@@ -17,27 +18,26 @@ class Config_Parser:
     @staticmethod
     def parse_config(file: str = "") -> dict:
         """
-            Add an empty string in case the configue file didnt recieved for the user
-            the subject required the program run with the folowing command:
-                    $ 'python3  pac_man.py  configue.json'
-            
-            But i think we should use the default game configue insted because they
-            mention only print warning and stik with defaults .
+            Parsing the file content and fill missing values or keys
         """
 
         if not file:
-            raise ParseError(f"Config file didn't recieved !")
+            raise ParseError("Config file didn't received !")
 
         try:
             with open(file) as f:
-                file_content = json.load(f)
+                file_content: dict[str, Any] = json.load(f)
         except FileNotFoundError:
             raise ParseError(f"Config file '{file}' was not found :(")
         except PermissionError:
-            raise ParseError(f"Theres no enough permissions to read the following file: '{file}' :(")
+            raise ParseError(
+                "Theres no enough permissions to read "
+                f"the following file: '{file}' :("
+            )
         except json.JSONDecodeError as e:
             raise ParseError(
-                f"Invalid JSON format {e.msg}: (line {e.lineno}, column {e.colno})"
+                f"Invalid JSON format {e.msg}: "
+                f"(line {e.lineno}, column {e.colno})"
             )
 
         """highscore_filename"""
@@ -66,7 +66,8 @@ class Config_Parser:
             file_content["player"] = default_player.copy()
 
         player = file_content["player"]
-        if not isinstance(player.get("hearts"), int) or player.get("hearts") <= 0:
+        if (not isinstance(player.get("hearts"), int)
+                or player.get("hearts") <= 0):
             Config_Parser.Print_Warning(
                 f"player 'hearts' must be an int > 0 :(\n"
                 f"Using default: {default_player['hearts']}"
@@ -102,7 +103,9 @@ class Config_Parser:
             file_content["levels"] = [lvl.copy() for lvl in default_levels]
 
         levels = file_content["levels"]
-        positive_int_keys = {"level", "width", "height", "time_limit", "pacgums"}
+        positive_int_keys = {
+            "level", "width", "height", "time_limit", "pacgums"
+        }
 
         for i, level in enumerate(levels):
             if i < len(default_levels):
@@ -119,7 +122,8 @@ class Config_Parser:
                     levels[i] = default_level.copy()
                 else:
                     Config_Parser.Print_Warning(
-                        f"Level {i + 1} must be a dict and has no default, skipping :("
+                        f"Level {i + 1} must be a dict "
+                        "and has no default, skipping :("
                     )
                     levels[i] = None
                 continue
@@ -145,7 +149,8 @@ class Config_Parser:
                         level[key] = default_val
                     else:
                         Config_Parser.Print_Warning(
-                            f"Level {i + 1}: '{key}' must be an int and has no default, removing field :("
+                            f"Level {i + 1}: '{key}' must be an int "
+                            "and has no default, removing field :("
                         )
                         del level[key]
                     continue
@@ -159,7 +164,8 @@ class Config_Parser:
                         level[key] = default_val
                     else:
                         Config_Parser.Print_Warning(
-                            f"Level {i + 1}: '{key}' must be > 0 and has no default, removing field :("
+                            f"Level {i + 1}: '{key}' must be > 0 "
+                            "and has no default, removing field :("
                         )
                         del level[key]
 

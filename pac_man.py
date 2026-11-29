@@ -11,32 +11,32 @@ class GameManager:
         Class That manage the game logic and Views switching .
     """
 
-    def __init__(self, configue_file: str) -> None:
+    def __init__(self, config_file: str) -> None:
         """
             Initialize the game manager obj
         """
 
         """pygame logic ."""
-        pygame.init()        
+        pygame.init()
 
         self.screen = pygame.display.set_mode(
             size=(1280, 720)
         )
 
         """game config"""
-        self.game_configue = Config_Parser.parse_config(
-            configue_file
+        self.game_config = Config_Parser.parse_config(
+            config_file
         )
 
         """Views"""
         self.Menu = ""
         self.LeaderBoard = ""
         self.Maze = game_interface.MazeUI(
-            self.screen, self.game_configue
+            self.screen, self.game_config
         )
         self.name_page = ""
 
-        """Curent View"""
+        """Current View"""
         self.view = self.Maze
 
         self.run()
@@ -56,5 +56,6 @@ class GameManager:
             self.view.render()
 
             pygame.display.flip()
+
 
 manager = GameManager(sys.argv[1])

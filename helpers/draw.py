@@ -1,6 +1,3 @@
-"""
-    This file is for creating our methods that subject forbid like draw line and other ...
-"""
 from pygame import Surface
 
 
@@ -37,6 +34,7 @@ def draw_line(
         if e2 < dx:
             err += dx
             y1 += sy
+
 
 def draw_circle(
         surface: Surface, cx: int, cy: int,

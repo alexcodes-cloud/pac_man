@@ -1,4 +1,6 @@
-default_values = {
+from typing import Any
+
+default_values: dict[str, Any] = {
     "highscore_filename": "highscores.json",
     "player": {
         "hearts": 3

@@ -5,13 +5,13 @@ install:
 	uv sync
 
 clean:
-	rm -rf __pycache__
-	rm -rf .mypy_cache
+	rm -rf __pycache__ .mypy_cache Views/__pycache__ Views/.mypy_cache helpers/__pycache__ helpers/.mypy_cache
 
+# when we finish we must remove the following exclude from flake and mypy: --exclude=resourses
 lint:
-	flake8 .
-	mypy . --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs
+	flake8 . --exclude=resourses
+	mypy . --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs --exclude=resourses
 
 lint-strict:
-	flake8 .
-	mypy --strict
+	flake8 . --exclude=resourses
+	mypy --strict --exclude=resourses
