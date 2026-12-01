@@ -1,9 +1,9 @@
 import sys
 import pygame
-from game_parser import Config_Parser
-from Views import (
-    game_interface
-)
+from game_parser import Config_Parser, ParseError
+from Views.game_interface import MazeUI
+from Views.menu import Menu
+from Views.interface import View
 
 
 class GameManager:
@@ -29,15 +29,15 @@ class GameManager:
         )
 
         """Views"""
-        self.Menu = ""
-        self.LeaderBoard = ""
-        self.Maze = game_interface.MazeUI(
-            self.screen, self.game_config
-        )
-        self.name_page = ""
+        views = {
+            "menu": Menu(self.screen),
+            "leaderboard": "",
+            "maze": MazeUI(self.screen, self.game_config,),
+            "name_page": "",
+        }
 
         """Current View"""
-        self.view = self.Maze
+        self.view = views.get("maze")
 
         self.run()
 
@@ -46,7 +46,7 @@ class GameManager:
         running = True
 
         while running:
-            self.screen.fill("black")
+            self.screen.fill("#19191E")
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     running = False
@@ -58,4 +58,9 @@ class GameManager:
             pygame.display.flip()
 
 
-manager = GameManager(sys.argv[1])
+try:
+    manager = GameManager(sys.argv[1])
+except ParseError as e:
+    print(e)
+except KeyboardInterrupt:
+    print("TRL + C")

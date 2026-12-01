@@ -36,14 +36,13 @@ class MazeUI(View):
 
     def render(self) -> None:
         """Render Game Logic"""
-
-        self._draw_maze()
+        self._draw_maze("#DBDBDB")
 
     def event(self, key) -> None:
         """Handle the View Events ."""
         pass
 
-    def _draw_maze(self) -> None:
+    def _draw_maze(self, color: str) -> None:
         """
             Draw maze structure and its component .
         """
@@ -64,18 +63,18 @@ class MazeUI(View):
                 cell = maze[row][col]
 
                 if cell & self.NORTH:
-                    draw_line(self.screen, x, y, x + cell_size, y, 'red')
+                    draw_line(self.screen, x, y, x + cell_size, y, color)
                 if cell & self.WEST:
-                    draw_line(self.screen, x, y, x, y + cell_size, "red")
+                    draw_line(self.screen, x, y, x, y + cell_size, color)
                 if cell & self.SOUTH:
                     draw_line(
                         self.screen, x, y + cell_size, x + cell_size,
-                        y + cell_size, "red"
+                        y + cell_size, color
                     )
                 if cell & self.EAST:
                     draw_line(
                         self.screen, x + cell_size, y, x + cell_size,
-                        y + cell_size, "red"
+                        y + cell_size, color
                     )
                 x += cell_size
             y += cell_size
