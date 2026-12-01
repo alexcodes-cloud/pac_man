@@ -47,12 +47,14 @@ class GameManager:
 
         while running:
             self.screen.fill("#19191E")
+
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     running = False
                 if event.type == pygame.KEYDOWN:
                     if event.key == pygame.K_ESCAPE:
                         running = False
+
             self.view.render()
 
             pygame.display.flip()

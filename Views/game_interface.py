@@ -26,7 +26,7 @@ class MazeUI(View):
             seed=self.seed
         )
 
-        self.hud_h = 40
+        self.hud_h = 60
 
         """Directions"""
         self.NORTH = 0b0001
@@ -59,25 +59,36 @@ class MazeUI(View):
 
         for row in range(self.height):
             x = start_x
+
             for col in range(self.width):
                 cell = maze[row][col]
 
-                if cell & self.NORTH:
-                    draw_line(self.screen, x, y, x + cell_size, y, color)
-                if cell & self.WEST:
-                    draw_line(self.screen, x, y, x, y + cell_size, color)
-                if cell & self.SOUTH:
-                    draw_line(
-                        self.screen, x, y + cell_size, x + cell_size,
-                        y + cell_size, color
-                    )
-                if cell & self.EAST:
-                    draw_line(
-                        self.screen, x + cell_size, y, x + cell_size,
-                        y + cell_size, color
-                    )
+                self._draw_wall(cell, cell_size, x, y, color)
+
                 x += cell_size
+
             y += cell_size
+
+    def _draw_wall(
+        self, cell: int, cell_size: int,
+        x: int, y: int, color: str
+    ) -> None:
+        """Draw Wall"""
+
+        if cell & self.NORTH:
+            draw_line(self.screen, x, y, x + cell_size, y, color)
+        if cell & self.WEST:
+            draw_line(self.screen, x, y, x, y + cell_size, color)
+        if cell & self.SOUTH:
+            draw_line(
+                self.screen, x, y + cell_size, x + cell_size,
+                y + cell_size, color
+            )
+        if cell & self.EAST:
+            draw_line(
+                self.screen, x + cell_size, y, x + cell_size,
+                y + cell_size, color
+            )
 
     def _ghosts(self) -> None:
         pass
