@@ -1,5 +1,5 @@
 run: install
-	uv run pac_man.py game_config.json
+	uv run game_menu.py
 
 install:
 	uv sync
