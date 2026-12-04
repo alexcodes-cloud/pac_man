@@ -15,45 +15,43 @@ class GameManager:
         """
             Initialize the game manager obj
         """
-
-        """pygame logic ."""
         pygame.init()
-
         self.screen = pygame.display.set_mode(
             size=(1280, 720)
         )
 
-        """game config"""
         self.game_config = Config_Parser.parse_config(
             config_file
         )
 
-        """Views"""
-        views = {
+        self.VIEWS = {
             "menu": Menu(self.screen),
             "leaderboard": "",
             "maze": MazeUI(self.screen, self.game_config,),
             "name_page": "",
         }
 
-        """Current View"""
-        self.view = views.get("maze")
+        self.view = self.VIEWS.get("menu")
 
         self.run()
 
     def run(self) -> None:
         """Method That run the Game ."""
-        running = True
+        self.running = True
 
-        while running:
-            self.screen.fill("#19191E")
-
+        while self.running:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
-                    running = False
+                    self.running = False
+
                 if event.type == pygame.KEYDOWN:
-                    if event.key == pygame.K_ESCAPE:
-                        running = False
+                    switch = self.view.handle_event(event)
+    
+                    if switch:
+                        if switch == "exit":
+                            self.running = False
+                            continue
+                        self.view = self.VIEWS[switch]
 
             self.view.render()
 

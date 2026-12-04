@@ -12,7 +12,7 @@ class View:
         """
         ...
 
-    def event_handler(self, event: pygame.Event):
+    def handle_event(self, event: pygame.Event):
         """
             Handle the received event base on the View Type .
         """
