@@ -80,8 +80,6 @@ class MazeUI(View):
         elif key.key == pygame.K_ESCAPE:
             return "menu"
 
-
-
     def _draw_maze(self) -> None:
         """
             Draw maze structure and its component .
