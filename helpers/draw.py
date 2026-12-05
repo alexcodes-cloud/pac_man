@@ -80,29 +80,3 @@ def _draw_quarter(
         x += 1
         if d >= 0:
             y -= 1
-
-
-def draw_circle(
-        surface: Surface, cx: int, cy: int,
-        r: int, color: tuple, fill: bool = False
-) -> None:
-    """Bresenham's Circle Algorithm — outline or filled."""
-    x, y, d = 0, r, 3 - 2 * r
-
-    while x <= y:
-        if fill:
-            draw_line(surface, cx - x, cy + y, cx + x, cy + y, color)
-            draw_line(surface, cx - x, cy - y, cx + x, cy - y, color)
-            draw_line(surface, cx - y, cy + x, cx + y, cy + x, color)
-            draw_line(surface, cx - y, cy - x, cx + y, cy - x, color)
-        else:
-            for a, b in [
-                (x, y), (-x, y), (x, -y), (-x, -y),
-                (y, x), (-y, x), (y, -x), (-y, -x),
-            ]:
-                surface.set_at((cx + a, cy + b), color)
-
-        d += 4 * x + 6 if d < 0 else 4 * (x - y) + 10
-        x += 1
-        if d >= 0:
-            y -= 1
