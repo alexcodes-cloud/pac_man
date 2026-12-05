@@ -65,5 +65,6 @@ class Ghosts:
             print("You lost!")
             exit(1)
 
+    @property
     def get_position(self) -> tuple[int, int]:
         return (self.x, self.y)

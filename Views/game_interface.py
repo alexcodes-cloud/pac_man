@@ -16,13 +16,14 @@ class MazeUI(View):
         self.background = pygame.image.load("assets/test1_background.jpeg")
 
         self._init_maze_config(config)
+        self.characters = []
         self.__init_characters()
-        self._init_pacgums()
-
         self.maze = MazeGenerator(
             (self.width, self.height),
             seed=self.seed
         )
+        self._init_pacgums()
+
 
         self.NORTH = 0b0001
         self.SOUTH = 0b0100
@@ -36,12 +37,8 @@ class MazeUI(View):
         self._draw_characters()
 
     def _draw_characters(self):
-        characters = [
-            self.pacman, self.Pinky, self.Blinky,
-            self.Inky, self.Clyde
-        ]
 
-        for ch in characters:
+        for ch in self.characters:
             x, y = self.get_screen_position(
                 ch.x,
                 ch.y,
@@ -100,9 +97,11 @@ class MazeUI(View):
             x = self.start_x
             for col in range(self.width):
                 cell = self.maze.maze[row][col]
+                pos = (col, row)
 
                 self._draw_wall(cell, x, y)
-                if (col, row) in self.pacgums_pos:
+
+                if pos in self.gums_pos or pos in self.super_gums_pos:
                     self._draw_pacgums(col, row)
 
                 x += self.cell_size
@@ -155,6 +154,7 @@ class MazeUI(View):
 
         self.pacman.x = x
         self.pacman.y = y
+        self.characters.append(self.pacman)
         self.__init_ghosts()
 
     def __init_ghosts(self) -> None:
@@ -163,6 +163,7 @@ class MazeUI(View):
         self.Inky = Ghosts(x=0, y=self.height - 1, image="characters/images/ghosts/inky.png")
         self.Clyde = Ghosts(x=self.width - 1, y=self.height - 1, image="characters/images/ghosts/clyde.png")
 
+        self.characters.extend([self.Pinky, self.Blinky, self.Inky, self.Clyde])
 
     def _init_maze_config(self, config: dict) -> None:
         self.config = config
@@ -188,10 +189,23 @@ class MazeUI(View):
         self.start_y = self.hud_h
 
     def _init_pacgums(self):
-        self.pacgum_image = pygame.image.load("assets/dot1.png")
-        self.reserved = {
-            (self.pacman.x, self.pacman.y)
-        }
+        self.gum_image = pygame.image.load("assets/gum.png")
+        self.super_gum_image = pygame.image.load("assets/super_gum.png")
+        self.super_gums_pos = set()
+        self.gums_pos = set()
+
+        self.reserved = set()
+
+        for row in range(self.height):
+            for col in range(self.width):
+                cell = self.maze.maze[row][col]
+                if cell == 0b1111:
+                    self.reserved.add((col, row))
+
+        for ch in self.characters:
+            self.reserved.add(ch.get_position)
+            if not type(ch) is PacMan:
+                self.super_gums_pos.add(ch.get_position)
 
         if self.pacgums_count == -1:
             """full maze"""
@@ -199,6 +213,7 @@ class MazeUI(View):
                 (x, y)
                 for y in range(self.height)
                 for x in range(self.width)
+                if (x, y) not in self.reservedg
             }
 
         else:
@@ -206,21 +221,26 @@ class MazeUI(View):
                 (x, y)
                 for y in range(self.height)
                 for x in range(self.width)
+                if (x, y) not in self.reserved
             ]
 
-            self.pacgums_pos = set(
+            self.gums_pos = set(
                 random.sample(available_cells, self.pacgums_count)
             )
-        print(self.pacgums_pos)
 
     def _draw_pacgums(self, x: int, y: int) -> None:
-        image_w = self.pacgum_image.get_width()
-        image_h = self.pacgum_image.get_height()
+        if (x, y) in self.super_gums_pos:
+            image = self.super_gum_image
+        else:
+            image = self.gum_image
+
+        image_w = image.get_width()
+        image_h = image.get_height()
 
         screen_x, screen_y = self.get_screen_position(
             x, y, image_w, image_h
         )
 
         self.screen.blit(
-            self.pacgum_image, (screen_x, screen_y)
+            image, (screen_x, screen_y)
         )
