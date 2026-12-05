@@ -1,7 +1,7 @@
 import json
 import rich
 from typing import Any
-from default_config import default_values
+from config.default_config import default_values
 
 
 class ParseError(Exception):
