@@ -12,7 +12,7 @@ class Menu(View):
         self.height = screen.get_height()
 
         self.background = pygame.image.load(
-            "./resourses/backgound_Menu.jpeg"
+            "./assets/backgound_Menu.jpeg"
         ).convert()
 
         self.font = pygame.font.Font(None, 40)

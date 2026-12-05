@@ -11,7 +11,7 @@ class MazeUI(View):
             self, screen: pygame.Surface, config: dict
     ) -> None:
         self.screen = screen
-        self.background = pygame.image.load("resourses/game_play_background.jpeg")
+        self.background = pygame.image.load("assets/game_play_background.jpeg")
 
         self._init_maze_config(config)
         self.__init_characters()

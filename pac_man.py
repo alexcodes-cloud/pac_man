@@ -3,7 +3,6 @@ import pygame
 from game_parser import Config_Parser, ParseError
 from Views.game_interface import MazeUI
 from Views.menu import Menu
-from Views.interface import View
 
 
 class GameManager:
