@@ -4,6 +4,8 @@ from helpers.draw import draw_line
 from mazegenerator import MazeGenerator
 from characters.player import PacMan
 from characters.ghosts import Ghosts
+import random
+
 
 class MazeUI(View):
 
@@ -11,10 +13,11 @@ class MazeUI(View):
             self, screen: pygame.Surface, config: dict
     ) -> None:
         self.screen = screen
-        self.background = pygame.image.load("assets/game_play_background.jpeg")
+        self.background = pygame.image.load("assets/test1_background.jpeg")
 
         self._init_maze_config(config)
         self.__init_characters()
+        self._init_pacgums()
 
         self.maze = MazeGenerator(
             (self.width, self.height),
@@ -99,6 +102,8 @@ class MazeUI(View):
                 cell = self.maze.maze[row][col]
 
                 self._draw_wall(cell, x, y)
+                if (col, row) in self.pacgums_pos:
+                    self._draw_pacgums(col, row)
 
                 x += self.cell_size
 
@@ -166,7 +171,9 @@ class MazeUI(View):
         self.height = self.level.get('width')
         self.width = self.level.get('height')
         self.seed = self.level.get('seed')
-        self.pacgums = self.level.get('pacgums')
+        self.pacgums_count = min(
+            self.level.get('pacgums'), self.width * self.height
+        )
         self.time = self.level.get('time_limit')
         self.wall_color = "#0690EC"
 
@@ -179,3 +186,41 @@ class MazeUI(View):
             self.screen.get_width() - self.width * self.cell_size
         ) // 2
         self.start_y = self.hud_h
+
+    def _init_pacgums(self):
+        self.pacgum_image = pygame.image.load("assets/dot1.png")
+        self.reserved = {
+            (self.pacman.x, self.pacman.y)
+        }
+
+        if self.pacgums_count == -1:
+            """full maze"""
+            self.pacgums_pos = {
+                (x, y)
+                for y in range(self.height)
+                for x in range(self.width)
+            }
+
+        else:
+            available_cells = [
+                (x, y)
+                for y in range(self.height)
+                for x in range(self.width)
+            ]
+
+            self.pacgums_pos = set(
+                random.sample(available_cells, self.pacgums_count)
+            )
+        print(self.pacgums_pos)
+
+    def _draw_pacgums(self, x: int, y: int) -> None:
+        image_w = self.pacgum_image.get_width()
+        image_h = self.pacgum_image.get_height()
+
+        screen_x, screen_y = self.get_screen_position(
+            x, y, image_w, image_h
+        )
+
+        self.screen.blit(
+            self.pacgum_image, (screen_x, screen_y)
+        )
