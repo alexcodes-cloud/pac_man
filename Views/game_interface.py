@@ -15,7 +15,6 @@ class MazeUI(View):
 
         self._init_maze_config(config)
         self.__init_characters()
-        self.__init_ghosts()
 
         self.maze = MazeGenerator(
             (self.width, self.height),
@@ -34,47 +33,19 @@ class MazeUI(View):
         self._draw_characters()
 
     def _draw_characters(self):
-        x, y = self.get_screen_position(
-            self.pacman.x,
-            self.pacman.y,
-            self.pacman.image.get_width(),
-            self.pacman.image.get_height()
-        )
-        self.screen.blit(self.pacman.image, (x, y))
-        
-        x, y = self.get_screen_position(
-            self.Pinky.x,
-            self.Pinky.y,
-            self.Pinky.image.get_width(),
-            self.Pinky.image.get_height()
-        )
-        self.screen.blit(self.Pinky.image, (x, y))
+        characters = [
+            self.pacman, self.Pinky, self.Blinky,
+            self.Inky, self.Clyde
+        ]
 
-        x, y = self.get_screen_position(
-            self.Blinky.x,
-            self.Blinky.y,
-            self.Blinky.image.get_width(),
-            self.Blinky.image.get_height()
-        )
-        self.screen.blit(self.Blinky.image, (x, y))
-
-        x, y = self.get_screen_position(
-            self.Inky.x,
-            self.Inky.y,
-            self.Inky.image.get_width(),
-            self.Inky.image.get_height()
-        )
-        self.screen.blit(self.Inky.image, (x, y))
-
-        x, y = self.get_screen_position(
-            self.Clyde.x,
-            self.Clyde.y,
-            self.Clyde.image.get_width(),
-            self.Clyde.image.get_height()
-        )
-        self.screen.blit(self.Clyde.image, (x, y))
-
-
+        for ch in characters:
+            x, y = self.get_screen_position(
+                ch.x,
+                ch.y,
+                ch.image.get_width(),
+                ch.image.get_height()
+            )
+            self.screen.blit(ch.image, (x, y))
 
     def player_move(self, new_x: int, new_y: int) -> None:
         old_x, old_y = self.pacman.x, self.pacman.y
@@ -179,6 +150,7 @@ class MazeUI(View):
 
         self.pacman.x = x
         self.pacman.y = y
+        self.__init_ghosts()
 
     def __init_ghosts(self) -> None:
         self.Pinky = Ghosts(x=0, y=0, image="characters/images/ghosts/pinky.png")
