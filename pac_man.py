@@ -37,6 +37,7 @@ class GameManager:
     def run(self) -> None:
         """Method That run the Game ."""
         self.running = True
+        self.frame = 0
 
         while self.running:
             for event in pygame.event.get():
@@ -52,6 +53,13 @@ class GameManager:
                             continue
                         self.view = self.VIEWS[switch]
 
+            if isinstance(self.view, MazeUI):
+                pacman_pos = (self.view.pacman.x, self.view.pacman.y)
+                maze = self.view.maze.maze
+                if self.frame % 90 == 0:
+                    self.view.Blinky.update(pacman_pos, maze)
+            
+            self.frame += 1
             self.view.render()
 
             pygame.display.flip()

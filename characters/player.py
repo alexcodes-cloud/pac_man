@@ -24,3 +24,6 @@ class PacMan:
 
         self.x = x
         self.y = y
+
+    def get_position(self) -> tuple[int, int]:
+        return (self.x, self.y)
