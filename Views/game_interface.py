@@ -2,6 +2,7 @@ import pygame
 from Views.interface import View
 from helpers.draw import draw_line
 from mazegenerator import MazeGenerator
+from characters.player import PacMan
 
 
 class MazeUI(View):
