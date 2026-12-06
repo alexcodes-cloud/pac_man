@@ -61,10 +61,6 @@ class Ghosts:
         if len(path) >= 2:
             self.x, self.y = path[1]
 
-        if (self.x, self.y) == pacman_position:
-            print("You lost!")
-            exit(1)
-
     @property
     def get_position(self) -> tuple[int, int]:
         return (self.x, self.y)

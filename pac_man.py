@@ -58,6 +58,9 @@ class GameManager:
                 maze = self.view.game.maze
                 if self.frame % 90 == 0:
                     self.view.game.Blinky.update(pacman_pos, maze)
+                self.view.game.check_ghost_lose()
+                """To get the remaining time call the following func"""
+                # print(self.view.game.get_remaining_time())
             
             self.frame += 1
             self.view.render()
