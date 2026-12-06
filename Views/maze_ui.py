@@ -1,6 +1,4 @@
-
 import pygame
-
 from Views.View import View
 from helpers.draw import draw_line
 from backend.maze import MazeCore
@@ -19,19 +17,64 @@ class MazeUI(View):
         self.background = pygame.image.load(
             "assets/game_background.png"
         )
-
         self.game = MazeCore(config)
 
+        """Game states Waiting for Yassine to handle it proprly !"""
         self._init_ui_config()
+        self.font = pygame.font.Font(
+            None, size=int(self.hud_h * 0.6)
+        )
 
         self.gum_image = pygame.image.load("assets/gum.png")
         self.super_gum_image = pygame.image.load(
             "assets/super_gum.png"
         )
+        self.hurt_image = pygame.image.load("assets/hurt.png")
+
+    def _draw_game_states(self) -> None:
+        score = self.font.render(
+            f"SCORE: {self.game.score}", True, self.text_color
+        )
+        level = self.font.render(
+            f"LEVEL: {self.game.level}", True, self.text_color
+        )
+        time = self.font.render(
+            f"TIME: {self.game.get_remaining_time()}", True, self.text_color
+        )
+        lives = self.font.render(
+            f"LIVES:", True, self.text_color
+        )
+
+        texts = [score, level, time]
+
+        available_width = self.game.width * self.cell_size
+        total_text_width = sum(text.get_width() for text in texts)
+
+        number_of_gaps = len(texts) - 1
+        gap = max(0, (available_width - total_text_width) // number_of_gaps)
+
+        x = self.start_x
+        y = self.start_y - self.hud_h * 0.70
+
+        for text in texts:
+            self.screen.blit(text, (x, y))
+            x += text.get_width() + gap
+
+        y = self.start_y + (self.game.height * self.cell_size) + 20
+        self.screen.blit(lives, (self.start_x, y))
+
+        y -=  (self.hurt_image.get_height() * 0.34)
+        x = self.start_x + lives.get_width() - self.hurt_image.get_width() * 0.20
+
+        for _ in range(self.game.hearts):
+            self.screen.blit(self.hurt_image, (x, y))
+            x += self.hurt_image.get_width() * 0.3
+            self.screen
 
     def _init_ui_config(self):
 
         self.wall_color = "#0690EC"
+        self.text_color = "#B8DCE2"
         self.hud_h = 60
 
         self.cell_size = min(
@@ -54,6 +97,7 @@ class MazeUI(View):
         self._draw_maze()
         self._draw_pacgums()
         self._draw_characters()
+        self._draw_game_states()
 
     def _draw_maze(self):
 

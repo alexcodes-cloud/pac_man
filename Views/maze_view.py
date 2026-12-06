@@ -14,8 +14,8 @@ class MazeUI(View):
     ) -> None:
         self.screen = screen
         self.background = pygame.image.load("assets/test1_background.jpeg")
-
         self._init_maze_config(config)
+
         self.characters = []
         self.__init_characters()
         self.maze = MazeGenerator(
@@ -23,18 +23,20 @@ class MazeUI(View):
             seed=self.seed
         )
         self._init_pacgums()
+        self.score = 1337 # Waiting mr yassin to generate it :)
+        self.time = 42 # mr yassin :)
 
-
-        self.NORTH = 0b0001
-        self.SOUTH = 0b0100
         self.WEST = 0b1000
+        self.SOUTH = 0b0100
         self.EAST = 0b0010
+        self.NORTH = 0b0001
 
     def render(self) -> None:
         """Render Game Logic"""
         self.screen.blit(self.background, (0,0))
         self._draw_maze()
         self._draw_characters()
+        self._draw_game_states()
 
     def _draw_characters(self):
 
