@@ -67,6 +67,7 @@ class MazeUI(View):
 
         if not current_cell & wall:
             self.pacman.move(new_x, new_y)
+            self.__eat_gums()
 
     def handle_event(self, key: pygame.event.Event) -> None:
         """Handle the View Events ."""
@@ -204,7 +205,7 @@ class MazeUI(View):
 
         for ch in self.characters:
             self.reserved.add(ch.get_position)
-            if not type(ch) is PacMan:
+            if type(ch) is not PacMan:
                 self.super_gums_pos.add(ch.get_position)
 
         if self.pacgums_count == -1:
@@ -213,7 +214,7 @@ class MazeUI(View):
                 (x, y)
                 for y in range(self.height)
                 for x in range(self.width)
-                if (x, y) not in self.reservedg
+                if (x, y) not in self.reserved
             }
 
         else:
@@ -227,6 +228,8 @@ class MazeUI(View):
             self.gums_pos = set(
                 random.sample(available_cells, self.pacgums_count)
             )
+
+        self.gums_total = len(self.gums_pos) + len(self.super_gums_pos)
 
     def _draw_pacgums(self, x: int, y: int) -> None:
         if (x, y) in self.super_gums_pos:
@@ -244,3 +247,19 @@ class MazeUI(View):
         self.screen.blit(
             image, (screen_x, screen_y)
         )
+
+    def __eat_gums(self) -> None:
+        player_position = self.pacman.get_position()
+
+        if player_position in self.gums_pos:
+            self.gums_pos.discard(player_position)
+            self.pacman.eat += 1
+        elif player_position in self.super_gums_pos:
+            self.super_gums_pos.discard(player_position)
+            self.pacman.eat += 1
+
+        if (self.gums_total == self.pacman.eat):
+            print("You won Congratulations!")
+            exit(1)
+            
+        print("New record:", self.pacman.eat)

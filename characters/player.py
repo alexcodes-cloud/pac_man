@@ -11,6 +11,7 @@ class PacMan:
         self.left = pygame.image.load("characters/images/pacman_images/left.png")
         self.up = pygame.image.load("characters/images/pacman_images/up.png")
         self.image = self.start
+        self.eat = 0
 
     def move(self, x: int, y: int) -> None:
         if x > self.x:

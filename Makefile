@@ -5,7 +5,7 @@ install:
 	uv sync
 
 clean:
-	rm -rf __pycache__ .mypy_cache Views/__pycache__ Views/.mypy_cache helpers/__pycache__ helpers/.mypy_cache
+	find . -type d \( -name "__pycache__" -o -name ".mypy_cache" \) -prune -exec rm -rf {} +
 
 # when we finish we must remove the following exclude from flake and mypy: --exclude=resourses
 lint:
