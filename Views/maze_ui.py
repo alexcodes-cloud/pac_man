@@ -3,7 +3,7 @@ import pygame
 
 from Views.View import View
 from helpers.draw import draw_line
-from backend.maze import Maze
+from backend.maze import MazeCore
 
 
 class MazeUI(View):
@@ -17,10 +17,10 @@ class MazeUI(View):
         self.screen = screen
 
         self.background = pygame.image.load(
-            "assets/test1_background.jpeg"
+            "assets/game_background.png"
         )
 
-        self.game = Maze(config)
+        self.game = MazeCore(config)
 
         self._init_ui_config()
 
