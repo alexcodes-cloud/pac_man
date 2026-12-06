@@ -1,6 +1,6 @@
 import pygame
 from helpers.draw import draw_rect
-from Views.interface import View
+from Views.View import View
 
 
 class Menu(View):

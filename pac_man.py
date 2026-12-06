@@ -1,8 +1,8 @@
 import sys
 import pygame
 from config.game_parser import Config_Parser, ParseError
-from Views.game_interface import MazeUI
-from Views.menu import Menu
+from Views.maze_view import MazeUI
+from Views.menu_view import Menu
 
 
 class GameManager:
