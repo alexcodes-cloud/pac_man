@@ -3,6 +3,7 @@ import pygame
 from config.game_parser import Config_Parser, ParseError
 from Views.maze_ui import MazeUI
 from Views.menu_view import Menu
+from characters.player import PacMan
 
 
 class GameManager:
@@ -56,8 +57,12 @@ class GameManager:
             if isinstance(self.view, MazeUI):
                 pacman_pos = (self.view.game.pacman.x, self.view.game.pacman.y)
                 maze = self.view.game.maze
+                
                 if self.frame % 90 == 0:
-                    self.view.game.Blinky.update(pacman_pos, maze)
+                    for ch in self.view.game.characters:
+                        if not type(ch) is PacMan:
+                            ch.update(pacman_pos, maze)
+                
                 self.view.game.check_ghost_lose()
                 self.view.game.resume_time()
             

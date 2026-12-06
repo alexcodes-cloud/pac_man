@@ -55,7 +55,6 @@ class MazeCore:
         """mafih walo 7aliyan just loading the level name ex: 1"""
         self.level = self.level.get("level")
 
-
     def _init_characters(self):
 
         pacman_x = (
@@ -217,7 +216,6 @@ class MazeCore:
         if self.pause_started is None:
             self.pause_started = time.monotonic()
 
-
     def resume_time(self) -> None:
         """
         Resume the game timer after a pause
@@ -247,7 +245,6 @@ class MazeCore:
             self.game_timer += paused_duration
             self.pause_started = None
 
-
     def get_remaining_time(self) -> int:
         """Return the remaining gameplay time in seconds excluding paused time"""
         current_time = (
@@ -259,7 +256,6 @@ class MazeCore:
         elapsed = current_time - self.game_timer
 
         return max(0, int(self.time_limit - elapsed))
-
 
     def is_time_over(self) -> bool:
         """madrt biha walo just added it to track if the time is over or not"""
