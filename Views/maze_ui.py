@@ -206,7 +206,8 @@ class MazeUI(View):
             self.game.player_move(pacman.x, pacman.y + 1)
 
         elif key.key == pygame.K_ESCAPE:
+            self.game.pause_time()
             return "menu"
 
         if self.game.is_won():
-            return "won"
+            return "exit"

@@ -1,4 +1,3 @@
-
 import random
 import time
 from mazegenerator import MazeGenerator
@@ -43,11 +42,8 @@ class MazeCore:
         self._init_characters()
         self._init_pacgums()
 
-        """time_limit for the original time from the config file ex: 90s"""
         self.time_limit = self.level.get("time_limit")
-        """game_timer is the time you spend inside the game ex: 4601.02 rahom machi seconds doesnt have a format"""
         self.game_timer = time.monotonic()
-        """pause_started the exact time you stopped the game at ex: 6002.52 same here"""
         self.pause_started = None
 
         self.score = 0
