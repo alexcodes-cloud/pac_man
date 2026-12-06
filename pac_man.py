@@ -1,7 +1,7 @@
 import sys
 import pygame
 from config.game_parser import Config_Parser, ParseError
-from Views.maze_view import MazeUI
+from Views.maze_ui import MazeUI
 from Views.menu_view import Menu
 
 
@@ -54,10 +54,10 @@ class GameManager:
                         self.view = self.VIEWS[switch]
 
             if isinstance(self.view, MazeUI):
-                pacman_pos = (self.view.pacman.x, self.view.pacman.y)
-                maze = self.view.maze.maze
+                pacman_pos = (self.view.game.pacman.x, self.view.game.pacman.y)
+                maze = self.view.game.maze
                 if self.frame % 90 == 0:
-                    self.view.Blinky.update(pacman_pos, maze)
+                    self.view.game.Blinky.update(pacman_pos, maze)
             
             self.frame += 1
             self.view.render()

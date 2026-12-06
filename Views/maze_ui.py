@@ -1,9 +1,9 @@
 
 import pygame
 
-from Views.interface import View
+from Views.View import View
 from helpers.draw import draw_line
-from game.maze import Maze
+from backend.maze import Maze
 
 
 class MazeUI(View):

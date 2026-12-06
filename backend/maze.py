@@ -100,7 +100,7 @@ class Maze:
 
         for character in self.characters:
 
-            position = character.get_position()
+            position = character.get_position
 
             reserved.add(position)
 
