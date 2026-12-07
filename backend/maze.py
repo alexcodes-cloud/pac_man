@@ -2,7 +2,8 @@ import random
 import time
 from mazegenerator import MazeGenerator
 from characters.player import PacMan
-from characters.ghosts import Ghosts
+from characters.ghosts import Blinky, Pinky, Inky, Clyde
+
 
 
 class MazeCore:
@@ -56,55 +57,46 @@ class MazeCore:
         self.level = self.level.get("level")
 
     def _init_characters(self):
-
         pacman_x = (
-            self.width // 2 - 1
-            if self.width % 2 == 0
+            self.width // 2 - 1 if self.width % 2 == 0
             else self.width // 2
         )
-
         pacman_y = self.height // 2
 
-        self.pacman = PacMan(
-            x=pacman_x,
-            y=pacman_y
-        )
+        self.pacman = PacMan(x=pacman_x, y=pacman_y)
 
-        self.Pinky = Ghosts(
+        # each ghost receives maze dimensions so it can clamp targets
+        ghost_kwargs = dict(maze_w=self.width, maze_h=self.height)
+
+        self.Pinky = Pinky(
             x=0, y=0,
-            image="characters/images/ghosts/pinky.png"
+            image="characters/images/ghosts/pinky.png",
+            **ghost_kwargs
         )
-
-        self.Blinky = Ghosts(
+        self.Blinky = Blinky(
             x=self.width - 1, y=0,
-            image="characters/images/ghosts/blinky.png"
+            image="characters/images/ghosts/blinky.png",
+            **ghost_kwargs
         )
-
-        self.Inky = Ghosts(
+        self.Inky = Inky(
             x=0, y=self.height - 1,
-            image="characters/images/ghosts/inky.png"
+            image="characters/images/ghosts/inky.png",
+            **ghost_kwargs
+        )
+        self.Clyde = Clyde(
+            x=self.width - 1, y=self.height - 1,
+            image="characters/images/ghosts/clyde.png",
+            **ghost_kwargs
         )
 
-        self.Clyde = Ghosts(
-            x=self.width - 1,
-            y=self.height - 1,
-            image="characters/images/ghosts/clyde.png"
-        )
-
-        self.characters = [
-            self.pacman,
-            self.Pinky,
-            self.Blinky,
-            self.Inky,
-            self.Clyde
-        ]
+        self.characters = [self.pacman, self.Pinky, self.Blinky, self.Inky, self.Clyde]
 
         self.start_positions = {
             "pacman": self.pacman.get_position(),
-            "pinky": self.Pinky.get_position,
+            "pinky":  self.Pinky.get_position,
             "blinky": self.Blinky.get_position,
-            "inky": self.Inky.get_position,
-            "clyde": self.Clyde.get_position
+            "inky":   self.Inky.get_position,
+            "clyde":  self.Clyde.get_position,
         }
 
     def _init_pacgums(self):
@@ -284,15 +276,21 @@ class MazeCore:
         return False
 
     def reset_game(self):
-        """reset all characters to there original position check the
-        init_character function to know how i get the original position"""
-
+        """Reset logical positions and snap render positions so characters
+        don't animate back across the whole maze after dying."""
         self.pacman.x, self.pacman.y = self.start_positions["pacman"]
+        self.pacman.snap_render()
 
-        self.Pinky.x, self.Pinky.y = self.start_positions["pinky"]
+        self.Pinky.x,  self.Pinky.y  = self.start_positions["pinky"]
+        self.Pinky.snap_render()
+
         self.Blinky.x, self.Blinky.y = self.start_positions["blinky"]
-        self.Inky.x, self.Inky.y = self.start_positions["inky"]
-        self.Clyde.x, self.Clyde.y = self.start_positions["clyde"]
+        self.Blinky.snap_render()
 
+        self.Inky.x,   self.Inky.y   = self.start_positions["inky"]
+        self.Inky.snap_render()
+
+        self.Clyde.x,  self.Clyde.y  = self.start_positions["clyde"]
+        self.Clyde.snap_render()
 
         self.pacman.image = self.pacman.start

@@ -90,14 +90,18 @@ class MazeUI(View):
 
         self.start_y = self.hud_h
 
-    def render(self) -> None:
-
+    def render(self, dt: float = 0) -> None:
         self.screen.blit(self.background, (0, 0))
-
+        self._update_render_positions(dt)   # <-- new
         self._draw_maze()
         self._draw_pacgums()
         self._draw_characters()
         self._draw_game_states()
+
+    def _update_render_positions(self, dt: float) -> None:
+        """Advance every character's render position toward its logical cell."""
+        for character in self.game.characters:
+            character.update_render(dt)
 
     def _draw_maze(self):
 
@@ -143,16 +147,14 @@ class MazeUI(View):
             )
 
     def _draw_characters(self):
-
         for character in self.game.characters:
-
+            # render_x/y are floats — get_screen_position handles that now
             x, y = self.get_screen_position(
-                character.x,
-                character.y,
+                character.render_x,
+                character.render_y,
                 character.image.get_width(),
-                character.image.get_height()
+                character.image.get_height(),
             )
-
             self.screen.blit(character.image, (x, y))
 
     def _draw_pacgums(self):
@@ -175,19 +177,14 @@ class MazeUI(View):
 
     def get_screen_position(
         self,
-        x: int,
-        y: int,
+        x: float,
+        y: float,
         image_w: int,
-        image_h: int
+        image_h: int,
     ) -> tuple[int, int]:
-
-        screen_x = self.start_x + x * self.cell_size
-        screen_y = self.start_y + y * self.cell_size
-
-        screen_x += (self.cell_size - image_w) // 2
-        screen_y += (self.cell_size - image_h) // 2
-
-        return screen_x, screen_y
+        screen_x = self.start_x + x * self.cell_size + (self.cell_size - image_w) / 2
+        screen_y = self.start_y + y * self.cell_size + (self.cell_size - image_h) / 2
+        return int(screen_x), int(screen_y)
 
     def handle_event(self, key: pygame.event.Event):
 

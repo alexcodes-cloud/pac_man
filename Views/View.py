@@ -6,7 +6,7 @@ class View:
     def __init__(self, screen) -> None:
         self.screen = screen
 
-    def render(self) -> bool:
+    def render(self, dt: float = 0) -> bool:
         """
             Method That render the current View
         """

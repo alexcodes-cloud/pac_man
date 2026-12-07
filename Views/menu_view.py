@@ -29,7 +29,7 @@ class Menu(View):
         self.border_color     = (53, 105, 205)
         self.text_color       = (255, 255, 255)
     
-    def render(self):
+    def render(self, dt: float = 0):
         self.draw()
 
     def draw_button(self, text, x, y, index):
