@@ -124,8 +124,8 @@ class Blinky(Ghost):
     Shadow — always targets Pac-Man's exact cell.
     The reference point every other ghost depends on.
     """
-    def _get_target(self, px, py, dx, dy, bx, by):
-        return (px, py)
+    # def _get_target(self, px, py, dx, dy, bx, by):
+    #     return (px, py)
 
 
 class Pinky(Ghost):
@@ -133,8 +133,8 @@ class Pinky(Ghost):
     Speedy — targets 4 cells ahead of Pac-Man's current direction.
     Tries to cut Pac-Man off rather than chase from behind.
     """
-    def _get_target(self, px, py, dx, dy, bx, by):
-        return (px + dx * 4, py + dy * 4)
+    # def _get_target(self, px, py, dx, dy, bx, by):
+    #     return (px + dx * 4, py + dy * 4)
 
 
 class Inky(Ghost):
@@ -145,13 +145,13 @@ class Inky(Ghost):
         pivot  = PacMan + 2 * direction
         target = pivot + (pivot - Blinky)   ← reflect Blinky through pivot
     """
-    def _get_target(self, px, py, dx, dy, bx, by):
-        pivot_x = px + dx * 2
-        pivot_y = py + dy * 2
-        return (
-            pivot_x + (pivot_x - bx),
-            pivot_y + (pivot_y - by),
-        )
+    # def _get_target(self, px, py, dx, dy, bx, by):
+    #     pivot_x = px + dx * 2
+    #     pivot_y = py + dy * 2
+    #     return (
+    #         pivot_x + (pivot_x - bx),
+    #         pivot_y + (pivot_y - by),
+    #     )
 
 
 class Clyde(Ghost):
@@ -164,6 +164,6 @@ class Clyde(Ghost):
         super().__init__(*args, **kwargs)
         self._corner = (0, self.maze_h - 1)
 
-    def _get_target(self, px, py, dx, dy, bx, by):
-        dist = abs(self.x - px) + abs(self.y - py)
-        return (px, py) if dist > 8 else self._corner
+    # def _get_target(self, px, py, dx, dy, bx, by):
+    #     dist = abs(self.x - px) + abs(self.y - py)
+    #     return (px, py) if dist > 8 else self._corner
