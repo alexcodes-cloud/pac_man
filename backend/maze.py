@@ -141,7 +141,6 @@ class MazeCore:
             self.gums_pos = set(available_cells)
 
         else:
-
             count = min(
                 self.pacgums_count,
                 len(available_cells)
