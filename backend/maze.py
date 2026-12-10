@@ -19,8 +19,8 @@ class MazeCore:
         self.player_config = config.get("player")
 
         self.level_name = self.level.get("level")
-        self.width = self.level.get("height")
-        self.height = self.level.get("width")
+        self.width = self.level.get("width")
+        self.height = self.level.get("height")
         self.seed = self.level.get("seed")
 
         self.pacgums_count = min(
