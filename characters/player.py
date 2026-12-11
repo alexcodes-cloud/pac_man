@@ -15,9 +15,12 @@ class PacMan:
         self.eat = 0
         self.moving = False
 
+        self.x_pxl = 0
+        self.y_pxl = 0
+
         self._init_images()
 
-    def move(self, x: int, y: int) -> None:
+    def move(self, x: int, y: int, x_pxl: float, y_pxl: float) -> None:
         if self.moving:
             return
 
@@ -30,14 +33,22 @@ class PacMan:
         elif y < self.y:
             self.image = self.up
 
+        self.x_pxl = x_pxl
+        self.y_pxl = y_pxl
+
         self.target_x = x
         self.target_y = y
+
+        self.moving = True
 
     def get_position(self) -> tuple[int, int]:
         return (self.x, self.y)
 
     def update(self, dt: float) -> None:
-        pass
+        if not self.moving:
+            return
+
+        
 
     def _init_images(self) -> None:
         self.start = pygame.image.load("characters/images/pacman_images/start.png")
