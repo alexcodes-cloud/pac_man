@@ -57,6 +57,8 @@ class Ghosts:
         return []
 
     def update(self, pacman_position: tuple[int, int], maze):
+
+        """it need to sperate the bfs from the update position base on the frames state ."""
         path = self.bfs((self.x, self.y), pacman_position, maze)
         if len(path) >= 2:
             self.x, self.y = path[1]

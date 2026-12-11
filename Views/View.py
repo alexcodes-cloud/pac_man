@@ -17,3 +17,6 @@ class View:
             Handle the received event base on the View Type .
         """
         ...
+
+    def update(self, dt: float) -> None:
+        ...

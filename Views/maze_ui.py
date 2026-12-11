@@ -2,6 +2,7 @@ import pygame
 from Views.View import View
 from helpers.draw import draw_line
 from backend.maze import MazeCore
+from characters.player import PacMan
 
 
 class MazeUI(View):
@@ -211,3 +212,12 @@ class MazeUI(View):
 
         if self.game.is_won():
             return "exit"
+
+    def update(self, dt: float) -> None:
+
+        for char in self.game.characters:
+            if type(char) is PacMan:
+                char.update(dt)
+                continue
+            # char.update()
+            
