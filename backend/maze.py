@@ -179,7 +179,7 @@ class MazeCore:
         if current_cell & wall:
             return False
 
-        self.pacman.move(new_x, new_y)
+        self.pacman.move(new_x, new_y, 0, 0)
 
         self._eat_gums()
 

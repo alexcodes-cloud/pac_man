@@ -9,21 +9,20 @@ class GameManager:
     """Manage game logic and view switching."""
 
     def __init__(self, config_file: str) -> None:
+
         pygame.init()
 
         self.screen = pygame.display.set_mode(size=(1280, 720))
-
         self.game_config = Config_Parser.parse_config(config_file)
-
         self.VIEWS = {
             "menu": Menu(self.screen),
             "leaderboard": "",
             "maze": MazeUI(self.screen, self.game_config),
             "name_page": "",
         }
-
         self.view = self.VIEWS["menu"]
-
+        self.FPS = 60
+        self.FRAMRE_TIME = 1 / 60
         self.run()
 
     def run(self) -> None:
@@ -58,5 +57,4 @@ class GameManager:
             self.view.update(dt)
 
             self.view.render()
-            print(dt)
             pygame.display.flip()
