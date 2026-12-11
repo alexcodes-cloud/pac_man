@@ -2,25 +2,14 @@ import pygame
 
 
 class PacMan:
-    def __init__(self, x: int, y: int):
-        self.x = x
-        self.y = y
+    def __init__(self, x: int, y: int, v_x: float, v_y: float) -> None:
 
-        self.visual_x = 0.0
-        self.visual_y = 0.0
-        self.target_x = 0
-        self.target_y = 0
-
-        self.speed = 120
+        self.speed = 250
         self.eat = 0
-        self.moving = False
-
-        self.x_pxl = 0
-        self.y_pxl = 0
-
+        self._init_position(x, y, v_x, v_y)
         self._init_images()
 
-    def move(self, x: int, y: int, x_pxl: float, y_pxl: float) -> None:
+    def move(self, x: int, y: int, x_pxl: int, y_pxl: int) -> None:
         if self.moving:
             return
 
@@ -48,7 +37,26 @@ class PacMan:
         if not self.moving:
             return
 
-        
+        distance = self.speed * dt
+
+        dx = self.x_pxl - self.visual_x
+        dy = self.y_pxl - self.visual_y
+
+        if abs(dx) <= distance and abs(dy) <= distance:
+            self.visual_x = self.x_pxl
+            self.visual_y = self.y_pxl
+
+            self.x = self.target_x
+            self.y = self.target_y
+
+            self.moving = False
+            return
+
+        if dx != 0:
+            self.visual_x += (1 if dx > 0 else -1) * distance
+
+        if dy != 0:
+            self.visual_y += (1 if dy > 0 else -1) * distance
 
     def _init_images(self) -> None:
         self.start = pygame.image.load("characters/images/pacman_images/start.png")
@@ -57,3 +65,23 @@ class PacMan:
         self.left = pygame.image.load("characters/images/pacman_images/left.png")
         self.up = pygame.image.load("characters/images/pacman_images/up.png")
         self.image = self.start
+
+    def _init_position(
+        self, x: int, y: int, v_x: int, v_y: int,
+        
+    ) -> None:
+        self.x = x
+        self.y = y
+
+        self.visual_x = v_x
+        self.visual_y = v_y
+
+        self.target_x = x
+        self.target_y = y
+        
+        self.moving = False
+ 
+        self.x_pxl = v_x
+        self.y_pxl = v_y
+
+

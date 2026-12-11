@@ -17,7 +17,6 @@ class MazeCore:
         self.level = config.get("levels").pop(0)
         self.score_config = config.get("score")
         self.player_config = config.get("player")
-
         self.level_name = self.level.get("level")
         self.width = self.level.get("width")
         self.height = self.level.get("height")
@@ -67,7 +66,9 @@ class MazeCore:
 
         self.pacman = PacMan(
             x=pacman_x,
-            y=pacman_y
+            y=pacman_y,
+            v_x=0.0,
+            v_y=0.0
         )
 
         self.Pinky = Ghosts(
@@ -155,7 +156,9 @@ class MazeCore:
             len(self.super_gums_pos)
         )
 
-    def player_move(self, new_x: int, new_y: int) -> bool:
+    def player_move(
+        self, new_x: int, new_y: int, screan_x: int, screan_y: int
+    ) -> bool:
 
         old_x, old_y = self.pacman.get_position()
 
@@ -179,7 +182,9 @@ class MazeCore:
         if current_cell & wall:
             return False
 
-        self.pacman.move(new_x, new_y, 0, 0)
+        self.pacman.move(
+            new_x, new_y, screan_x, screan_y
+        )
 
         self._eat_gums()
 

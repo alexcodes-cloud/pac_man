@@ -32,6 +32,17 @@ class MazeUI(View):
         )
         self.hurt_image = pygame.image.load("assets/hurt.png")
 
+        self.game.pacman.visual_x, self.game.pacman.visual_y = self.get_screen_position(
+            self.game.pacman.x, self.game.pacman.y,
+            self.game.pacman.image.get_width(),
+            self.game.pacman.image.get_height(),
+        )
+        self.game.pacman.x_pxl, self.game.pacman.y_pxl = self.get_screen_position(
+            self.game.pacman.x, self.game.pacman.y,
+            self.game.pacman.image.get_width(),
+            self.game.pacman.image.get_height(),
+        )
+
     def _draw_game_states(self) -> None:
         score = self.font.render(
             f"SCORE: {self.game.score}", True, self.text_color
@@ -146,7 +157,10 @@ class MazeUI(View):
     def _draw_characters(self):
 
         for character in self.game.characters:
-
+            if type(character) is PacMan:
+                x, y = character.visual_x, character.visual_y
+                self.screen.blit(character.image, (x, y))
+                continue
             x, y = self.get_screen_position(
                 character.x,
                 character.y,
@@ -191,27 +205,37 @@ class MazeUI(View):
         return screen_x, screen_y
 
     def handle_event(self, key: pygame.event.Event):
-
         pacman = self.game.pacman
 
+        new_x, new_y = pacman.x, pacman.y
+
         if key.key in (pygame.K_UP, pygame.K_w):
-            self.game.player_move(pacman.x, pacman.y - 1)
-
+            new_y -= 1
         elif key.key in (pygame.K_RIGHT, pygame.K_d):
-            self.game.player_move(pacman.x + 1, pacman.y)
-
+            new_x += 1
         elif key.key in (pygame.K_LEFT, pygame.K_a):
-            self.game.player_move(pacman.x - 1, pacman.y)
-
+            new_x -= 1
         elif key.key in (pygame.K_DOWN, pygame.K_s):
-            self.game.player_move(pacman.x, pacman.y + 1)
-
+            new_y += 1
         elif key.key == pygame.K_ESCAPE:
             self.game.pause_time()
             return "menu"
+        else:
+            return
 
-        if self.game.is_won():
-            return "exit"
+        screen_x, screen_y = self.get_screen_position(
+            new_x,
+            new_y,
+            pacman.image.get_width(),
+            pacman.image.get_height()
+        )
+
+        self.game.player_move(
+            new_x,
+            new_y,
+            screen_x,
+            screen_y
+        )
 
     def update(self, dt: float) -> None:
 
@@ -220,4 +244,3 @@ class MazeUI(View):
                 char.update(dt)
                 continue
             # char.update()
-            

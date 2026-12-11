@@ -55,6 +55,12 @@ class GameManager:
                 break
 
             self.view.update(dt)
-
             self.view.render()
+
             pygame.display.flip()
+
+            frame_duration = time.perf_counter() - current_time
+
+            if frame_duration < self.FRAMRE_TIME:
+                remaining = self.FRAMRE_TIME - frame_duration
+                time.sleep(remaining)
