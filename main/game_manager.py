@@ -22,7 +22,7 @@ class GameManager:
         }
         self.view = self.VIEWS["menu"]
         self.FPS = 60
-        self.FRAMRE_TIME = 1 / 60
+        self.FRAMRE_TIME = 1 / self.FPS
         self.run()
 
     def run(self) -> None:
@@ -57,10 +57,10 @@ class GameManager:
             self.view.update(dt)
             self.view.render()
 
-            pygame.display.flip()
-
             frame_duration = time.perf_counter() - current_time
 
             if frame_duration < self.FRAMRE_TIME:
                 remaining = self.FRAMRE_TIME - frame_duration
                 time.sleep(remaining)
+
+            pygame.display.flip()

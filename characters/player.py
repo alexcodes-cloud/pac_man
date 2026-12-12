@@ -79,3 +79,21 @@ class PacMan:
         self.target_pxl = v_x
         self.y_pxl = v_y
         self.moving = False
+
+    def _try_move(self) -> None:
+        if self.next_direction is None:
+            return
+
+        directions = {
+            "right": (1, 0),
+            "left": (-1, 0),
+            "up": (0, -1),
+            "down": (0, 1),
+        }
+
+        dx, dy = directions[self.next_direction]
+
+        new_x = self.x + dx
+        new_y = self.y + dy
+        # Need to validate from the core part to check the walls
+        # if the move is possible !!!!!!!!!!
