@@ -157,7 +157,7 @@ class MazeCore:
         )
 
     def player_move(
-        self, new_x: int, new_y: int, screan_x: int, screan_y: int
+        self, new_x: int, new_y: int, next_target_x: int, next_target_y: int
     ) -> bool:
 
         old_x, old_y = self.pacman.get_position()
@@ -183,7 +183,7 @@ class MazeCore:
             return False
 
         self.pacman.move(
-            new_x, new_y, screan_x, screan_y
+            new_x, new_y, next_target_x, next_target_y
         )
 
         self._eat_gums()

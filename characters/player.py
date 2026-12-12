@@ -79,3 +79,9 @@ class PacMan:
         self.target_pxl_x = v_x
         self.target_pxl_y = v_y
         self.moving = False
+
+    def sync_visual_position(self, screen_x: float, screen_y: float) -> None:
+        self.visual_x = screen_x
+        self.visual_y = screen_y
+        self.target_pxl_x = screen_x
+        self.target_pxl_y = screen_y

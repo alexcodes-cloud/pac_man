@@ -20,23 +20,26 @@ class MazeUI(View):
         )
         self.game = MazeCore(config)
 
-        """Game states Waiting for Yassine to handle it proprly !"""
         self._init_ui_config()
+        self._sync_character_positions()
+
         self.font = pygame.font.Font(
             None, size=int(self.hud_h * 0.6)
         )
-
         self.gum_image = pygame.image.load("assets/gum.png")
         self.super_gum_image = pygame.image.load(
             "assets/super_gum.png"
         )
         self.hurt_image = pygame.image.load("assets/hurt.png")
 
-        self.game.pacman.visual_x, self.game.pacman.visual_y = self.get_screen_position(
-            self.game.pacman.x, self.game.pacman.y,
-            self.game.pacman.image.get_width(),
-            self.game.pacman.image.get_height(),
-        )
+    def _sync_character_positions(self) -> None:
+        for character in self.game.characters:
+            screen_x, screen_y = self.get_screen_position(
+                character.x, character.y,
+                character.image.get_width(),
+                character.image.get_height()
+            )
+            character.sync_visual_position(screen_x, screen_y)
 
     def _draw_game_states(self) -> None:
         score = self.font.render(
@@ -150,20 +153,11 @@ class MazeUI(View):
             )
 
     def _draw_characters(self):
-
         for character in self.game.characters:
-            if type(character) is PacMan:
-                x, y = character.visual_x, character.visual_y
-                self.screen.blit(character.image, (x, y))
-                continue
-            x, y = self.get_screen_position(
-                character.x,
-                character.y,
-                character.image.get_width(),
-                character.image.get_height()
+            self.screen.blit(
+                character.image,
+                (int(character.visual_x), int(character.visual_y))
             )
-
-            self.screen.blit(character.image, (x, y))
 
     def _draw_pacgums(self):
 
@@ -233,9 +227,10 @@ class MazeUI(View):
         )
 
     def update(self, dt: float) -> None:
+        pacman_position = self.game.pacman.get_position()
 
         for char in self.game.characters:
             if type(char) is PacMan:
                 char.update(dt)
-                continue
-            # char.update()
+            else:
+                char.update(dt, pacman_position, self.game.maze, self.get_screen_position)
