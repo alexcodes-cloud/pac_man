@@ -13,46 +13,42 @@ class MazeCore:
     WEST = 0b1000
 
     def __init__(self, config: dict):
-
-        self.level = config.get("levels").pop(0)
+        self.config = config
         self.score_config = config.get("score")
         self.player_config = config.get("player")
-        self.level_name = self.level.get("level")
-        self.width = self.level.get("width")
-        self.height = self.level.get("height")
-        self.seed = self.level.get("seed")
+        self.hearts = self.player_config.get("hearts")
 
+        self.score = 0
+        self.game_over = False
+        self.game_won = False
+
+        self._load_level(config.get("levels").pop(0))
+
+    def _load_level(self, level: dict):
+        self.level_name = level.get("level")
+        self.width = level.get("width")
+        self.height = level.get("height")
+        self.seed = level.get("seed")
         self.pacgums_count = min(
-            self.level.get("pacgums"),
+            level.get("pacgums"),
             self.width * self.height
         )
-
-        self.time = self.level.get("time_limit")
+        self.time_limit = level.get("time_limit")
 
         self.maze_generator = MazeGenerator(
             (self.width, self.height),
             seed=self.seed
         )
-
         self.maze = self.maze_generator.maze
 
         self.characters = []
-
         self._init_characters()
         self._init_pacgums()
 
-        self.time_limit = self.level.get("time_limit")
         self.game_timer = time.monotonic()
         self.pause_started = None
 
-        self.score = 0
-
-        self.game_over = False
-
-        self.hearts = self.player_config.get("hearts")
-
-        """mafih walo 7aliyan just loading the level name ex: 1"""
-        self.level = self.level.get("level")
+        self.level = level.get("level")
 
     def _init_characters(self):
 
@@ -191,19 +187,20 @@ class MazeCore:
         return True
 
     def _eat_gums(self):
+        if self.pacman.moving:
+            return
+
         position = self.pacman.get_position()
 
         if position in self.gums_pos:
             self.gums_pos.discard(position)
             self.pacman.eat += 1
             self.score += self.score_config.get("pacgum")
-            print(self.score)
 
         elif position in self.super_gums_pos:
             self.super_gums_pos.discard(position)
             self.pacman.eat += 1
             self.score += self.score_config.get("super_pacgum")
-            print(self.score)
 
     def is_won(self) -> bool:
         return self.pacman.eat == self.gums_total
@@ -275,14 +272,12 @@ class MazeCore:
 
             if ghost.get_position == pacman_position:
                 self.hearts -= 1
-                print(self.hearts)
 
                 if self.hearts <= 0:
                     self.game_over = True
-                    print("You lost the game!")
-                    exit(1)
+                else:
+                    self.reset_game()
 
-                self.reset_game()
                 return True
 
         return False
@@ -300,3 +295,31 @@ class MazeCore:
 
 
         self.pacman.image = self.pacman.start
+    
+    def _load_next_level(self) -> str:
+        remain_levels = self.config.get("levels")
+
+        if remain_levels:
+            self._load_level(remain_levels.pop(0))
+            return "next_level"
+
+        self.game_won = True
+        return "won"
+    
+    def update_stats(self) -> str:
+        if self.game_over:
+            return "game_over"
+
+        if self.check_ghost_lose():
+            return "game_over" if self.game_over else "hit"
+
+        if self.is_time_over():
+            self.game_over = True
+            return "time_over"
+
+        self._eat_gums()
+
+        if self.is_won():
+            return self._load_next_level()
+
+        return None
