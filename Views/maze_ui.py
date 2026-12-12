@@ -37,11 +37,6 @@ class MazeUI(View):
             self.game.pacman.image.get_width(),
             self.game.pacman.image.get_height(),
         )
-        self.game.pacman.x_pxl, self.game.pacman.y_pxl = self.get_screen_position(
-            self.game.pacman.x, self.game.pacman.y,
-            self.game.pacman.image.get_width(),
-            self.game.pacman.image.get_height(),
-        )
 
     def _draw_game_states(self) -> None:
         score = self.font.render(
