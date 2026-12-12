@@ -9,7 +9,7 @@ class PacMan:
         self._init_position(x, y, v_x, v_y)
         self._init_images()
 
-    def move(self, x: int, y: int, target_pxl: int, y_pxl: int) -> None:
+    def move(self, x: int, y: int, target_pxl_x: int, target_pxl_y: int) -> None:
         if self.moving:
             return
 
@@ -22,8 +22,8 @@ class PacMan:
         elif y < self.y:
             self.image = self.up
 
-        self.target_pxl = target_pxl
-        self.y_pxl = y_pxl
+        self.target_pxl_x = target_pxl_x
+        self.target_pxl_y = target_pxl_y
 
         self.target_x = x
         self.target_y = y
@@ -39,12 +39,12 @@ class PacMan:
 
         distance = self.speed * dt
 
-        dx = self.target_pxl - self.visual_x
-        dy = self.y_pxl - self.visual_y
+        dx = self.target_pxl_x - self.visual_x
+        dy = self.target_pxl_y - self.visual_y
 
         if abs(dx) <= distance and abs(dy) <= distance:
-            self.visual_x = self.target_pxl
-            self.visual_y = self.y_pxl
+            self.visual_x = self.target_pxl_x
+            self.visual_y = self.target_pxl_y
 
             self.x = self.target_x
             self.y = self.target_y
