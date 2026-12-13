@@ -117,8 +117,7 @@ class Ghosts:
         path = self.bfs((self.x, self.y), pacman_position, maze)
 
         if len(path) < 2:
-            print("you lost")
-            exit(1)
+            return
 
         next_x, next_y = path[1]
 

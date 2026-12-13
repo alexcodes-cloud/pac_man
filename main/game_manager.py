@@ -54,7 +54,11 @@ class GameManager:
             if not self.running:
                 break
 
-            self.view.update(dt)
+            switch = self.view.update(dt)
+
+            if switch:
+                self.view = self.VIEWS[switch]
+
             self.view.render()
 
             frame_duration = time.perf_counter() - current_time

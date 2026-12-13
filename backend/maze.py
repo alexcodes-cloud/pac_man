@@ -259,18 +259,27 @@ class MazeCore:
         return max(0, int(self.time_limit - elapsed))
 
     def is_time_over(self) -> bool:
-        """madrt biha walo just added it to track if the time is over or not"""
+        """track the time is it over or not, True if over False if not"""
         return self.get_remaining_time() <= 0
 
     def check_ghost_lose(self) -> bool:
         """checking for all ghost characters if you got ate by them"""
 
         pacman_position = self.pacman.get_position()
+        pacman_target = (self.pacman.target_x, self.pacman.target_y)
 
-        """excluded the first character cause its pacman"""
+
         for ghost in self.characters[1:]:
+            ghost_position = ghost.get_position
+            ghost_target = (ghost.target_x, ghost.target_y)
 
-            if ghost.get_position == pacman_position:
+            same_cell = ghost_position == pacman_position
+            crossed_paths = (
+                ghost_position == pacman_target and
+                ghost_target == pacman_position
+            )
+
+            if same_cell or crossed_paths:
                 self.hearts -= 1
 
                 if self.hearts <= 0:
@@ -283,18 +292,25 @@ class MazeCore:
         return False
 
     def reset_game(self):
-        """reset all characters to there original position check the
-        init_character function to know how i get the original position"""
+        """reset all characters to there original position
+        + quick note: told you to add the target stuffs i added them now"""
 
-        self.pacman.x, self.pacman.y = self.start_positions["pacman"]
-
-        self.Pinky.x, self.Pinky.y = self.start_positions["pinky"]
-        self.Blinky.x, self.Blinky.y = self.start_positions["blinky"]
-        self.Inky.x, self.Inky.y = self.start_positions["inky"]
-        self.Clyde.x, self.Clyde.y = self.start_positions["clyde"]
-
+        for character, (x, y) in [
+            (self.pacman, self.start_positions["pacman"]),
+            (self.Pinky, self.start_positions["pinky"]),
+            (self.Blinky, self.start_positions["blinky"]),
+            (self.Inky, self.start_positions["inky"]),
+            (self.Clyde, self.start_positions["clyde"]),
+        ]:
+            character.x = x
+            character.y = y
+            character.target_x = x
+            character.target_y = y
+            character.moving = False
 
         self.pacman.image = self.pacman.start
+        self.pacman.direction = "start"
+        self.pacman.next_direction = "start"
 
     def _can_move(self, new_x: int, new_y: int) -> bool:
         """Check whether Pac-Man can move to the target cell."""

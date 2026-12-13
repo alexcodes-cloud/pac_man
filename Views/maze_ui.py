@@ -223,10 +223,22 @@ class MazeUI(View):
         for char in self.game.characters:
             if type(char) is PacMan:
                 char.update(dt)
-                self._player_movement()
             else:
                 char.update(dt, pacman_position, self.game.maze, self.get_screen_position)
-        self.game.update_stats()
+
+        result = self.game.update_stats()
+
+        if result == "hit":
+            self._sync_character_positions()
+        elif result in ("game_over", "won"):
+            return "menu"
+        elif result == "next_level":
+            self._init_ui_config()
+            self._sync_character_positions()
+
+        self._player_movement()
+
+        return None
 
     def _player_movement(self) -> None:
         pacman = self.game.pacman
