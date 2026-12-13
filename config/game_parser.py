@@ -2,11 +2,7 @@ import json
 import rich
 from typing import Any
 from config.default_config import default_values
-
-
-class ParseError(Exception):
-    ...
-
+from errors.errors import ParseError
 
 class Config_Parser:
     @staticmethod

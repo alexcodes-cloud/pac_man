@@ -3,6 +3,7 @@ import pygame
 from config.game_parser import Config_Parser
 from Views.maze_ui import MazeUI
 from Views.menu_view import Menu
+from Views.name import NameView
 
 
 class GameManager:
@@ -18,7 +19,10 @@ class GameManager:
             "menu": Menu(self.screen),
             "leaderboard": "",
             "maze": MazeUI(self.screen, self.game_config),
-            "name_page": "",
+            "name": NameView(
+                self.screen,
+                self.game_config.get("highscore_filename")
+            ),
         }
         self.view = self.VIEWS["menu"]
         self.FPS = 60
@@ -31,12 +35,14 @@ class GameManager:
         previous_time = time.perf_counter()
 
         while self.running:
+            self.screen.fill('black')
 
             current_time = time.perf_counter()
             dt = current_time - previous_time
             previous_time = current_time
 
             for event in pygame.event.get():
+
                 if event.type == pygame.QUIT:
                     self.running = False
                     continue

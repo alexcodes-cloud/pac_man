@@ -27,7 +27,7 @@ class MazeCore:
         self.game_over = False
         self.game_won = False
 
-        self.level_index = 9
+        self.level_index = 0
         self._load_level(self.levels[self.level_index])
 
     def _load_level(self, level: dict):
@@ -378,3 +378,4 @@ class MazeCore:
         self.game_won = False
         self.level_index = 0
         self._load_level(self.levels[self.level_index])
+

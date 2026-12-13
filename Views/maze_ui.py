@@ -3,6 +3,7 @@ from Views.View import View
 from helpers.draw import draw_line
 from backend.maze_logic import MazeCore
 from characters.player import PacMan
+from backend.events import GameEvent, GameEventType
 
 
 class MazeUI(View):
@@ -229,17 +230,25 @@ class MazeUI(View):
         """Update the following stats with the correct event type"""
         result = self.game.update_stats()
 
-        if result == "hit":
-            self._sync_character_positions()
-        elif result in ("game_over", "won"):
-            return "menu"
-        elif result == "next_level":
-            self._init_ui_config()
-            self._sync_character_positions()
+        if result:
+            print(result.event_type)
+            if result.event_type == GameEventType.HIT:
+                self._sync_character_positions()
+
+            elif result.event_type in (
+                GameEventType.GAME_OVER, GameEventType.WON
+            ):
+                self.game.reset_game()
+                self._init_ui_config()
+                self._sync_character_positions()
+                return "name"
+
+            elif result.event_type == GameEventType.NEXT_LEVEL:
+                self._init_ui_config()
+                self._sync_character_positions()
 
         self._player_movement()
 
-        return None
 
     def _player_movement(self) -> None:
         pacman = self.game.pacman
