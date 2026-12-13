@@ -226,6 +226,7 @@ class MazeUI(View):
                 self._player_movement()
             else:
                 char.update(dt, pacman_position, self.game.maze, self.get_screen_position)
+        self.game.update_stats()
 
     def _player_movement(self) -> None:
         pacman = self.game.pacman
