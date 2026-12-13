@@ -21,7 +21,7 @@ class GameManager:
             "name_page": "",
         }
         self.view = self.VIEWS["menu"]
-        self.FPS = 60
+        self.FPS = 120
         self.FRAMRE_TIME = 1 / self.FPS
         self.run()
 

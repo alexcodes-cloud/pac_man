@@ -6,11 +6,25 @@ class PacMan:
 
         self.speed = 250
         self.eat = 0
+        
         self._init_position(x, y, v_x, v_y)
-        self._init_images()
+        
+        self.moving = False
+        
+        self._set_directions()
+        
+        self.direction: str = "start"
+        self.next_direction: str = self.direction
+
+    def get_direction(self, x: int, y:int) -> str:
+        new_x = x - self.x
+        new_y = y - self.y
+
+        return self.directions_to_str[(new_x, new_y)]
 
     def move(self, x: int, y: int, target_pxl_x: int, target_pxl_y: int) -> None:
         if self.moving:
+            self.next_direction = self.get_direction(x, y)
             return
 
         if x > self.x:
@@ -32,6 +46,11 @@ class PacMan:
 
     def get_position(self) -> tuple[int, int]:
         return (self.x, self.y)
+
+    def get_next_position(self, direction: str) -> tuple[int, int]:
+        d_x, d_y = self.set_of_directions[direction]
+
+        return (self.x + d_x, self.y + d_y)
 
     def update(self, dt: float) -> None:
         if not self.moving:
@@ -58,13 +77,39 @@ class PacMan:
         if dy != 0:
             self.visual_y += (1 if dy > 0 else -1) * distance
 
-    def _init_images(self) -> None:
+    def set_direction(self, direction: str) -> None:
+        if direction in self.set_of_directions:
+            self.next_direction = direction
+
+    def _set_directions(self) -> dict:
+
         self.start = pygame.image.load("characters/images/pacman_images/start.png")
         self.down = pygame.image.load("characters/images/pacman_images/down.png")
         self.right = pygame.image.load("characters/images/pacman_images/right.png")
         self.left = pygame.image.load("characters/images/pacman_images/left.png")
         self.up = pygame.image.load("characters/images/pacman_images/up.png")
         self.image = self.start
+
+        self.images = {
+            "right": self.right,
+            "left": self.left,
+            "up": self.up,
+            "down": self.down,
+            "start": self.start
+        }
+
+        self.set_of_directions = {
+            "right": (1, 0),
+            "left": (-1, 0),
+            "up": (0, -1),
+            "down": (0, 1),
+            "start": (0, 0)
+        }
+
+        self.directions_to_str = {
+            dir: name
+            for name, dir in self.set_of_directions.items()
+        }
 
     def _init_position(
         self, x: int, y: int, v_x: int, v_y: int,
@@ -78,7 +123,6 @@ class PacMan:
         self.target_y = y
         self.target_pxl_x = v_x
         self.target_pxl_y = v_y
-        self.moving = False
 
     def sync_visual_position(self, screen_x: float, screen_y: float) -> None:
         self.visual_x = screen_x

@@ -32,6 +32,17 @@ class MazeUI(View):
         )
         self.hurt_image = pygame.image.load("assets/hurt.png")
 
+        self.events_directions = {
+            pygame.K_RIGHT: "right",
+            pygame.K_d: "right",
+            pygame.K_LEFT: "left",
+            pygame.K_a: "left",
+            pygame.K_UP: "up",
+            pygame.K_w: "up",
+            pygame.K_DOWN: "down",
+            pygame.K_s: "down"
+        }
+
     def _sync_character_positions(self) -> None:
         for character in self.game.characters:
             screen_x, screen_y = self.get_screen_position(
@@ -193,24 +204,45 @@ class MazeUI(View):
 
         return screen_x, screen_y
 
-    def handle_event(self, key: pygame.event.Event):
-        pacman = self.game.pacman
+    def handle_event(
+        self, key: pygame.event.Event
+    ) -> str:
 
-        new_x, new_y = pacman.x, pacman.y
-
-        if key.key in (pygame.K_UP, pygame.K_w):
-            new_y -= 1
-        elif key.key in (pygame.K_RIGHT, pygame.K_d):
-            new_x += 1
-        elif key.key in (pygame.K_LEFT, pygame.K_a):
-            new_x -= 1
-        elif key.key in (pygame.K_DOWN, pygame.K_s):
-            new_y += 1
-        elif key.key == pygame.K_ESCAPE:
+        if key.key == pygame.K_ESCAPE:
             self.game.pause_time()
             return "menu"
-        else:
+
+        direction = self.events_directions.get(key.key)
+
+        if direction:
+            self.game.pacman.set_direction(direction)
+
+    def update(self, dt: float) -> None:
+        pacman_position = self.game.pacman.get_position()
+
+        for char in self.game.characters:
+            if type(char) is PacMan:
+                char.update(dt)
+                self._player_movement()
+            else:
+                char.update(dt, pacman_position, self.game.maze, self.get_screen_position)
+
+    def _player_movement(self) -> None:
+        pacman = self.game.pacman
+
+        if pacman.moving:
             return
+
+        if self.game._can_move(*pacman.get_next_position(pacman.next_direction)):
+            pacman.direction = pacman.next_direction
+
+
+        dx, dy = pacman.set_of_directions[
+            self.game.pacman.direction
+        ]
+
+        new_x = pacman.x + dx
+        new_y = pacman.y + dy
 
         screen_x, screen_y = self.get_screen_position(
             new_x,
@@ -220,17 +252,5 @@ class MazeUI(View):
         )
 
         self.game.player_move(
-            new_x,
-            new_y,
-            screen_x,
-            screen_y
+            new_x, new_y, screen_x, screen_y
         )
-
-    def update(self, dt: float) -> None:
-        pacman_position = self.game.pacman.get_position()
-
-        for char in self.game.characters:
-            if type(char) is PacMan:
-                char.update(dt)
-            else:
-                char.update(dt, pacman_position, self.game.maze, self.get_screen_position)

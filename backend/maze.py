@@ -300,3 +300,27 @@ class MazeCore:
 
 
         self.pacman.image = self.pacman.start
+
+    def _can_move(self, new_x: int, new_y: int) -> bool:
+        """Check whether Pac-Man can move to the target cell."""
+
+        old_x, old_y = self.pacman.get_position()
+
+        if not (0 <= new_x < self.width and
+                0 <= new_y < self.height):
+            return False
+
+        if new_x > old_x:
+            wall = self.EAST
+        elif new_x < old_x:
+            wall = self.WEST
+        elif new_y > old_y:
+            wall = self.SOUTH
+        elif new_y < old_y:
+            wall = self.NORTH
+        else:
+            return False
+
+        current_cell = self.maze[old_y][old_x]
+
+        return not (current_cell & wall)
