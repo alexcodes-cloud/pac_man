@@ -231,21 +231,18 @@ class MazeUI(View):
         result = self.game.update_stats()
 
         if result:
-            print(result.event_type)
             if result.event_type == GameEventType.HIT:
                 self._sync_character_positions()
 
             elif result.event_type in (
                 GameEventType.GAME_OVER, GameEventType.WON
             ):
-                self.game.reset_game()
-                self._init_ui_config()
+                self.game.restart_game()
                 self._sync_character_positions()
                 return "name"
 
             elif result.event_type == GameEventType.NEXT_LEVEL:
                 self._init_ui_config()
-                self._sync_character_positions()
 
         self._player_movement()
 

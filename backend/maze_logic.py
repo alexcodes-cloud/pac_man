@@ -372,10 +372,9 @@ class MazeCore:
 
     def restart_game(self) -> None:
         """Reset the Game to the first level"""
-        self.hearts = self.initial_hearts
+        self.level_index = 0
+        self._load_level(self.levels[self.level_index])
         self.score = 0
         self.game_over = False
         self.game_won = False
-        self.level_index = 0
-        self._load_level(self.levels[self.level_index])
-
+        self.hearts = self.initial_hearts
