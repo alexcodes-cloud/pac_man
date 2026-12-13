@@ -1,7 +1,7 @@
 import pygame
 from Views.View import View
 from helpers.draw import draw_line
-from backend.maze import MazeCore
+from backend.maze_logic import MazeCore
 from characters.player import PacMan
 
 
@@ -226,6 +226,7 @@ class MazeUI(View):
             else:
                 char.update(dt, pacman_position, self.game.maze, self.get_screen_position)
 
+        """Update the following stats with the correct event type"""
         result = self.game.update_stats()
 
         if result == "hit":

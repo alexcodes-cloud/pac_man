@@ -1,8 +1,10 @@
-import random
 import time
-from mazegenerator import MazeGenerator
+import math
+import random
 from characters.player import PacMan
 from characters.ghosts import Ghosts
+from mazegenerator import MazeGenerator
+from backend.events import GameEvent, GameEventType
 
 
 class MazeCore:
@@ -16,13 +18,17 @@ class MazeCore:
         self.config = config
         self.score_config = config.get("score")
         self.player_config = config.get("player")
-        self.hearts = self.player_config.get("hearts")
+        self.initial_hearts = self.player_config.get("hearts")
+        self.hearts = self.initial_hearts
+
+        self.levels = config.get("levels")
 
         self.score = 0
         self.game_over = False
         self.game_won = False
 
-        self._load_level(config.get("levels").pop(0))
+        self.level_index = 9
+        self._load_level(self.levels[self.level_index])
 
     def _load_level(self, level: dict):
         self.level_name = level.get("level")
@@ -265,21 +271,19 @@ class MazeCore:
     def check_ghost_lose(self) -> bool:
         """checking for all ghost characters if you got ate by them"""
 
-        pacman_position = self.pacman.get_position()
-        pacman_target = (self.pacman.target_x, self.pacman.target_y)
+        pacman_x = self.pacman.visual_x
+        pacman_y = self.pacman.visual_y
+
+        collision_distance = self.pacman.image.get_width() * 0.5
 
 
         for ghost in self.characters[1:]:
-            ghost_position = ghost.get_position
-            ghost_target = (ghost.target_x, ghost.target_y)
+            dx = ghost.visual_x - pacman_x
+            dy = ghost.visual_y - pacman_y
 
-            same_cell = ghost_position == pacman_position
-            crossed_paths = (
-                ghost_position == pacman_target and
-                ghost_target == pacman_position
-            )
+            distance = math.sqrt(dx * dx + dy * dy)
 
-            if same_cell or crossed_paths:
+            if distance <= collision_distance:
                 self.hearts -= 1
 
                 if self.hearts <= 0:
@@ -336,26 +340,28 @@ class MazeCore:
 
         return not (current_cell & wall)
 
-    def _load_next_level(self) -> str:
-        remain_levels = self.config.get("levels")
+    def _load_next_level(self) -> GameEvent:
+        self.level_index += 1
 
-        if remain_levels:
-            self._load_level(remain_levels.pop(0))
-            return "next_level"
+        if self.level_index < len(self.levels):
+            self._load_level(self.levels[self.level_index])
+            return GameEvent(GameEventType.NEXT_LEVEL)
 
         self.game_won = True
-        return "won"
+        return GameEvent(GameEventType.WON)
 
-    def update_stats(self) -> str:
+    def update_stats(self) -> GameEvent:
         if self.game_over:
-            return "game_over"
+            return GameEvent(GameEventType.GAME_OVER)
 
         if self.check_ghost_lose():
-            return "game_over" if self.game_over else "hit"
+            if self.game_over:
+                return GameEvent(GameEventType.GAME_OVER)
+            return GameEvent(GameEventType.HIT)
 
         if self.is_time_over():
             self.game_over = True
-            return "time_over"
+            return GameEvent(GameEventType.TIME_OVER)
 
         self._eat_gums()
 
@@ -363,3 +369,12 @@ class MazeCore:
             return self._load_next_level()
 
         return None
+
+    def restart_game(self) -> None:
+        """Reset the Game to the first level"""
+        self.hearts = self.initial_hearts
+        self.score = 0
+        self.game_over = False
+        self.game_won = False
+        self.level_index = 0
+        self._load_level(self.levels[self.level_index])

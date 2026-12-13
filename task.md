@@ -1,29 +1,8 @@
 Yassin: 
-    - Fix the touch with ghosts
-    - method of Game Resete
-    - COnfig Verefication (full maze pucgums, width > height)
-    ### Eaxample:
-    {
-        from dataclasses import dataclass
-        from enum import Enum, auto
+    - Fix the touch with ghosts ("fixed")
+    - method of Game Resete ("added but not used yet")
+    - Config Verefication (full maze pucgums, width > height) ("done always the width bigger than height with 8")
 
-
-        class GameEventType(Enum):
-            GAME_OVER = auto()
-            HIT = auto()
-            TIME_OVER = auto()
-            NEXT_LEVEL = auto()
-            NONE = auto()
-
-
-        @dataclass
-        class GameEvent:
-            type: GameEventType
-            message: str = ""
-            lives: int = 0
-            ghost: object | None = None
-            level: int | None = None
-    }
 
 Brahim:
     - Build Name Window
