@@ -29,6 +29,7 @@ class MazeCore:
 
         self.level_index = 0
         self._load_level(self.levels[self.level_index])
+        self.pause_time()
 
     def _load_level(self, level: dict) -> None:
         self.level_name = level.get("level")
@@ -394,3 +395,4 @@ class MazeCore:
         self.game_over = False
         self.game_won = False
         self.hearts = self.initial_hearts
+        self.pause_time()

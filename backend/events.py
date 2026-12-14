@@ -5,9 +5,7 @@ from enum import Enum, auto
 class GameEventType(Enum):
     GAME_OVER = auto()
     HIT = auto()
-    TIME_OVER = auto()
     NEXT_LEVEL = auto()
-    WON = auto()
 
 
 @dataclass

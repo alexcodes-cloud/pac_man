@@ -276,3 +276,15 @@ class MazeUI(View):
         self.game.player_move(
             new_x, new_y, screen_x, screen_y
         )
+
+    def on_enter(self) -> None:
+        """Called by GameManager whenever this view becomes the active one"""
+        """msa7ni mnin t9ra:
+        the issue was that the game getting initialised f menu which means
+        the time.monotonic has already been started which is wrong so
+        the solution was to add in the constructure the self.pause_game
+        and add this small method so we call it on the game manager
+        to fix the issue so only when the view is the maze the time
+        will get resumed and if else will be paused
+        """
+        self.game.resume_time()

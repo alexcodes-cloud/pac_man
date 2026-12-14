@@ -66,6 +66,8 @@ class GameManager:
                             continue
 
                         self.view = self.VIEWS[switch]
+                        if hasattr(self.view, "on_enter"):
+                            self.view.on_enter()
 
             if not self.running:
                 break
@@ -74,6 +76,8 @@ class GameManager:
 
             if switch:
                 self.view = self.VIEWS[switch]
+                if hasattr(self.view, "on_enter"):
+                    self.view.on_enter()
 
             self.view.render()
 
