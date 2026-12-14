@@ -241,6 +241,7 @@ class MazeUI(View):
 
             elif result.event_type == GameEventType.GAME_OVER:
                 self.game.restart_game()
+                self._init_ui_config()
                 self._sync_character_positions()
                 return "name"
 
