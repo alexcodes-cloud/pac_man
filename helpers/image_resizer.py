@@ -35,8 +35,8 @@ def main():
 
     parser.add_argument("input", help="Input image path")
     parser.add_argument("output", help="Output image path")
-    parser.add_argument("--width", type=int, default=1280)
-    parser.add_argument("--height", type=int, default=720)
+    parser.add_argument("--width", type=int, default=16)
+    parser.add_argument("--height", type=int, default=16)
 
     args = parser.parse_args()
 

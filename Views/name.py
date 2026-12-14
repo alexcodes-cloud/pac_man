@@ -39,8 +39,8 @@ class NameView(View):
 
         elif event.key == pygame.K_RETURN:
             if self.name.strip():
-                name = self.name.strip()
-                self.assigne_the_score(name=name)
+                self.assigne_the_score(name=self.name.strip())
+                self.name = ""
                 return "menu"
 
         elif event.key in self.key_map:
