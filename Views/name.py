@@ -15,13 +15,14 @@ class NameView(View):
         self.name = ""
         self.max_length = max_length
         self.screen = screen
-        self.font = pygame.font.Font(None, 80)
+        self.name_font = pygame.font.Font(None, 80)
+        self.msg_font = pygame.font.Font(None, 50)
         self.color = "#FFD43B"
         self.upper = False
         self.image = pygame.image.load(
             "assets/name_view_background.jpeg"
         )
-        self.game_result: Any = None
+        self.ui_result: Any = None
 
         self.file = Path(file)
 
@@ -57,18 +58,37 @@ class NameView(View):
 
         return None
 
+    def _box_pos(self):
+        return (495, 380)
+
+    def _msg_pos(self):
+        return (450, 270)
+
     def render(self):
-        x , y = (495, 380)
+        x , y = self._box_pos()
+
         self.screen.blit(self.image)
+
         name = self.name
+
         if len(self.name) < self.max_length:
             name = self.name + "_"
-        text = self.font.render(
+
+        text = self.name_font.render(
             name,
             True,
             self.color
         )
 
+        if self.ui_result and self.ui_result.game_result:
+            self._draw_message(self.ui_result.game_result)
+
+        self.screen.blit(text, (x, y))
+
+    def _draw_message(self, result: GameEvent) -> None:
+        x, y = self._msg_pos()
+
+        text = self.msg_font.render(result.message, True, result.color)
         self.screen.blit(text, (x, y))
 
     def assigne_the_score(self, name) -> None:

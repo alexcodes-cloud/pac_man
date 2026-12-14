@@ -349,8 +349,8 @@ class MazeCore:
 
         self.game_won = True
         return GameEvent(
-            GameEventType.WON,
-            message="Congratulations You've Completed The Game, Enter Your Name",
+            GameEventType.GAME_OVER,
+            message="Congratulations Game Completed!",
             color="#3CB371"
         )
 
@@ -358,7 +358,7 @@ class MazeCore:
         if self.game_over:
             return GameEvent(
                 GameEventType.GAME_OVER,
-                message="You've Been Caught! Enter Your Name",
+                message="You've Been Caught!",
                 color="#DC143C"
             )
 
@@ -366,7 +366,7 @@ class MazeCore:
             if self.game_over:
                 return GameEvent(
                     GameEventType.GAME_OVER,
-                    message="You've Been Caught! Enter Your Name",
+                    message="You've Been Caught!",
                     color="#DC143C"
                 )
             return GameEvent(GameEventType.HIT)
@@ -374,8 +374,8 @@ class MazeCore:
         if self.is_time_over():
             self.game_over = True
             return GameEvent(
-                GameEventType.TIME_OVER,
-                message="Time Is Up, Enter Your Name",
+                GameEventType.GAME_OVER,
+                message="Time Is Up!",
                 color="#DC143C"
             )
 

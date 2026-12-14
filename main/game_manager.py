@@ -17,7 +17,7 @@ class GameManager:
         self.screen = pygame.display.set_mode(size=(1280, 720))
         self.game_config = Config_Parser.parse_config(config_file)
         self._build_views()
-        self.view = self.VIEWS["name"]
+        self.view = self.VIEWS["menu"]
         self.FPS = 60
         self.FRAMRE_TIME = 1 / self.FPS
         self.run()
@@ -37,7 +37,7 @@ class GameManager:
             "maze": maze,
             "name": name
         }
-        name.game_result = maze.game_result
+        name.ui_result = maze
 
     def run(self) -> None:
         self.running = True
