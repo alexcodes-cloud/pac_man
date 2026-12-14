@@ -13,6 +13,7 @@ Yassin:
 
 Brahim:
     - waiting mr yassin to delever last piece of game event
-    - edit on the menu make simple (later)
-    - edit the characters size (optionel)
-    - fix the start image of the pac-man (later not priority)
+    - edit on the menu make simple (On it)
+    - generate the images of ghostes where they can be eaten
+    - Build the leadder board View
+
