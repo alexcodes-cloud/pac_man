@@ -15,7 +15,7 @@
       "height": 8,
       "seed": 0,
       "time_limit": 90,
-      "pacgums": 1
+      "pacgums": 1000000000000000000000000000000000000000000
     },
     {
       "level": 2,
@@ -23,7 +23,7 @@
       "height": 10,
       "seed": 123,
       "time_limit": 100,
-      "pacgums": 50
+      "pacgums": 1
     },
     {
       "level": 3,
@@ -31,7 +31,7 @@
       "height": 12,
       "seed": 256,
       "time_limit": 110,
-      "pacgums": 60
+      "pacgums": 1
     },
     {
       "level": 4,

@@ -164,6 +164,36 @@ class Config_Parser:
                             "and has no default, removing field :("
                         )
                         del level[key]
+                    continue
+
+                max_limits = {
+                    "level": 100,
+                    "width": 50,
+                    "height": 42,
+                }
+
+                if key in max_limits and level[key] > max_limits[key]:
+                    limit = max_limits[key]
+                    Config_Parser.Print_Warning(
+                        f"Level {i + 1}: '{key}' must be <= {limit} :(\n"
+                        f"Using default: {default_val}"
+                    )
+                    level[key] = default_val
+                    continue
+
+                if key == "pacgums":
+                    width = level.get("width", default_level.get("width"))
+                    height = level.get("width", default_level.get("height"))
+                    if isinstance(width, int) and isinstance(height, int):
+                        max_pacgums = width * height - 5
+                        if level[key] > max_pacgums:
+                            Config_Parser.Print_Warning(
+                                f"Level {i + 1}: 'pacgums' ({level[key]}) exceeds "
+                                f"max allowed ({max_pacgums}) :(\n"
+                                f"Using default: {default_val}"
+                            )
+                            level[key] = default_val
+
 
         file_content["levels"] = [lvl for lvl in levels if lvl is not None]
         return file_content

@@ -17,7 +17,7 @@ default_values: dict[str, Any] = {
         "height": 8,
         "seed": 0,
         "time_limit": 90,
-        "pacgums": 42
+        "pacgums": -1
     },
     {
         "level": 2,
@@ -25,7 +25,7 @@ default_values: dict[str, Any] = {
         "height": 10,
         "seed": 123,
         "time_limit": 100,
-        "pacgums": 50
+        "pacgums": -1
     },
     {
         "level": 3,
@@ -33,7 +33,7 @@ default_values: dict[str, Any] = {
         "height": 12,
         "seed": 256,
         "time_limit": 110,
-        "pacgums": 60
+        "pacgums": -1
     },
     {
         "level": 4,
@@ -41,7 +41,7 @@ default_values: dict[str, Any] = {
         "height": 14,
         "seed": 789,
         "time_limit": 120,
-        "pacgums": 70
+        "pacgums": -1
     },
     {
         "level": 5,
@@ -49,7 +49,7 @@ default_values: dict[str, Any] = {
         "height": 16,
         "seed": 1024,
         "time_limit": 130,
-        "pacgums": 80
+        "pacgums": -1
     },
     {
         "level": 6,
@@ -57,7 +57,7 @@ default_values: dict[str, Any] = {
         "height": 18,
         "seed": 2048,
         "time_limit": 140,
-        "pacgums": 90
+        "pacgums": -1
     },
     {
         "level": 7,
@@ -65,7 +65,7 @@ default_values: dict[str, Any] = {
         "height": 19,
         "seed": 4096,
         "time_limit": 150,
-        "pacgums": 100
+        "pacgums": -1
     },
     {
         "level": 8,
@@ -73,7 +73,7 @@ default_values: dict[str, Any] = {
         "height": 20,
         "seed": 8192,
         "time_limit": 160,
-        "pacgums": 110
+        "pacgums": -1
     },
     {
         "level": 9,
@@ -81,7 +81,7 @@ default_values: dict[str, Any] = {
         "height": 21,
         "seed": 16384,
         "time_limit": 170,
-        "pacgums": 120
+        "pacgums": -1
     },
     {
         "level": 10,
@@ -89,7 +89,7 @@ default_values: dict[str, Any] = {
         "height": 22,
         "seed": 32768,
         "time_limit": 180,
-        "pacgums": 140
+        "pacgums": -1
     }
     ]
 }

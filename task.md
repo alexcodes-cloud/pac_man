@@ -3,13 +3,6 @@ Yassin:
     - method of Game Resete ("added but not used yet")
     - Config Verefication (full maze pucgums, width > height) ("done always the width bigger than height with 8")
 
-    NEWWWWWWW:
-        - add an attr of the game event that i can use outside in the game manager
-            "
-                if i try to return the whole obj with the 'name' View str o
-                it well be a miss in game manager
-            "
-
 
 Brahim:
     - waiting mr yassin to delever last piece of game event
@@ -17,3 +10,6 @@ Brahim:
     - generate the images of ghostes where they can be eaten
     - Build the leadder board View
 
+min(default, user)
+
+boolean is_pacgums = True

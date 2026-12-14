@@ -14,7 +14,7 @@ class MazeCore:
     SOUTH = 0b0100
     WEST = 0b1000
 
-    def __init__(self, config: dict):
+    def __init__(self, config: dict) -> None:
         self.config = config
         self.score_config = config.get("score")
         self.player_config = config.get("player")
@@ -30,15 +30,15 @@ class MazeCore:
         self.level_index = 0
         self._load_level(self.levels[self.level_index])
 
-    def _load_level(self, level: dict):
+    def _load_level(self, level: dict) -> None:
         self.level_name = level.get("level")
         self.width = level.get("width")
         self.height = level.get("height")
         self.seed = level.get("seed")
-        self.pacgums_count = min(
-            level.get("pacgums"),
-            self.width * self.height
-        )
+        if level.get("pacgums") == -1:
+            self.pacgums_count = self.width * self.height
+        else:
+            self.pacgums_count = level.get("pacgums")
         self.time_limit = level.get("time_limit")
 
         self.maze_generator = MazeGenerator(
@@ -56,7 +56,7 @@ class MazeCore:
 
         self.level = level.get("level")
 
-    def _init_characters(self):
+    def _init_characters(self) -> None:
 
         pacman_x = (
             self.width // 2 - 1
@@ -110,7 +110,7 @@ class MazeCore:
             "clyde": self.Clyde.get_position
         }
 
-    def _init_pacgums(self):
+    def _init_pacgums(self) -> None:
 
         self.super_gums_pos = set()
         self.gums_pos = set()
@@ -192,7 +192,7 @@ class MazeCore:
 
         return True
 
-    def _eat_gums(self):
+    def _eat_gums(self) -> None:
         if self.pacman.moving:
             return
 
@@ -348,20 +348,36 @@ class MazeCore:
             return GameEvent(GameEventType.NEXT_LEVEL)
 
         self.game_won = True
-        return GameEvent(GameEventType.WON)
+        return GameEvent(
+            GameEventType.WON,
+            message="Congratulations You've Completed The Game, Enter Your Name",
+            color="#3CB371"
+        )
 
     def update_stats(self) -> GameEvent:
         if self.game_over:
-            return GameEvent(GameEventType.GAME_OVER)
+            return GameEvent(
+                GameEventType.GAME_OVER,
+                message="You've Been Caught! Enter Your Name",
+                color="#DC143C"
+            )
 
         if self.check_ghost_lose():
             if self.game_over:
-                return GameEvent(GameEventType.GAME_OVER)
+                return GameEvent(
+                    GameEventType.GAME_OVER,
+                    message="You've Been Caught! Enter Your Name",
+                    color="#DC143C"
+                )
             return GameEvent(GameEventType.HIT)
 
         if self.is_time_over():
             self.game_over = True
-            return GameEvent(GameEventType.TIME_OVER)
+            return GameEvent(
+                GameEventType.TIME_OVER,
+                message="Time Is Up, Enter Your Name",
+                color="#DC143C"
+            )
 
         self._eat_gums()
 
