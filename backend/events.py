@@ -13,3 +13,4 @@ class GameEvent:
     event_type: GameEventType
     message: str = ""
     color: str = ""
+    score: int = 1337
