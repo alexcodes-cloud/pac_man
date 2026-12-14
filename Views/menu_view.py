@@ -93,7 +93,6 @@ class Menu(View):
 
         elif event.key == pygame.K_RETURN:
             if self.selected == 0:
-                print("PLAY selected!")
                 return "maze"
             elif self.selected == 1:
                 print("LEADERBOARD selected!")
