@@ -4,6 +4,7 @@ from config.game_parser import Config_Parser
 from Views.maze_ui import MazeUI
 from Views.menu_view import Menu
 from Views.name import NameView
+from Views.leaderboard import LeaderBoard
 from backend.events import GameEvent
 
 
@@ -24,7 +25,10 @@ class GameManager:
 
     def _build_views(self) -> None:
         menu = Menu(self.screen)
-        leaderbord = ""
+        leaderbord = LeaderBoard(
+            self.screen,
+            self.game_config.get("highscore_filename")
+        )
         maze = MazeUI(self.screen, self.game_config)
         name = NameView(
                 self.screen,

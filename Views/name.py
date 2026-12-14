@@ -47,7 +47,10 @@ class NameView(View):
 
         elif event.key == pygame.K_RETURN:
             if self.name.strip():
-                self.assigne_the_score(name=self.name.strip())
+                self.assigne_the_score(
+                    name=self.name.strip(),
+                    score=self.ui_result.game_result.score
+                )
                 self.name = ""
                 return "menu"
 
@@ -80,8 +83,7 @@ class NameView(View):
             self.color
         )
 
-        if self.ui_result and self.ui_result.game_result:
-            self._draw_message(self.ui_result.game_result)
+        self._draw_message(self.ui_result.game_result)
 
         self.screen.blit(text, (x, y))
 
@@ -91,9 +93,9 @@ class NameView(View):
         text = self.msg_font.render(result.message, True, result.color)
         self.screen.blit(text, (x, y))
 
-    def assigne_the_score(self, name) -> None:
+    def assigne_the_score(self, name: str, score: int) -> None:
         if not self.file.is_file():
-            self.update_file({name: 1337})
+            self.update_file({name: score})
             return
 
         try:
@@ -101,15 +103,15 @@ class NameView(View):
                 data = json.load(f)
 
                 if type(data) is not dict:
-                    self.update_file({name: 1337})
+                    self.update_file({name: score})
                     return
 
                 isexist = data.get(name)
 
-                if isexist is not None and isexist > 1337:
+                if isexist is not None and isexist > score:
                     return
 
-                data[name] = 1337
+                data[name] = score
                 self.update_file(data=data)
 
         except OSError as e:
@@ -118,7 +120,7 @@ class NameView(View):
                 "\nBecause of :", e.strerror or e
             )
         except json.JSONDecodeError as e:
-            self.update_file({name: 1337})
+            self.update_file({name: score})
 
     def update_file(self, data: dict) -> None:
         try:

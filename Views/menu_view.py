@@ -95,7 +95,7 @@ class Menu(View):
             if self.selected == 0:
                 return "maze"
             elif self.selected == 1:
-                print("LEADERBOARD selected!")
+                return "leaderboard"
             elif self.selected == 2:
                 print("INSTRUCTIONS selected!")
             elif self.selected == 3:

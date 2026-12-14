@@ -4,7 +4,9 @@ import random
 from characters.player import PacMan
 from characters.ghosts import Ghosts
 from mazegenerator import MazeGenerator
-from backend.events import GameEvent, GameEventType
+from backend.events import (
+    GameEvent, GameEventType
+)
 
 
 class MazeCore:
@@ -352,7 +354,8 @@ class MazeCore:
         return GameEvent(
             GameEventType.GAME_OVER,
             message="Congratulations Game Completed!",
-            color="#3CB371"
+            color="#3CB371",
+            score=self.score
         )
 
     def update_stats(self) -> GameEvent:
@@ -360,7 +363,8 @@ class MazeCore:
             return GameEvent(
                 GameEventType.GAME_OVER,
                 message="You've Been Caught!",
-                color="#DC143C"
+                color="#DC143C",
+                score=self.score
             )
 
         if self.check_ghost_lose():
@@ -368,7 +372,8 @@ class MazeCore:
                 return GameEvent(
                     GameEventType.GAME_OVER,
                     message="You've Been Caught!",
-                    color="#DC143C"
+                    color="#DC143C",
+                    score=self.score
                 )
             return GameEvent(GameEventType.HIT)
 
@@ -377,7 +382,8 @@ class MazeCore:
             return GameEvent(
                 GameEventType.GAME_OVER,
                 message="Time Is Up!",
-                color="#DC143C"
+                color="#DC143C",
+                score=self.score
             )
 
         self._eat_gums()
