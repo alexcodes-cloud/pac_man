@@ -66,8 +66,8 @@ class GameManager:
                             continue
 
                         self.view = self.VIEWS[switch]
-                        if hasattr(self.view, "on_enter"):
-                            self.view.on_enter()
+                        if type(self.view) == MazeUI:
+                            self.view.game.resume_time()
 
             if not self.running:
                 break
@@ -76,8 +76,8 @@ class GameManager:
 
             if switch:
                 self.view = self.VIEWS[switch]
-                if hasattr(self.view, "on_enter"):
-                    self.view.on_enter()
+                if type(self.view) == MazeUI:
+                    self.view.game.resume_time()
 
             self.view.render()
 
