@@ -43,6 +43,11 @@ class MazeUI(View):
             pygame.K_DOWN: "down",
             pygame.K_s: "down"
         }
+        self.game_result = GameEvent(
+            event_type="lose",
+            message="You lose Asswhole LooL",
+            color="red"
+        )
 
     def _sync_character_positions(self) -> None:
         for character in self.game.characters:

@@ -2,11 +2,16 @@ from Views.View import View
 import pygame
 from pathlib import Path
 import json
+from backend.events import GameEvent
+from typing import Any
 
 
 class NameView(View):
 
-    def __init__(self, screen, file: str, max_length: int = 10):
+    def __init__(
+        self, screen: pygame.Surface, file: str,
+        max_length: int = 10
+    ) -> None:
         self.name = ""
         self.max_length = max_length
         self.screen = screen
@@ -16,6 +21,8 @@ class NameView(View):
         self.image = pygame.image.load(
             "assets/name_view_background.jpeg"
         )
+        self.game_result: Any = None
+
         self.file = Path(file)
 
         self.key_map = {

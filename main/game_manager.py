@@ -4,6 +4,7 @@ from config.game_parser import Config_Parser
 from Views.maze_ui import MazeUI
 from Views.menu_view import Menu
 from Views.name import NameView
+from backend.events import GameEvent
 
 
 class GameManager:
@@ -15,19 +16,28 @@ class GameManager:
 
         self.screen = pygame.display.set_mode(size=(1280, 720))
         self.game_config = Config_Parser.parse_config(config_file)
-        self.VIEWS = {
-            "menu": Menu(self.screen),
-            "leaderboard": "",
-            "maze": MazeUI(self.screen, self.game_config),
-            "name": NameView(
-                self.screen,
-                self.game_config.get("highscore_filename")
-            ),
-        }
-        self.view = self.VIEWS["menu"]
+        self._build_views()
+        self.view = self.VIEWS["name"]
         self.FPS = 60
         self.FRAMRE_TIME = 1 / self.FPS
         self.run()
+
+    def _build_views(self) -> None:
+        menu = Menu(self.screen)
+        leaderbord = ""
+        maze = MazeUI(self.screen, self.game_config)
+        name = NameView(
+                self.screen,
+                self.game_config.get("highscore_filename")
+        )
+
+        self.VIEWS = {
+            "menu": menu,
+            "leaderboard": leaderbord,
+            "maze": maze,
+            "name": name
+        }
+        name.game_result = maze.game_result
 
     def run(self) -> None:
         self.running = True
