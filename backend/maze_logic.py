@@ -213,7 +213,7 @@ class MazeCore:
             self.super_gums_pos.discard(position)
             self.pacman.eat += 1
             self.score += self.score_config.get("super_pacgum")
-            self.chasing_until = time.monotonic() + 40
+            self.chasing_until = time.monotonic() + 5
 
     def is_won(self) -> bool:
         return self.pacman.eat == self.gums_total

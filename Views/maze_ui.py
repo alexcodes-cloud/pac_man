@@ -249,7 +249,6 @@ class MazeUI(View):
 
         self._player_movement()
 
-
     def _player_movement(self) -> None:
         pacman = self.game.pacman
 
