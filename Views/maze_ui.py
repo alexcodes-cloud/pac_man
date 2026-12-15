@@ -221,12 +221,13 @@ class MazeUI(View):
 
     def update(self, dt: float) -> None:
         pacman_position = self.game.pacman.get_position()
+        is_chasing = self.game.is_chasing()
 
         for char in self.game.characters:
             if type(char) is PacMan:
                 char.update(dt)
             else:
-                char.update(dt, pacman_position, self.game.maze, self.get_screen_position)
+                char.update(dt, pacman_position, self.game.maze, self.get_screen_position, is_chasing)
 
         """Update the following stats with the correct event type"""
         result = self.game.update_stats()

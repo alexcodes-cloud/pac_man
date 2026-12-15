@@ -89,7 +89,7 @@ class Ghosts:
 
         self.moving = True
 
-    def update(self, dt: float, pacman_position: tuple[int, int], maze, get_screen_position):
+    def update(self, dt: float, pacman_position: tuple[int, int], maze, get_screen_position, is_chasing: bool):
         if self.moving:
             distance = self.speed * dt
 
@@ -99,7 +99,6 @@ class Ghosts:
             if abs(dx) <= distance and abs(dy) <= distance:
                 self.visual_x = self.target_pxl_x
                 self.visual_y = self.target_pxl_y
-
 
                 self.x = self.target_x
                 self.y = self.target_y
@@ -114,7 +113,12 @@ class Ghosts:
                 self.visual_y += (1 if dy > 0 else -1) * distance
             return
 
-        path = self.bfs((self.x, self.y), pacman_position, maze)
+        if is_chasing:
+            target = self.farthest_cell_from(pacman_position, maze)
+        else:
+            target = pacman_position
+
+        path = self.bfs((self.x, self.y), target, maze)
 
         if len(path) < 2:
             return
@@ -130,3 +134,31 @@ class Ghosts:
     @property
     def get_position(self) -> tuple[int, int]:
         return (self.x, self.y)
+
+    def farthest_cell_from(self, pacman_position, maze):
+        """BFS running from Pac-Man, return the cell with max distance"""
+        queue = deque([pacman_position])
+        visited = {pacman_position: 0}
+
+        while queue:
+            (x, y) = queue.popleft()
+            d = visited[(x, y)]
+
+            neighbors = []
+            if maze[y][x] & self.NORTH == 0:
+                neighbors.append((x, y - 1))
+            if maze[y][x] & self.SOUTH == 0:
+                neighbors.append((x, y + 1))
+            if maze[y][x] & self.WEST == 0:
+                neighbors.append((x - 1, y))
+            if maze[y][x] & self.EAST == 0:
+                neighbors.append((x + 1, y))
+
+            for n in neighbors:
+                if n not in visited:
+                    visited[n] = d + 1
+                    queue.append(n)
+
+        max_d = max(visited.values())
+        farthest = [pos for pos, d in visited.items() if d == max_d]
+        return farthest[0]

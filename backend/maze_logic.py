@@ -30,6 +30,7 @@ class MazeCore:
         self.game_won = False
 
         self.level_index = 0
+
         self._load_level(self.levels[self.level_index])
         self.pause_time()
 
@@ -58,6 +59,8 @@ class MazeCore:
         self.pause_started = None
 
         self.level = level.get("level")
+
+        self.chasing_until = None
 
     def _init_characters(self) -> None:
 
@@ -210,6 +213,7 @@ class MazeCore:
             self.super_gums_pos.discard(position)
             self.pacman.eat += 1
             self.score += self.score_config.get("super_pacgum")
+            self.chasing_until = time.monotonic() + 40
 
     def is_won(self) -> bool:
         return self.pacman.eat == self.gums_total
@@ -278,7 +282,6 @@ class MazeCore:
         pacman_y = self.pacman.visual_y
 
         collision_distance = self.pacman.image.get_width() * 0.5
-
 
         for ghost in self.characters[1:]:
             dx = ghost.visual_x - pacman_x
@@ -402,3 +405,10 @@ class MazeCore:
         self.game_won = False
         self.hearts = self.initial_hearts
         self.pause_time()
+
+    def is_chasing(self) -> None:
+        """check if the ghosts must start running from you or not"""
+        return (
+            self.chasing_until is not None
+            and time.monotonic() < self.chasing_until
+        )

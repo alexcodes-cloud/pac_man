@@ -25,7 +25,7 @@ class GameManager:
 
     def _build_views(self) -> None:
         menu = Menu(self.screen)
-        leaderbord = LeaderBoard(
+        leaderboard = LeaderBoard(
             self.screen,
             self.game_config.get("highscore_filename")
         )
@@ -37,7 +37,7 @@ class GameManager:
 
         self.VIEWS = {
             "menu": menu,
-            "leaderboard": leaderbord,
+            "leaderboard": leaderboard,
             "maze": maze,
             "name": name
         }

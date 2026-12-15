@@ -19,7 +19,7 @@ class LeaderBoard(View):
 
     def render(self) -> None:
         self.screen.blit(self.background, (0, 0))
-        data: dict = self._laod_date()
+        data: dict = self._load_data()
         if data:
             self._draw_scores(data)
             return
@@ -30,13 +30,12 @@ class LeaderBoard(View):
 
         return data
 
-    def draw_msg(self) -> None:
+    def _draw_msg(self) -> None:
         pass
 
-    def draw_scores(self) -> None:
+    def _draw_scores(self) -> None:
         pass
 
     def handle_event(self, event):
         if event.key == pygame.K_ESCAPE:
             return "menu"
-    
