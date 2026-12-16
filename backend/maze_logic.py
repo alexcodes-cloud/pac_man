@@ -61,6 +61,7 @@ class MazeCore:
         self.level = level.get("level")
 
         self.chasing_until = None
+        self.was_chasing = False
 
     def _init_characters(self) -> None:
 
@@ -389,6 +390,7 @@ class MazeCore:
                 score=self.score
             )
 
+        self._update_ghost_images()
         self._eat_gums()
 
         if self.is_won():
@@ -412,3 +414,15 @@ class MazeCore:
             self.chasing_until is not None
             and time.monotonic() < self.chasing_until
         )
+
+    def set_ghosts_images(self, is_chasing: bool = False):
+        for ghost in self.characters[1:]:
+            ghost.set_scared(is_chasing)
+
+    def _update_ghost_images(self) -> None:
+        """Swap ghost images one time, on the start or the end of the chasing"""
+        currently_chasing = self.is_chasing()
+
+        if currently_chasing != self.was_chasing:
+            self.set_ghosts_images(currently_chasing)
+            self.was_chasing = currently_chasing

@@ -10,8 +10,13 @@ class Ghosts:
         self.WEST = 0b1000
         self.EAST = 0b0010
 
-        self.image = pygame.image.load(image)
+        self.running_img = "characters/images/ghosts/run.png"
         self.speed = speed
+
+        self.normal_image = pygame.image.load(image)
+        self.scared_image = pygame.image.load(self.running_img)
+        self.image = self.normal_image
+
         self._init_position(x, y)
 
     def _init_position(self, x: int, y: int):
@@ -162,3 +167,7 @@ class Ghosts:
         max_d = max(visited.values())
         farthest = [pos for pos, d in visited.items() if d == max_d]
         return farthest[0]
+
+    def set_scared(self, is_scared: bool) -> None:
+        """Swap the images between normal and running image"""
+        self.image = self.scared_image if is_scared else self.normal_image
