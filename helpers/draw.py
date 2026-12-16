@@ -28,50 +28,10 @@ def draw_line(
 def draw_rect(
         surface: Surface, x: int, y: int,
         w: int, h: int, color: tuple,
-        fill: bool = False, border_radius: int = 0
+        fill: bool = False
 ) -> None:
-    r = min(border_radius, w // 2, h // 2)
 
     if fill:
         for row in range(y, y + h):
-            if r > 0:
-                if row < y + r:
-                    clip = r - int((r*r - (r - (row - y) - 1)**2) ** 0.5)
-                elif row >= y + h - r:
-                    clip = r - int((r*r - (r - (y + h - row) - 1 + 1)**2) ** 0.5)
-                else:
-                    clip = 0
-            else:
-                clip = 0
-            draw_line(surface, x + clip, row, x + w - 1 - clip, row, color)
 
-    else:
-        """top"""
-        draw_line(surface, x + r, y, x + w - 1 - r, y, color)
-        """bottom"""
-        draw_line(surface, x + r, y + h - 1, x + w - 1 - r, y + h - 1, color)
-        """left"""
-        draw_line(surface, x, y + r, x, y + h - 1 - r,  color)
-        """right"""
-        draw_line(surface, x + w - 1, y + r, x + w - 1, y + h - 1 - r, color)
-
-
-def _draw_quarter(
-        surface: Surface, cx: int, cy: int,
-        r: int, color: tuple, quadrant: str
-) -> None:
-    """Bresenham quarter-circle for one rounded corner."""
-    x, y, d = 0, r, 3 - 2 * r
-    while x <= y:
-        pts = {
-            'tl': [(-y, -x), (-x, -y)],
-            'tr': [( y, -x), ( x, -y)],
-            'bl': [(-y,  x), (-x,  y)],
-            'br': [( y,  x), ( x,  y)],
-        }[quadrant]
-        for a, b in pts:
-            surface.set_at((cx + a, cy + b), color)
-        d += 4 * x + 6 if d < 0 else 4 * (x - y) + 10
-        x += 1
-        if d >= 0:
-            y -= 1
+            draw_line(surface, x, row, x + w - 1 , row, color)

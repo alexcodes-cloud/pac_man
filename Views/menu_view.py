@@ -28,6 +28,7 @@ class Menu(View):
             len(self.buttons) * self.button_height
             + (len(self.buttons) - 1) * self.gap
         )
+
         self.start_y  = (self.height - self.total_height) // 2
         self.center_x = self.width // 2
 
@@ -51,18 +52,7 @@ class Menu(View):
             self.button_width, self.button_height,
             fill_color,
             fill=True,
-            border_radius=10
         )
-
-        for i in range(3):
-            draw_rect(
-                self.screen,
-                x + i, y + i,
-                self.button_width - i * 2, self.button_height - i * 2,
-                self.border_color,
-                fill=False,
-                border_radius=10 - i
-            )
 
         text_surface = self.font.render(text, True, self.text_color)
         text_rect = text_surface.get_rect(
@@ -81,8 +71,6 @@ class Menu(View):
                 button_y,
                 index
             )
-
-        pygame.display.flip()
 
     def handle_event(self, event):
         if event.key in (pygame.K_w, pygame.K_UP):

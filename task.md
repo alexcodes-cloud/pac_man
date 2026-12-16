@@ -12,4 +12,3 @@ Yassin:
 
 Brahim:
     - edit on the menu make simple (On it)
-    - fix the string passed to the highscore as a value
