@@ -52,8 +52,8 @@ class LeaderBoard(View):
                     "But ", type(loded), "was Found"
                 )
                 return {}
-            return loded
-
+            return self._validated_loded_data(loded)
+    
         except OSError as e:
             print(
                 "Faild to load scores Because of:"
@@ -66,6 +66,23 @@ class LeaderBoard(View):
             )
 
         return {}
+
+    def _validated_loded_data(self, loded: dict) -> dict:
+        validated = {}
+
+        for name, score in loded.items():
+
+            try:
+                nb = int(score)
+
+                if not name.strip() or nb < 0:
+                    continue
+            except Exception:
+                continue
+
+            validated[name] = nb
+
+        return validated
 
     def _draw_msg(self) -> None:
         Text = "Theres No Scores To Display For Now"
