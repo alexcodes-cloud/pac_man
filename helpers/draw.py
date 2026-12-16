@@ -55,11 +55,6 @@ def draw_rect(
         """right"""
         draw_line(surface, x + w - 1, y + r, x + w - 1, y + h - 1 - r, color)
 
-        _draw_quarter(surface, x + r, y + r, r, color, 'tl')
-        _draw_quarter(surface, x + w - 1 - r, y + r, r, color, 'tr')
-        _draw_quarter(surface, x + r, y + h - 1 - r, r, color, 'bl')
-        _draw_quarter(surface, x + w - 1 - r, y + h - 1 - r, r, color, 'br')
-
 
 def _draw_quarter(
         surface: Surface, cx: int, cy: int,

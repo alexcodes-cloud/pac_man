@@ -24,11 +24,18 @@ class Menu(View):
         self.gap           = 20
         self.selected      = 0
 
+        self.total_height = (
+            len(self.buttons) * self.button_height
+            + (len(self.buttons) - 1) * self.gap
+        )
+        self.start_y  = (self.height - self.total_height) // 2
+        self.center_x = self.width // 2
+
         self.background_color = (16,  31,  64)
         self.selected_color   = (53, 105, 205)
         self.border_color     = (53, 105, 205)
         self.text_color       = (255, 255, 255)
-    
+
     def render(self):
         self.draw()
 
@@ -66,18 +73,11 @@ class Menu(View):
     def draw(self):
         self.screen.blit(self.background, (0, 0))
 
-        total_height = (
-            len(self.buttons) * self.button_height
-            + (len(self.buttons) - 1) * self.gap
-        )
-        start_y  = (self.height - total_height) // 2
-        center_x = self.width // 2
-
         for index, text in enumerate(self.buttons):
-            button_y = start_y + index * (self.button_height + self.gap)
+            button_y = self.start_y + index * (self.button_height + self.gap)
             self.draw_button(
                 text,
-                center_x - self.button_width // 2,
+                self.center_x - self.button_width // 2,
                 button_y,
                 index
             )
