@@ -131,7 +131,7 @@ class LeaderBoard(View):
     def _draw_name(
         self, name: str, x: int, y: int, color: str
     ) -> None:
-
+        name = name[:10]
         name_sur = self.font.render(name, True, color)
         self.screen.blit(name_sur, (x, y))
 
