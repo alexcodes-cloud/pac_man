@@ -23,8 +23,13 @@ class LeaderBoard(View):
         self.data = self._load_data()
         self.score_gap = 957
         self.name_gap = 437
+        self.loded = False
 
     def render(self) -> None:
+        if not self.loded:
+            self.data = self._load_data()
+            self.loded = True
+
         self.screen.blit(self.background, (0, 0))
 
         if self.data:
@@ -132,6 +137,7 @@ class LeaderBoard(View):
 
     def handle_event(self, event):
         if event.key == pygame.K_ESCAPE:
+            self.loded = False
             return "menu"
 
     def get_color(self, rank: int):
