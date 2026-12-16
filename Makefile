@@ -9,7 +9,7 @@ clean:
 
 # when we finish we must remove the following exclude from flake and mypy: --exclude=resourses
 lint:
-	flake8 . --exclude=resourses
+	flake8 .
 	mypy . --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs --exclude=resourses
 
 lint-strict:
