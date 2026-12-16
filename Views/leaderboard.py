@@ -26,9 +26,11 @@ class LeaderBoard(View):
 
     def render(self) -> None:
         self.screen.blit(self.background, (0, 0))
+
         if self.data:
             self._draw_scores()
             return
+
         self._draw_msg()
 
     def _load_data(self) -> dict:
@@ -81,42 +83,60 @@ class LeaderBoard(View):
         x = 140
 
         for rank , n_s in enumerate(sorted_scores[:10], start=1):
-            r = str(rank)
-            name, score = n_s
-            s = str(score)
 
-            if rank < 10:
-                r = "0" + r
-            if len(name) > 10:
-                name = name[:10]
-            if score > 99999:
-                s = "+99999"
+            color = self.get_color(rank)
 
-            r = self.font.render(r, True, 'white')
-            n = self.font.render(name, True, 'white')
-            s = self.font.render(s, True, 'white')
+            self._draw_rank(rank, x, y, color)
 
-            self._draw_rank(r, x, y)
-            self._draw_name(n, x + self.name_gap, y)
-            self._draw_score(s, x + self.score_gap, y)
+            self._draw_name(
+                n_s[0], x + self.name_gap, y, color
+            )
+
+            self._draw_score(
+                n_s[1], x + self.score_gap, y, color
+            )
 
             y += 47
 
     def _draw_score(
-        self, name: str, x: int, y: int
+        self, score: str, x: int, y: int, color: str
     ) -> None:
-        self.screen.blit(name, (x, y))
+        score_text = str(score)
+
+        if score > 99999:
+            score_text = "+99999"
+
+        score_sur = self.font.render(score_text, True, color)
+        score_x = (x - score_sur.get_width()) + 62
+
+        self.screen.blit(score_sur, (score_x, y))
 
     def _draw_rank(
-        self, name: str, x: int, y: int
+        self, rank: int, x: int, y: int, color: str
     ) -> None:
-        self.screen.blit(name, (x, y))
+        rank_txt = str(rank)
+        
+        if rank < 10:
+            rank_txt = "0" + rank_txt
+
+        rank_sur = self.font.render(rank_txt, True, color)
+
+        self.screen.blit(rank_sur, (x, y))
 
     def _draw_name(
-        self, name: str, x: int, y: int
+        self, name: str, x: int, y: int, color: str
     ) -> None:
-        self.screen.blit(name, (x, y))
+
+        name_sur = self.font.render(name, True, color)
+        self.screen.blit(name_sur, (x, y))
 
     def handle_event(self, event):
         if event.key == pygame.K_ESCAPE:
             return "menu"
+
+    def get_color(self, rank: int):
+        if rank in range(1, 4):
+            return 'yellow'
+        if rank == 4:
+            return 'cyan'
+        return 'white'
