@@ -2,6 +2,7 @@ import pygame
 from .View import View
 from pathlib import Path
 import json
+from helpers.loder import Loader
 
 
 class LeaderBoard(View):
@@ -41,28 +42,14 @@ class LeaderBoard(View):
     def _load_data(self) -> dict:
 
         try:
-            path = Path(self.file)
-
-            with path.open("r") as f:
-                loded = json.load(f)
-
-            if type(loded) is not dict:
-                print(
-                    "Expected to load Scores As dict format ",
-                    "But ", type(loded), "was Found"
-                )
-                return {}
+            loded = Loader.load_commented_json(self.file)
             return self._validated_loded_data(loded)
-    
-        except OSError as e:
+
+        except ValueError as e:
+            print(e)
+        except Exception as e:
             print(
-                "Faild to load scores Because of:"
-                "\n", e.strerror or e
-            )
-        except json.JSONDecodeError as e:
-            print(
-                "Faild to load Scores from the given file", f.name,
-                "\nInvalid json format or Empty file"
+                "Unexpected Error khla3ni while processing the file"
             )
 
         return {}

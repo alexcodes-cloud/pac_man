@@ -4,6 +4,7 @@ from pathlib import Path
 import json
 from backend.events import GameEvent
 from typing import Any
+from helpers.loder import Loader
 
 
 class NameView(View):
@@ -99,28 +100,21 @@ class NameView(View):
             return
 
         try:
-            with open(self.file, "r") as f:
-                data = json.load(f)
+            data = Loader.load_commented_json(self.file)
+            isexist = data.get(name)
 
-                if type(data) is not dict:
-                    self.update_file({name: score})
-                    return
+            if isexist is not None and isexist > score:
+                return
 
-                isexist = data.get(name)
+            data[name] = score
+            self.update_file(data=data)
 
-                if isexist is not None and isexist > score:
-                    return
-
-                data[name] = score
-                self.update_file(data=data)
-
-        except OSError as e:
+        except ValueError as e:
+            print(e)
+        except Exception as e:
             print(
-                "Faild to save the score to the player: ", name,
-                "\nBecause of :", e.strerror or e
+                "Unexpected Error khla3ni while processing the file"
             )
-        except json.JSONDecodeError as e:
-            self.update_file({name: score})
 
     def update_file(self, data: dict) -> None:
         try:
