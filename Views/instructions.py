@@ -29,10 +29,10 @@ class Instructions(View):
         ]
 
         self.controls = [
-            ("UP ARROW", "Move Pac-Man upward"),
-            ("DOWN ARROW", "Move Pac-Man downward"),
-            ("LEFT ARROW", "Move Pac-Man to the left"),
-            ("RIGHT ARROW", "Move Pac-Man to the right"),
+            ("UP ARROW / W", "Move Pac-Man upward"),
+            ("DOWN ARROW / S", "Move Pac-Man downward"),
+            ("LEFT ARROW / D", "Move Pac-Man to the left"),
+            ("RIGHT ARROW / A", "Move Pac-Man to the right"),
             ("ESC", "Return to the previous screen"),
         ]
 
