@@ -27,11 +27,8 @@ def draw_line(
 
 def draw_rect(
         surface: Surface, x: int, y: int,
-        w: int, h: int, color: tuple,
-        fill: bool = False
+        w: int, h: int, color: tuple
 ) -> None:
 
-    if fill:
-        for row in range(y, y + h):
-
-            draw_line(surface, x, row, x + w - 1 , row, color)
+    for row in range(y, y + h):
+        draw_line(surface, x, row, x + w - 1 , row, color)

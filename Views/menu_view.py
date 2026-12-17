@@ -51,7 +51,6 @@ class Menu(View):
             x, y,
             self.button_width, self.button_height,
             fill_color,
-            fill=True,
         )
 
         text_surface = self.font.render(text, True, self.text_color)

@@ -5,10 +5,9 @@ Yassin:
         freeze ghosts
         pass through ghosts
         make ghosts slower
-        make pacman faster
         skip level
     )
 
 
 Brahim:
-    - edit on the menu make simple (On it)
+    - Instructions ()
