@@ -5,6 +5,7 @@ from Views.maze_ui import MazeUI
 from Views.menu_view import Menu
 from Views.name import NameView
 from Views.leaderboard import LeaderBoard
+from Views.instructions import Instructions
 from backend.events import GameEvent
 
 
@@ -34,12 +35,14 @@ class GameManager:
                 self.screen,
                 self.game_config.get("highscore_filename")
         )
+        instruction = Instructions(self.screen)
 
         self.VIEWS = {
             "menu": menu,
             "leaderboard": leaderboard,
             "maze": maze,
-            "name": name
+            "name": name,
+            "instructions": instruction
         }
         name.ui_result = maze
 

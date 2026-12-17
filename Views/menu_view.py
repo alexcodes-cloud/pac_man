@@ -84,7 +84,7 @@ class Menu(View):
             elif self.selected == 1:
                 return "leaderboard"
             elif self.selected == 2:
-                print("INSTRUCTIONS selected!")
+                return "instructions"
             elif self.selected == 3:
                 return "exit"
 
