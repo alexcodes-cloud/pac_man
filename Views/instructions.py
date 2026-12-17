@@ -33,7 +33,7 @@ class Instructions(View):
             ("DOWN ARROW / S", "Move Pac-Man downward"),
             ("LEFT ARROW / D", "Move Pac-Man to the left"),
             ("RIGHT ARROW / A", "Move Pac-Man to the right"),
-            ("ESC", "Return to the previous screen"),
+            ("ESC", "Return to the previous screen or Exit"),
         ]
 
         self.rules = [
