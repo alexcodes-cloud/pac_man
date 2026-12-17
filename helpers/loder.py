@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 import pygame
+from errors.errors import ImageLoadingError
 
 
 class Loader:
@@ -59,4 +60,12 @@ class Loader:
 
     @staticmethod
     def load_images(image_path: str) -> pygame.Surface:
-        pass
+
+        try:
+            return pygame.image.load(image_path)
+
+        except Exception as e:
+            raise ImageLoadingError(
+                "Faild to load the image: ", image_path,
+                "\nBecuase of ", e
+            )
