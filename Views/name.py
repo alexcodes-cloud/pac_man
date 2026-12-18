@@ -62,14 +62,7 @@ class NameView(View):
 
         return None
 
-    def _box_pos(self):
-        return (495, 380)
-
-    def _msg_pos(self):
-        return (450, 270)
-
     def render(self):
-        x , y = self._box_pos()
 
         self.screen.blit(self.image)
 
@@ -84,14 +77,21 @@ class NameView(View):
             self.color
         )
 
+        x = (self.screen.get_width() * 0.5) - (text.get_width() * 0.5) - 10
+        y = (self.screen.get_height() // 2) + 16
+
         self._draw_message(self.ui_result.game_result)
 
         self.screen.blit(text, (x, y))
 
     def _draw_message(self, result: GameEvent) -> None:
-        x, y = self._msg_pos()
 
-        text = self.msg_font.render(result.message, True, result.color)
+        message = result.message + f" Your final score: {str(result.score)}"
+        text = self.msg_font.render(message, True, result.color)
+
+        x = (self.screen.get_width() * 0.5) - (text.get_width() * 0.5)
+        y = (self.screen.get_height() * 0.5) - 100
+
         self.screen.blit(text, (x, y))
 
     def assigne_the_score(self, name: str, score: int) -> None:

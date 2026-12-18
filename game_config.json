@@ -1,7 +1,7 @@
 {
   "highscore_filename": "highscores.json",
   "player": {
-    "hearts": 3
+    "hearts": 1
   },
   "score": {
     "pacgum": 10,

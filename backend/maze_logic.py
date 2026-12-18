@@ -367,7 +367,7 @@ class MazeCore:
         self.game_won = True
         return GameEvent(
             GameEventType.GAME_OVER,
-            message="Congratulations Game Completed!",
+            message="Game over!",
             color="#3CB371",
             score=self.score
         )
@@ -376,7 +376,7 @@ class MazeCore:
         if self.game_over:
             return GameEvent(
                 GameEventType.GAME_OVER,
-                message="You've Been Caught!",
+                message="Game over!",
                 color="#DC143C",
                 score=self.score
             )
@@ -387,7 +387,7 @@ class MazeCore:
             if self.game_over:
                 return GameEvent(
                     GameEventType.GAME_OVER,
-                    message="You've Been Caught!",
+                    message="Game over!",
                     color="#DC143C",
                     score=self.score
                 )
@@ -400,7 +400,7 @@ class MazeCore:
             self.game_over = True
             return GameEvent(
                 GameEventType.GAME_OVER,
-                message="Time Is Up!",
+                message="Game over!",
                 color="#DC143C",
                 score=self.score
             )
