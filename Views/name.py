@@ -30,7 +30,8 @@ class NameView(View):
         self.key_map = {
             **{
                 getattr(pygame, f"K_{letter}"): letter
-                for letter in "abcdefghijklmnopqrstuvwxyz0123456789"
+                for letter in "abcdefghijklmnopqrstuvwxyz0123456789."
+                if hasattr(pygame, f"K_{letter}")
             },
             pygame.K_SPACE: " "
         }
