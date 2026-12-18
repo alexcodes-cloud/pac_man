@@ -1,17 +1,24 @@
 from main.game_manager import GameManager
 import sys
-from config.game_parser import ParseError
+from errors.errors import ParseError, ImageLoadingError
 
 
 try:
-    if len(sys.argv) <= 1:
+
+    if  len(sys.argv) != 2:
         print(
-            "\nThe program most recieve the configue file !"
+            "\nThe program most recieve exactly one argument, 'config file'"
             "\nUsage example: 'uv run pac_man.py game_config.json'"
         )
         exit()
+
     manager = GameManager(sys.argv[1])
+
 except ParseError as e:
     print(e)
 except KeyboardInterrupt:
     print("CTRL + C")
+except ImageLoadingError as e:
+    print(
+        e
+    )
