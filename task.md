@@ -10,4 +10,7 @@ Yassin:
 
 
 Brahim:
-    - Instructions ()
+    get a background image for instruction page
+    finnalize to instruction page with cheat mode (waitting mr yassin)
+    find another image for the eatable ghostes state
+    

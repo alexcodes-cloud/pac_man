@@ -12,8 +12,8 @@ class LeaderBoard(View):
 
         self.screen = screen
         self.file = file
-        self.background = pygame.image.load(
-            "assets/leaderboard_background.png"
+        self.background = Loader.load_image(
+            "assets/leaderboard/leaderboard_background.png"
         )
         self.font = pygame.font.Font(
             None, 35

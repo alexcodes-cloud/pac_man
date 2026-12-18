@@ -4,9 +4,28 @@ from helpers.draw import draw_line
 from backend.maze_logic import MazeCore
 from characters.player import PacMan
 from backend.events import GameEvent, GameEventType
+from helpers.loder import Loader
 
 
 class MazeUI(View):
+    def assets_init(
+        self
+    ) -> None:
+        """
+
+        """
+
+        self.background = Loader.load_image(
+            "assets/maze/game_background.png"
+        )
+
+        self.gum_image = Loader.load_image("assets/maze/gum.png")
+
+        self.super_gum_image = Loader.load_image(
+            "assets/maze/super_gum.png"
+        )
+
+        self.hurt_image = Loader.load_image("assets/maze/hurt.png")
 
     def __init__(
         self,
@@ -14,24 +33,16 @@ class MazeUI(View):
         config: dict
     ) -> None:
 
-        self.screen = screen
-
-        self.background = pygame.image.load(
-            "assets/game_background.png"
-        )
+        self.screen = screen        
         self.game = MazeCore(config)
 
+        self.assets_init()
         self._init_ui_config()
         self._sync_character_positions()
 
         self.font = pygame.font.Font(
             None, size=int(self.hud_h * 0.6)
         )
-        self.gum_image = pygame.image.load("assets/gum.png")
-        self.super_gum_image = pygame.image.load(
-            "assets/super_gum.png"
-        )
-        self.hurt_image = pygame.image.load("assets/hurt.png")
 
         self.events_directions = {
             pygame.K_RIGHT: "right",

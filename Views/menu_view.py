@@ -1,6 +1,7 @@
 import pygame
 from helpers.draw import draw_rect
 from Views.View import View
+from helpers.loder import Loader
 
 
 class Menu(View):
@@ -11,9 +12,9 @@ class Menu(View):
         self.width = screen.get_width()
         self.height = screen.get_height()
 
-        self.background = pygame.image.load(
-            "./assets/backgound_Menu.jpeg"
-        ).convert()
+        self.background = Loader.load_image(
+            "./assets/menu/backgound_Menu.jpeg"
+        )
 
         self.font = pygame.font.Font(None, 40)
 

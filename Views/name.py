@@ -20,8 +20,8 @@ class NameView(View):
         self.msg_font = pygame.font.Font(None, 50)
         self.color = "#FFD43B"
         self.upper = False
-        self.image = pygame.image.load(
-            "assets/name_view_background.jpeg"
+        self.image = Loader.load_image(
+            "assets/name/name_view_background.jpeg"
         )
         self.ui_result: Any = None
 

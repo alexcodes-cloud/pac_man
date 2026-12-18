@@ -57,3 +57,36 @@ class Loader:
                 f"Warning: Invalid JSON in '{file_path}' "
                 f"at line {e.lineno}, column {e.colno}: {e.msg}"
             )
+
+
+    @staticmethod
+    def load_image(image_path: str) -> pygame.Surface:
+        """
+            Load an image from the given path
+
+            args:
+                image_path str: the image path in the disck
+            returns:
+                pygame Surface obj for the loaded image.
+            raises:
+                ImageLoadingError: in case the image faild to load
+        """
+
+        try:
+            return pygame.image.load(image_path)
+
+        except pygame.error as e:
+            raise ImageLoadingError(
+                "Faild to load the given image path", image_path,
+                "\nBecause of: ", e
+            )
+        except OSError as e:
+            raise ImageLoadingError(
+                "Faild to load the given image path", image_path,
+                "\nBecause of: ", e.strerror or e
+            )
+        except Exception as e:
+            raise ImageLoadingError(
+                "Unexpected error while loading the given image path", image_path,
+                "\nlogs: \n", e
+            )
