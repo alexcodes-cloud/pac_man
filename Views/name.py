@@ -77,7 +77,7 @@ class NameView(View):
             self.color
         )
 
-        x = (self.screen.get_width() * 0.5) - (text.get_width() * 0.5) - 10
+        x = (self.screen.get_width() * 0.5) - (text.get_width() * 0.5)
         y = (self.screen.get_height() // 2) + 16
 
         self._draw_message(self.ui_result.game_result)
