@@ -33,6 +33,8 @@ class Ghosts:
         self.target_y = y
 
         self.moving = False
+        self.is_scared = False
+        self.flee_target = None
 
     def sync_visual_position(self, screen_x: float, screen_y: float):
         self.visual_x = screen_x
@@ -119,7 +121,9 @@ class Ghosts:
             return
 
         if is_chasing:
-            target = self.farthest_cell_from(pacman_position, maze)
+            if self.flee_target is None:
+                self.flee_target = self.farthest_cell_from(pacman_position, maze)
+            target = self.flee_target
         else:
             target = pacman_position
 
@@ -169,5 +173,8 @@ class Ghosts:
         return farthest[0]
 
     def set_scared(self, is_scared: bool) -> None:
-        """Swap the images between normal and running image"""
+        """Swap images between normal and running image and track ghost state"""
+        self.is_scared = is_scared
         self.image = self.scared_image if is_scared else self.normal_image
+        if not is_scared:
+            self.flee_target = None

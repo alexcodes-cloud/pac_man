@@ -221,13 +221,15 @@ class MazeUI(View):
 
     def update(self, dt: float) -> None:
         pacman_position = self.game.pacman.get_position()
-        is_chasing = self.game.is_chasing()
 
         for char in self.game.characters:
             if type(char) is PacMan:
                 char.update(dt)
             else:
-                char.update(dt, pacman_position, self.game.maze, self.get_screen_position, is_chasing)
+                char.update(
+                    dt, pacman_position, self.game.maze,
+                    self.get_screen_position, char.is_scared
+                )
 
         """Update the following stats with the correct event type"""
         result = self.game.update_stats()
@@ -235,6 +237,15 @@ class MazeUI(View):
         if result:
             if result.event_type == GameEventType.HIT:
                 self._sync_character_positions()
+
+            elif result.event_type == GameEventType.EAT_GHOST:
+                for ghost in self.game.eaten_ghosts:
+                    screen_x, screen_y = self.get_screen_position(
+                        ghost.x, ghost.y,
+                        ghost.image.get_width(),
+                        ghost.image.get_height()
+                    )
+                    ghost.sync_visual_position(screen_x, screen_y)
 
             elif result.event_type == GameEventType.GAME_OVER:
                 self.game_result = result

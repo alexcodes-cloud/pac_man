@@ -6,6 +6,7 @@ class GameEventType(Enum):
     GAME_OVER = auto()
     HIT = auto()
     NEXT_LEVEL = auto()
+    EAT_GHOST = auto()
 
 
 @dataclass

@@ -117,6 +117,13 @@ class MazeCore:
             "clyde": self.Clyde.get_position
         }
 
+        self.ghost_homes = {
+            self.Pinky: self.start_positions["pinky"],
+            self.Blinky: self.start_positions["blinky"],
+            self.Inky: self.start_positions["inky"],
+            self.Clyde: self.start_positions["clyde"],
+        }
+
     def _init_pacgums(self) -> None:
 
         self.super_gums_pos = set()
@@ -276,31 +283,34 @@ class MazeCore:
         """track the time is it over or not, True if over False if not"""
         return self.get_remaining_time() <= 0
 
-    def check_ghost_lose(self) -> bool:
+    def check_ghost_lose(self) -> str:
         """checking for all ghost characters if you got ate by them"""
 
         pacman_x = self.pacman.visual_x
         pacman_y = self.pacman.visual_y
-
         collision_distance = self.pacman.image.get_width() * 0.5
+
+        self.eaten_ghosts = []
 
         for ghost in self.characters[1:]:
             dx = ghost.visual_x - pacman_x
             dy = ghost.visual_y - pacman_y
-
             distance = math.sqrt(dx * dx + dy * dy)
 
             if distance <= collision_distance:
-                self.hearts -= 1
+                if ghost.is_scared:
+                    self._eat_ghost(ghost)
+                    self.eaten_ghosts.append(ghost)
+                    continue
 
+                self.hearts -= 1
                 if self.hearts <= 0:
                     self.game_over = True
                 else:
                     self.reset_game()
+                return "hit"
 
-                return True
-
-        return False
+        return "eat" if self.eaten_ghosts else None
 
     def reset_game(self):
         """reset all characters to there original position
@@ -371,7 +381,9 @@ class MazeCore:
                 score=self.score
             )
 
-        if self.check_ghost_lose():
+        collision = self.check_ghost_lose()
+
+        if collision == "hit":
             if self.game_over:
                 return GameEvent(
                     GameEventType.GAME_OVER,
@@ -380,6 +392,9 @@ class MazeCore:
                     score=self.score
                 )
             return GameEvent(GameEventType.HIT)
+
+        if collision == "eat":
+            return GameEvent(GameEventType.EAT_GHOST, score=self.score)
 
         if self.is_time_over():
             self.game_over = True
@@ -426,3 +441,15 @@ class MazeCore:
         if currently_chasing != self.was_chasing:
             self.set_ghosts_images(currently_chasing)
             self.was_chasing = currently_chasing
+
+    def _eat_ghost(self, ghost) -> None:
+        self.score += self.score_config.get("ghost", 0)
+
+        home_x, home_y = self.ghost_homes[ghost]
+
+        ghost.x = home_x
+        ghost.y = home_y
+        ghost.target_x = home_x
+        ghost.target_y = home_y
+        ghost.moving = False
+        ghost.set_scared(False)
