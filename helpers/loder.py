@@ -57,15 +57,3 @@ class Loader:
                 f"Warning: Invalid JSON in '{file_path}' "
                 f"at line {e.lineno}, column {e.colno}: {e.msg}"
             )
-
-    @staticmethod
-    def load_images(image_path: str) -> pygame.Surface:
-
-        try:
-            return pygame.image.load(image_path)
-
-        except Exception as e:
-            raise ImageLoadingError(
-                "Faild to load the image: ", image_path,
-                "\nBecuase of ", e
-            )
