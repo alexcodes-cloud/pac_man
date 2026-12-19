@@ -25,7 +25,7 @@ class Instructions(View):
         self._init_text()
 
     def draw_right_side(self) -> None:
-        start_x = self.left_half_w + 15
+        start_x = self.left_half_w + 30
         start_y = self.start_y + 10
 
         controle_text = self.section_title_font.render(
