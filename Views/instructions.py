@@ -1,23 +1,126 @@
-
+from helpers.loder import Loader
 from .View import View
 import pygame
+from helpers.draw import draw_line
 
 
 class Instructions(View):
 
     def __init__(self, screen) -> None:
         self.screen = screen
-        self.background_color = "#020D1D"
-        self.title_color = "#FACC15"
-        self.text_color = "#B8DCE2"
-        self.highlight_color = "#38BDF8"
+        self.background_image = Loader.load_image(
+            "assets/instructions/instruction_background.jpeg"
+        )
 
-        self.screen_w = screen.get_width()
-        self.screen_h = screen.get_height()
+        self.section_title_color = "#FACC15"
+        self.section_text_color = "#B8DCE2"
+        self.section_lable_color = "#269EFF"
 
-        self.title_font = pygame.font.Font(None, 52)
         self.section_title_font = pygame.font.Font(None, 35)
         self.section_text_font = pygame.font.Font(None, 24)
+
+        self.left_half_w = (screen.get_width() // 2)
+        self.start_y = 70
+
+        self._init_text()
+
+    def draw_right_side(self) -> None:
+        start_x = self.left_half_w + 15
+        start_y = self.start_y + 10
+
+        controle_text = self.section_title_font.render(
+            "CONTROLE", True, self.section_title_color
+        )
+
+        self.screen.blit(controle_text, (start_x, start_y))
+
+        start_y += 50
+
+        for lable, text in self.controls:
+            lable += " : "
+            lable_surf = self.section_text_font.render(
+                lable, True, self.section_lable_color
+            )
+
+            text_surf = self.section_text_font.render(
+                text, True, self.section_text_color
+            )
+
+            self.screen.blit(lable_surf, (start_x, start_y))
+
+            self.screen.blit(
+                text_surf, (start_x + lable_surf.get_width() + 10,
+                    start_y)
+            )
+
+            start_y += 28
+
+        start_y += 50
+        controle_text = self.section_title_font.render(
+            "CHEAT SHEET", True, self.section_title_color
+        )
+        self.screen.blit(controle_text, (start_x, start_y))
+
+        start_y += 50
+        for lable, text in self.cheat_mode:
+            lable += " : "
+            lable_surf = self.section_text_font.render(
+                lable, True, self.section_lable_color
+            )
+
+            text_surf = self.section_text_font.render(
+                text, True, self.section_text_color
+            )
+
+            self.screen.blit(lable_surf, (start_x, start_y))
+
+            self.screen.blit(
+                text_surf, (start_x + lable_surf.get_width() + 10,
+                    start_y)
+            )
+
+            start_y += 28
+
+    def draw_left_side(self) -> None:
+        """Description:"""
+        des_text = self.section_title_font.render(
+            "DESCRIPTION", True, self.section_title_color
+        )
+
+        des_title_y = self.start_y + 10
+
+        des_text_y = des_title_y + 50
+        text_x = self.left_half_w * 0.15
+
+        self.screen.blit(des_text, (text_x, des_title_y))
+
+        for line in self.description:
+            des_text = self.section_text_font.render(
+                line, True, self.section_text_color
+            )
+            self.screen.blit(des_text, (text_x, des_text_y))
+            des_text_y += 40
+
+        """rules"""
+        rules_start_y = des_text_y + 20
+
+        rules_titile = self.section_title_font.render(
+                    "RULES", True, self.section_title_color
+                )
+
+        self.screen.blit(rules_titile, (text_x, rules_start_y))
+
+        rules_text_x = text_x
+        rules_text_y = rules_start_y + 50
+
+        for line in self.rules:
+            des_text = self.section_text_font.render(
+                line, True, self.section_text_color
+            )
+            self.screen.blit(des_text, (rules_text_x, rules_text_y))
+            rules_text_y += 40
+
+    def _init_text(self) -> None:
 
         self.description = [
             "Pac-Man is a maze game where your goal is to collect",
@@ -35,13 +138,13 @@ class Instructions(View):
         ]
 
         self.rules = [
-            "Collect pacgums to increase your score.",
-            "Collect all pacgums to complete the level.",
-            "Avoid ghosts because touching them costs a life.",
-            "Collect super pacgums to temporarily eat ghosts.",
-            "You lose a life when a ghost catches you.",
-            "Complete the level before the timer reaches zero.",
-            "You lose the game when you run out of lives.",
+            "-  Collect pacgums to increase your score.",
+            "-  Collect all pacgums to complete the level.",
+            "-  Avoid ghosts because touching them costs a life.",
+            "-  Collect super pacgums to temporarily eat ghosts.",
+            "-  You lose a life when a ghost catches you.",
+            "-  Complete the level before the timer reaches zero.",
+            "-  You lose the game when you run out of lives.",
         ]
 
         self.cheat_mode = [
@@ -50,19 +153,19 @@ class Instructions(View):
             ("C + S", "Used to Skip the current level")
         ]
 
-        self.gap = 25
-        self.left_half_w = (screen.get_width() // 2) - self.gap
-        self.start_y = 70
-
     def render(self) -> None:
-        self.draw_title()
+        self.screen.blit(self.background_image)
+        self._draw_spliter()
         self.draw_left_side()
+        self.draw_right_side()
 
-    def draw_title(self) -> None:
-        title = self.title_font.render()
+    def _draw_spliter(self) -> None:
+        x1, y1 = self.screen.get_width() // 2, self.start_y
+        x2, y2 = x1, self.screen.get_height() - self.start_y
+        draw_line(surface=self.screen, x1=x1, x2=x2, y1=y1, y2=y2, color='#269EFF')
+        draw_line(surface=self.screen, x1=x1+1, x2=x2+1, y1=y1, y2=y2, color='#5882A6')
+        draw_line(surface=self.screen, x1=x1-1, x2=x2-1, y1=y1, y2=y2, color='#5882A6')
 
-    def draw_left_side(self) -> None:
-        pass
 
     def handle_event(self, event):
         if event.type == pygame.KEYDOWN:

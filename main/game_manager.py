@@ -19,7 +19,7 @@ class GameManager:
         self.screen = pygame.display.set_mode(size=(1280, 720))
         self.game_config = Config_Parser.parse_config(config_file)
         self._build_views()
-        self.view = self.VIEWS["instructions"]
+        self.view = self.VIEWS["menu"]
         self.FPS = 60
         self.FRAMRE_TIME = 1 / self.FPS
         self.run()
