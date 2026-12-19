@@ -56,6 +56,14 @@ class MazeUI(View):
         }
         self.game_result = None
 
+        self.cheat_codes = {
+            "freeze": [pygame.K_c, pygame.K_t],
+            "pass_through": [pygame.K_c, pygame.K_p],
+            "skip_level": [pygame.K_c, pygame.K_s]
+        }
+        self._cheat_max_len = max(len(code) for code in self.cheat_codes.values())
+        self.cheat_buffer = []
+
     def _sync_character_positions(self) -> None:
         for character in self.game.characters:
             screen_x, screen_y = self.get_screen_position(
@@ -225,6 +233,8 @@ class MazeUI(View):
             self.game.pause_time()
             return "menu"
 
+        self._handle_cheat_code(key.key)
+
         direction = self.events_directions.get(key.key)
 
         if direction:
@@ -236,7 +246,7 @@ class MazeUI(View):
         for char in self.game.characters:
             if type(char) is PacMan:
                 char.update(dt)
-            else:
+            elif not self.game.frozen:
                 char.update(
                     dt, pacman_position, self.game.maze,
                     self.get_screen_position, char.is_scared
@@ -298,3 +308,30 @@ class MazeUI(View):
         self.game.player_move(
             new_x, new_y, screen_x, screen_y
         )
+
+    def _skip_level(self) -> None:
+        if self.game.level_index + 1 >= len(self.game.levels):
+            return None
+        result = self.game._load_next_level()
+
+        if result.event_type == GameEventType.GAME_OVER:
+            self.game_result = result
+
+        self._init_ui_config()
+        self._sync_character_positions()
+
+    def _handle_cheat_code(self, key: int) -> None:
+        self.cheat_buffer.append(key)
+        self.cheat_buffer = self.cheat_buffer[-self._cheat_max_len:]
+
+        for name, code in self.cheat_codes.items():
+            if self.cheat_buffer[-len(code):] == code:
+                if name == "freeze":
+                    self.game.toggle_cheat_freeze()
+                elif name == "pass_through":
+                    self.game.toggle_pass_through()
+                elif name == "skip_level":
+                    self._skip_level()
+
+                self.cheat_buffer = []
+                break

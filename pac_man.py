@@ -7,7 +7,7 @@ try:
 
     if  len(sys.argv) != 2:
         print(
-            "\nThe program most recieve exactly one argument, 'config file'"
+            "\nThe program must receive exactly one argument, 'config file'"
             "\nUsage example: 'uv run pac_man.py game_config.json'"
         )
         exit()

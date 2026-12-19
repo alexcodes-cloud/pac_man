@@ -30,6 +30,8 @@ class MazeCore:
         self.game_won = False
 
         self.level_index = 0
+        self.frozen = False
+        self.pass_through = False
 
         self._load_level(self.levels[self.level_index])
         self.pause_time()
@@ -62,6 +64,8 @@ class MazeCore:
 
         self.chasing_until = None
         self.was_chasing = False
+        self.frozen = False
+        self.pass_through = False
 
     def _init_characters(self) -> None:
 
@@ -288,7 +292,6 @@ class MazeCore:
 
         pacman_x = self.pacman.visual_x
         pacman_y = self.pacman.visual_y
-        collision_distance = self.pacman.image.get_width() * 0.5
 
         self.eaten_ghosts = []
 
@@ -297,10 +300,17 @@ class MazeCore:
             dy = ghost.visual_y - pacman_y
             distance = math.sqrt(dx * dx + dy * dy)
 
+            collision_distance = (
+                self.pacman.image.get_width() + ghost.image.get_width()
+            ) * 0.5
+
             if distance <= collision_distance:
                 if ghost.is_scared:
                     self._eat_ghost(ghost)
                     self.eaten_ghosts.append(ghost)
+                    continue
+
+                if self.pass_through:
                     continue
 
                 self.hearts -= 1
@@ -453,3 +463,13 @@ class MazeCore:
         ghost.target_y = home_y
         ghost.moving = False
         ghost.set_scared(False)
+
+    def toggle_cheat_freeze(self) -> None:
+        self.frozen = not self.frozen
+        if self.frozen:
+            self.pause_time()
+        else:
+            self.resume_time()
+
+    def toggle_pass_through(self) -> None:
+        self.pass_through = not self.pass_through
