@@ -16,10 +16,8 @@ class Instructions(View):
         self.screen_h = screen.get_height()
 
         self.title_font = pygame.font.Font(None, 52)
-        self.section_font = pygame.font.Font(None, 34)
-        self.text_font = pygame.font.Font(None, 26)
-        self.small_font = pygame.font.Font(None, 21)
-
+        self.section_title_font = pygame.font.Font(None, 35)
+        self.section_text_font = pygame.font.Font(None, 24)
 
         self.description = [
             "Pac-Man is a maze game where your goal is to collect",
@@ -52,100 +50,19 @@ class Instructions(View):
             ("C + S", "Used to Skip the current level")
         ]
 
+        self.gap = 25
+        self.left_half_w = (screen.get_width() // 2) - self.gap
+        self.start_y = 70
+
     def render(self) -> None:
-        self.screen.fill(self.background_color)
+        self.draw_title()
+        self.draw_left_side()
 
-        center_x = self.screen_w // 2
-        y = 25
+    def draw_title(self) -> None:
+        title = self.title_font.render()
 
-        self._draw_centered(
-            "INSTRUCTIONS",
-            self.title_font,
-            self.title_color,
-            center_x, y
-        )
-
-        y += 65
-
-        self._draw_centered(
-            "GAME DESCRIPTION",
-            self.section_font,
-            self.highlight_color,
-            center_x, y
-        )
-
-        y += 40
-
-        for line in self.description:
-            self._draw_centered(
-                line, self.text_font, self.text_color,
-                center_x, y
-            )
-            y += 25
-
-        y += 15
-
-        self._draw_centered(
-            "CONTROLS",
-            self.section_font,
-            self.highlight_color,
-            center_x, y
-        )
-
-        y += 40
-
-        for key, action in self.controls:
-            self._draw_control(key, action, center_x, y)
-            y += 30
-
-        y += 10
-
-        self._draw_centered(
-            "GAME RULES",
-            self.section_font,
-            self.highlight_color,
-            center_x, y
-        )
-
-        y += 35
-
-        for rule in self.rules:
-            self._draw_centered(
-                f"- {rule}",
-                self.small_font,
-                self.text_color,
-                center_x, y
-            )
-            y += 23
-
-
-    def _draw_centered(
-        self, text: str, font, color: str,
-        center_x: int, y: int
-    ) -> None:
-        surface = font.render(text, True, color)
-        x = center_x - surface.get_width() // 2
-        self.screen.blit(surface, (x, y))
-
-    def _draw_control(
-        self, key: str, action: str,
-        center_x: int, y: int
-    ) -> None:
-        key_surface = self.text_font.render(
-            key, True, self.title_color
-        )
-        action_surface = self.text_font.render(
-            action, True, self.text_color
-        )
-
-        total_width = key_surface.get_width() + 30 + action_surface.get_width()
-        x = center_x - total_width // 2
-
-        self.screen.blit(key_surface, (x, y))
-        self.screen.blit(
-            action_surface,
-            (x + key_surface.get_width() + 30, y)
-        )
+    def draw_left_side(self) -> None:
+        pass
 
     def handle_event(self, event):
         if event.type == pygame.KEYDOWN:
