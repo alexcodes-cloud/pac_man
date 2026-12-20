@@ -1,16 +1,16 @@
 import pygame
 from .View import View
+from typing import Any
 from pathlib import Path
 from helpers.loder import Loader
-from typing import Any
 
 
 class LeaderBoard(View):
     def __init__(
-        self, screen: pygame.Surface, file: Path
+        self, screen: pygame.Surface, file: Path, window: Any
     ) -> None:
-
         self.screen = screen
+        self.window = window
         self.file = file
         self.background = Loader.load_image(
             "assets/leaderboard/leaderboard_background.png"
@@ -141,7 +141,7 @@ class LeaderBoard(View):
     def handle_event(self, event: pygame.event.Event) -> Any:
         if event.key == pygame.K_ESCAPE:
             self.loded = False
-            return "menu"
+            self.window.switch_view("menu")
 
     def get_color(self, rank: int) -> str:
         if rank in range(1, 4):

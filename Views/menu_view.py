@@ -1,15 +1,15 @@
 import pygame
-from helpers.draw import draw_rect
+from typing import Any
 from Views.View import View
 from helpers.loder import Loader
-from typing import Any
+from helpers.draw import draw_rect
 
 
 class Menu(View):
-    def __init__(self, screen: pygame.Surface) -> None:
+    def __init__(self, screen: pygame.Surface, window: Any) -> None:
 
         self.screen = screen
-
+        self.window = window
         self.width = screen.get_width()
         self.height = screen.get_height()
 
@@ -83,13 +83,13 @@ class Menu(View):
 
         elif event.key == pygame.K_RETURN:
             if self.selected == 0:
-                return "maze"
+                self.window.switch_view("maze")
             elif self.selected == 1:
-                return "leaderboard"
+                self.window.switch_view("leaderboard")
             elif self.selected == 2:
-                return "instructions"
+                self.window.switch_view("instructions")
             elif self.selected == 3:
-                return "exit"
+                self.window.switch_view("exit")
 
         elif event.key == pygame.K_ESCAPE:
-            return "exit"
+            self.window.switch_view("exit")

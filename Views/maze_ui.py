@@ -1,19 +1,20 @@
 import pygame
-from Views.View import View
-from helpers.draw import draw_line
-from backend.maze_logic import MazeCore
-from characters.player import PacMan
-from backend.events import GameEventType
-from helpers.loder import Loader
 from typing import Any
+from Views.View import View
+from helpers.loder import Loader
+from helpers.draw import draw_line
+from characters.player import PacMan
+from backend.maze_logic import MazeCore
+from backend.events import GameEventType
 
 
 class MazeUI(View):
     def __init__(
-        self, screen: pygame.Surface, config: dict
+        self, screen: pygame.Surface, config: dict, window: Any
     ) -> None:
 
         self.screen = screen
+        self.window = window
         self.game = MazeCore(config)
 
         self.assets_init()
@@ -229,7 +230,7 @@ class MazeUI(View):
 
         if key.key == pygame.K_ESCAPE:
             self.game.pause_time()
-            return "menu"
+            self.window.switch_view("menu")
 
         self._handle_cheat_code(key.key)
 
@@ -271,7 +272,7 @@ class MazeUI(View):
                 self.game.restart_game()
                 self._init_ui_config()
                 self._sync_character_positions()
-                return "name"
+                self.window.switch_view("name")
 
             elif result.event_type == GameEventType.NEXT_LEVEL:
                 self._init_ui_config()

@@ -1,14 +1,15 @@
-from helpers.loder import Loader
-from .View import View
 import pygame
-from helpers.draw import draw_line
+from .View import View
 from typing import Any
+from helpers.loder import Loader
+from helpers.draw import draw_line
 
 
 class Instructions(View):
 
-    def __init__(self, screen: pygame.Surface) -> None:
+    def __init__(self, screen: pygame.Surface, window: Any) -> None:
         self.screen = screen
+        self.window = window
         self.background_image = Loader.load_image(
             "assets/instructions/instruction_background.jpeg"
         )
@@ -186,4 +187,4 @@ class Instructions(View):
     def handle_event(self, event: pygame.event.Event) -> Any:
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_ESCAPE:
-                return "menu"
+                self.window.switch_view("menu")

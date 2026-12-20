@@ -1,21 +1,22 @@
-from Views.View import View
-import pygame
-from pathlib import Path
 import json
-from backend.events import GameEvent
+import pygame
 from typing import Any
+from pathlib import Path
+from Views.View import View
 from helpers.loder import Loader
+from backend.events import GameEvent
 
 
 class NameView(View):
 
     def __init__(
         self, screen: pygame.Surface, file: str,
-        max_length: int = 10
+        window: Any, max_length: int = 10
     ) -> None:
+        self.screen = screen
+        self.window = window
         self.name = ""
         self.max_length = max_length
-        self.screen = screen
         self.name_font = pygame.font.Font(None, 80)
         self.msg_font = pygame.font.Font(None, 50)
         self.color = "#FFD43B"
@@ -38,9 +39,6 @@ class NameView(View):
 
     def handle_event(self, event: pygame.event.Event) -> Any:
 
-        if event.type != pygame.KEYDOWN:
-            return None
-
         if event.key == pygame.K_CAPSLOCK:
             self.upper = not self.upper
 
@@ -54,7 +52,7 @@ class NameView(View):
                     score=self.ui_result.game_result.score
                 )
                 self.name = ""
-                return "menu"
+                self.window.switch_view("menu")
 
         elif event.key in self.key_map:
             if len(self.name) < self.max_length:

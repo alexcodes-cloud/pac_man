@@ -20,21 +20,21 @@ class GameManager:
         self._build_views()
         self.view = self.VIEWS["menu"]
         self.FPS = 60
-        self.FRAMRE_TIME = 1 / self.FPS
+        self.FRAME_TIME = 1 / self.FPS
         self.run()
 
     def _build_views(self) -> None:
-        menu = Menu(self.screen)
+        menu = Menu(self.screen, self)
         leaderboard = LeaderBoard(
             self.screen,
-            self.game_config.get("highscore_filename", "")
+            self.game_config.get("highscore_filename", ""), self
         )
-        maze = MazeUI(self.screen, self.game_config)
+        maze = MazeUI(self.screen, self.game_config, self)
         name = NameView(
                 self.screen,
-                self.game_config.get("highscore_filename", "")
+                self.game_config.get("highscore_filename", ""), self
         )
-        instruction = Instructions(self.screen)
+        instruction = Instructions(self.screen, self)
 
         self.VIEWS = {
             "menu": menu,
@@ -45,14 +45,22 @@ class GameManager:
         }
         name.ui_result = maze
 
+    def switch_view(self, view_name: str) -> None:
+        if view_name in self.VIEWS:
+            self.view = self.VIEWS[view_name]
+
+            if isinstance(self.view, MazeUI):
+                self.view.game.resume_time()
+
+        elif view_name == "exit":
+            self.running = False
+
     def run(self) -> None:
         self.running = True
 
         previous_time = time.perf_counter()
 
         while self.running:
-            self.screen.fill('black')
-
             current_time = time.perf_counter()
             dt = current_time - previous_time
             previous_time = current_time
@@ -64,33 +72,15 @@ class GameManager:
                     continue
 
                 if event.type == pygame.KEYDOWN:
-                    switch = self.view.handle_event(event)
+                    self.view.handle_event(event)
 
-                    if switch:
-                        if switch == "exit":
-                            self.running = False
-                            continue
-
-                        self.view = self.VIEWS[switch]
-                        if type(self.view) is MazeUI:
-                            self.view.game.resume_time()
-
-            if not self.running:
-                break
-
-            switch = self.view.update(dt)
-
-            if switch:
-                self.view = self.VIEWS[switch]
-                if type(self.view) is MazeUI:
-                    self.view.game.resume_time()
-
+            self.view.update(dt)
             self.view.render()
 
             frame_duration = time.perf_counter() - current_time
 
-            if frame_duration < self.FRAMRE_TIME:
-                remaining = self.FRAMRE_TIME - frame_duration
+            if frame_duration < self.FRAME_TIME:
+                remaining = self.FRAME_TIME - frame_duration
                 time.sleep(remaining)
 
             pygame.display.flip()
