@@ -88,23 +88,27 @@ class MazeCore:
 
         self.Pinky = Ghosts(
             x=0, y=0,
-            image=Path("characters/images/ghosts/pinky.png")
-        )
-
-        self.Blinky = Ghosts(
-            x=self.width - 1, y=0,
-            image=Path("characters/images/ghosts/blinky.png")
+            image=Path("characters/images/ghosts/pinky.png"),
+            speed=145
         )
 
         self.Inky = Ghosts(
             x=0, y=self.height - 1,
-            image=Path("characters/images/ghosts/inky.png")
+            image=Path("characters/images/ghosts/inky.png"),
+            speed=150
         )
 
         self.Clyde = Ghosts(
             x=self.width - 1,
             y=self.height - 1,
-            image=Path("characters/images/ghosts/clyde.png")
+            image=Path("characters/images/ghosts/clyde.png"),
+            speed=155
+        )
+
+        self.Blinky = Ghosts(
+            x=self.width - 1, y=0,
+            image=Path("characters/images/ghosts/blinky.png"),
+            speed=160
         )
 
         self.characters = [
