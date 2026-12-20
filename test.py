@@ -11,15 +11,15 @@ screen = pygame.display.set_mode(
 
 running = True
 
-def draw_line(start: tuple, end: tuple) -> None:
-    pass
-
 
 while running:
     for event in pygame.event.get():
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_ESCAPE:
                 running = False
+    draw_line(screen, (0, 200), (300, 300), "yellow")
 
+    # pygame.draw.line(screen, "red", (100, 100), (100, 200))
 
+    pygame.display.flip()
 

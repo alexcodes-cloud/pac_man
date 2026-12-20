@@ -156,29 +156,29 @@ class MazeUI(View):
 
         if cell & self.game.NORTH:
             draw_line(
-                self.screen, x, y,
-                x + self.cell_size, y,
+                self.screen, (x, y),
+                (x + self.cell_size, y),
                 self.wall_color
             )
 
         if cell & self.game.WEST:
             draw_line(
-                self.screen, x, y,
-                x, y + self.cell_size,
+                self.screen, (x, y),
+                (x, y + self.cell_size),
                 self.wall_color
             )
 
         if cell & self.game.SOUTH:
             draw_line(
-                self.screen, x, y + self.cell_size,
-                x + self.cell_size, y + self.cell_size,
+                self.screen, (x, y + self.cell_size),
+                (x + self.cell_size, y + self.cell_size),
                 self.wall_color
             )
 
         if cell & self.game.EAST:
             draw_line(
-                self.screen, x + self.cell_size, y,
-                x + self.cell_size, y + self.cell_size,
+                self.screen, (x + self.cell_size, y),
+                (x + self.cell_size, y + self.cell_size),
                 self.wall_color
             )
 
