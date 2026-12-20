@@ -11,12 +11,12 @@ def draw_line(
     if y1 == y2:
         step = 1 if x1 < x2 else -1
         for x in range(x1, x2 + 1, step):
-            srceen1.set_at((x , y1), color)
+            srceen1.set_at((x, y1), color)
 
     elif x1 == x2:
         step = 1 if y1 < y2 else -1
         for y in range(y1, y2 + 1, step):
-            srceen1.set_at((x1 , y), color)
+            srceen1.set_at((x1, y), color)
 
 
 def draw_rect(
