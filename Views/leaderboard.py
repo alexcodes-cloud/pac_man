@@ -1,7 +1,6 @@
 import pygame
 from .View import View
 from pathlib import Path
-import json
 from helpers.loder import Loader
 
 
@@ -47,7 +46,7 @@ class LeaderBoard(View):
 
         except ValueError as e:
             print(e)
-        except Exception as e:
+        except Exception:
             print(
                 "Unexpected Error khla3ni while processing the file"
             )
@@ -91,7 +90,7 @@ class LeaderBoard(View):
         y = 180
         x = 140
 
-        for rank , n_s in enumerate(sorted_scores[:10], start=1):
+        for rank, n_s in enumerate(sorted_scores[:10], start=1):
 
             color = self.get_color(rank)
 
@@ -124,7 +123,6 @@ class LeaderBoard(View):
         self, rank: int, x: int, y: int, color: str
     ) -> None:
         rank_txt = str(rank)
-        
         if rank < 10:
             rank_txt = "0" + rank_txt
 

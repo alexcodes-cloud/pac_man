@@ -20,23 +20,22 @@ class Menu(View):
 
         self.buttons = ["PLAY", "LEADERBOARD", "INSTRUCTIONS", "EXIT"]
 
-        self.button_width  = 250
+        self.button_width = 250
         self.button_height = 60
-        self.gap           = 20
-        self.selected      = 0
+        self.gap = 20
+        self.selected = 0
 
         self.total_height = (
             len(self.buttons) * self.button_height
             + (len(self.buttons) - 1) * self.gap
         )
 
-        self.start_y  = (self.height - self.total_height) // 2
+        self.start_y = (self.height - self.total_height) // 2
         self.center_x = self.width // 2
 
         self.background_color = (16,  31,  64)
-        self.selected_color   = (53, 105, 205)
-        self.border_color     = (53, 105, 205)
-        self.text_color       = (255, 255, 255)
+        self.selected_color = (53, 105, 205)
+        self.text_color = (255, 255, 255)
 
     def render(self):
         self.draw()

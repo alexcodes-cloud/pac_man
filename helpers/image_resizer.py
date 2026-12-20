@@ -49,7 +49,3 @@ def main():
         args.width,
         args.height
     )
-
-
-if __name__ == "__main__":
-    main()

@@ -6,7 +6,6 @@ from Views.menu_view import Menu
 from Views.name import NameView
 from Views.leaderboard import LeaderBoard
 from Views.instructions import Instructions
-from backend.events import GameEvent
 
 
 class GameManager:
@@ -73,7 +72,7 @@ class GameManager:
                             continue
 
                         self.view = self.VIEWS[switch]
-                        if type(self.view) == MazeUI:
+                        if type(self.view) is MazeUI:
                             self.view.game.resume_time()
 
             if not self.running:
@@ -83,7 +82,7 @@ class GameManager:
 
             if switch:
                 self.view = self.VIEWS[switch]
-                if type(self.view) == MazeUI:
+                if type(self.view) is MazeUI:
                     self.view.game.resume_time()
 
             self.view.render()

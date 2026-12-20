@@ -112,7 +112,7 @@ class NameView(View):
 
         except ValueError as e:
             print(e)
-        except Exception as e:
+        except Exception:
             print(
                 "Unexpected Error khla3ni while processing the file"
             )
@@ -124,7 +124,7 @@ class NameView(View):
 
         except OSError as e:
             print(
-                "Faild to creat the score file",  #Update the error msg !!!!!!!!!
+                "Failed to create the score file",
                 "\nBecause of :", e.strerror or e
             )
         return

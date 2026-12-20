@@ -238,33 +238,16 @@ class MazeCore:
         )
 
     def pause_time(self) -> None:
-        """pause_started variable filled with the current time the game stopped at"""
+        """
+            pause_started variable filled with the current
+            time the game stoped at
+        """
         if self.pause_started is None:
             self.pause_started = time.monotonic()
 
     def resume_time(self) -> None:
         """
-        Resume the game timer after a pause
-
-        Example:
-            game_timer = 1000.0        #Original start time
-            pause_started = 1020.0     #Paused after 20 seconds
-
-            #Player stays paused for 1 hour
-            current_time = 4620.0
-
-            paused_duration = 4620.0 - 1020.0
-            # paused_duration = 3600 seconds
-
-            game_timer += paused_duration
-            # game_timer = 1000.0 + 3600.0
-            # game_timer = 4600.0
-
-            # Player resumes at 4620.0
-            # Only 20 seconds of gameplay have elapsed:
-            # 4620.0 - 4600.0 = 20 seconds
-
-            # The 1 hour pause is excluded from the game timer
+            Resume the game timer after a pause
         """
         if self.pause_started is not None:
             paused_duration = time.monotonic() - self.pause_started
@@ -272,7 +255,9 @@ class MazeCore:
             self.pause_started = None
 
     def get_remaining_time(self) -> int:
-        """Return the remaining gameplay time in seconds excluding paused time"""
+        """
+            Return the remaining gameplay time in seconds excluding paused time
+        """
         current_time = (
             self.pause_started
             if self.pause_started is not None
@@ -445,7 +430,9 @@ class MazeCore:
             ghost.set_scared(is_chasing)
 
     def _update_ghost_images(self) -> None:
-        """Swap ghost images one time, on the start or the end of the chasing"""
+        """
+            Swap ghost images one time, on the start or the end of the chasing
+        """
         currently_chasing = self.is_chasing()
 
         if currently_chasing != self.was_chasing:

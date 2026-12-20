@@ -3,7 +3,7 @@ from Views.View import View
 from helpers.draw import draw_line
 from backend.maze_logic import MazeCore
 from characters.player import PacMan
-from backend.events import GameEvent, GameEventType
+from backend.events import GameEventType
 from helpers.loder import Loader
 
 
@@ -33,7 +33,7 @@ class MazeUI(View):
         config: dict
     ) -> None:
 
-        self.screen = screen        
+        self.screen = screen
         self.game = MazeCore(config)
 
         self.assets_init()
@@ -61,7 +61,9 @@ class MazeUI(View):
             "pass_through": [pygame.K_c, pygame.K_p],
             "skip_level": [pygame.K_c, pygame.K_s]
         }
-        self._cheat_max_len = max(len(code) for code in self.cheat_codes.values())
+        self._cheat_max_len = max(
+            len(code) for code in self.cheat_codes.values()
+        )
         self.cheat_buffer = []
 
     def _sync_character_positions(self) -> None:
@@ -84,7 +86,7 @@ class MazeUI(View):
             f"TIME: {self.game.get_remaining_time()}", True, self.text_color
         )
         lives = self.font.render(
-            f"LIVES:", True, self.text_color
+            "LIVES:", True, self.text_color
         )
 
         texts = [score, level, time]
@@ -105,8 +107,11 @@ class MazeUI(View):
         y = self.start_y + (self.game.height * self.cell_size) + 20
         self.screen.blit(lives, (self.start_x, y))
 
-        y -=  (self.hurt_image.get_height() * 0.34)
-        x = self.start_x + lives.get_width() - self.hurt_image.get_width() * 0.20
+        y -= (self.hurt_image.get_height() * 0.34)
+        x = (
+                self.start_x + lives.get_width() -
+                self.hurt_image.get_width() * 0.20
+            )
 
         for _ in range(self.game.hearts):
             self.screen.blit(self.hurt_image, (x, y))
@@ -287,9 +292,10 @@ class MazeUI(View):
         if pacman.moving:
             return
 
-        if self.game._can_move(*pacman.get_next_position(pacman.next_direction)):
+        if self.game._can_move(
+            *pacman.get_next_position(pacman.next_direction)
+        ):
             pacman.direction = pacman.next_direction
-
 
         dx, dy = pacman.set_of_directions[
             self.game.pacman.direction

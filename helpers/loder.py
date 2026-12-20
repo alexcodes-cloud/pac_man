@@ -58,7 +58,6 @@ class Loader:
                 f"at line {e.lineno}, column {e.colno}: {e.msg}"
             )
 
-
     @staticmethod
     def load_image(image_path: str) -> pygame.Surface:
         """
@@ -87,6 +86,7 @@ class Loader:
             )
         except Exception as e:
             raise ImageLoadingError(
-                "Unexpected error while loading the given image path", image_path,
+                "Unexpected error while loading the given image path",
+                image_path,
                 "\nlogs: \n", e
             )

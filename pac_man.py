@@ -5,7 +5,7 @@ from errors.errors import ParseError, ImageLoadingError
 
 try:
 
-    if  len(sys.argv) != 2:
+    if len(sys.argv) != 2:
         print(
             "\nThe program must receive exactly one argument, 'config file'"
             "\nUsage example: 'uv run pac_man.py game_config.json'"

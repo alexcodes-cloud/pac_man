@@ -1,4 +1,4 @@
-import pygame
+from helpers.loder import Loader
 
 
 class PacMan:
@@ -6,23 +6,22 @@ class PacMan:
 
         self.speed = 250
         self.eat = 0
-        
         self._init_position(x, y, v_x, v_y)
-        
         self.moving = False
-        
         self._set_directions()
-        
         self.direction: str = "start"
         self.next_direction: str = self.direction
 
-    def get_direction(self, x: int, y:int) -> str:
+    def get_direction(self, x: int, y: int) -> str:
         new_x = x - self.x
         new_y = y - self.y
 
         return self.directions_to_str[(new_x, new_y)]
 
-    def move(self, x: int, y: int, target_pxl_x: int, target_pxl_y: int) -> None:
+    def move(
+        self, x: int, y: int, target_pxl_x: int,
+        target_pxl_y: int
+    ) -> None:
         if self.moving:
             self.next_direction = self.get_direction(x, y)
             return
@@ -83,11 +82,21 @@ class PacMan:
 
     def _set_directions(self) -> dict:
 
-        self.start = pygame.image.load("characters/images/pacman_images/start.png")
-        self.down = pygame.image.load("characters/images/pacman_images/down.png")
-        self.right = pygame.image.load("characters/images/pacman_images/right.png")
-        self.left = pygame.image.load("characters/images/pacman_images/left.png")
-        self.up = pygame.image.load("characters/images/pacman_images/up.png")
+        self.start = Loader.load_image(
+            "characters/images/pacman_images/start.png"
+        )
+        self.down = Loader.load_image(
+            "characters/images/pacman_images/down.png"
+        )
+        self.right = Loader.load_image(
+            "characters/images/pacman_images/right.png"
+        )
+        self.left = Loader.load_image(
+            "characters/images/pacman_images/left.png"
+        )
+        self.up = Loader.load_image(
+            "characters/images/pacman_images/up.png"
+        )
         self.image = self.start
 
         self.images = {
@@ -113,7 +122,6 @@ class PacMan:
 
     def _init_position(
         self, x: int, y: int, v_x: int, v_y: int,
-        
     ) -> None:
         self.x = x
         self.y = y

@@ -4,6 +4,7 @@ from typing import Any
 from config.default_config import default_values
 from errors.errors import ParseError
 
+
 class Config_Parser:
     @staticmethod
     def Print_Warning(msg: str) -> None:
@@ -188,20 +189,12 @@ class Config_Parser:
                         max_pacgums = width * height - 5
                         if level[key] > max_pacgums:
                             Config_Parser.Print_Warning(
-                                f"Level {i + 1}: 'pacgums' ({level[key]}) exceeds "
+                                f"Level {i + 1}: 'pacgums' ({level[key]}) "
+                                "exceeds"
                                 f"max allowed ({max_pacgums}) :(\n"
                                 f"Using default: {default_val}"
                             )
                             level[key] = default_val
 
-
         file_content["levels"] = [lvl for lvl in levels if lvl is not None]
         return file_content
-
-
-if __name__ == "__main__":
-    try:
-        data = Config_Parser.parse_config("game_config.json")
-        print(data)
-    except ParseError as msg:
-        print(msg)

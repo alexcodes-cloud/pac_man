@@ -96,7 +96,10 @@ class Ghosts:
 
         self.moving = True
 
-    def update(self, dt: float, pacman_position: tuple[int, int], maze, get_screen_position, is_chasing: bool):
+    def update(
+        self, dt: float, pacman_position: tuple[int, int], maze,
+        get_screen_position, is_chasing: bool
+    ):
         if self.moving:
             distance = self.speed * dt
 
@@ -122,7 +125,10 @@ class Ghosts:
 
         if is_chasing:
             if self.flee_target is None:
-                self.flee_target = self.farthest_cell_from(pacman_position, maze)
+                self.flee_target = self.farthest_cell_from(
+                    pacman_position,
+                    maze
+                )
             target = self.flee_target
         else:
             target = pacman_position
@@ -173,7 +179,9 @@ class Ghosts:
         return farthest[0]
 
     def set_scared(self, is_scared: bool) -> None:
-        """Swap images between normal and running image and track ghost state"""
+        """
+            Swap images between normal and running image and track ghost state
+        """
         self.is_scared = is_scared
         self.image = self.scared_image if is_scared else self.normal_image
         if not is_scared:

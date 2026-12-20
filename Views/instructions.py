@@ -49,8 +49,11 @@ class Instructions(View):
             self.screen.blit(lable_surf, (start_x, start_y))
 
             self.screen.blit(
-                text_surf, (start_x + lable_surf.get_width() + 10,
-                    start_y)
+                text_surf,
+                (
+                    start_x + lable_surf.get_width() + 10,
+                    start_y
+                )
             )
 
             start_y += 28
@@ -75,8 +78,10 @@ class Instructions(View):
             self.screen.blit(lable_surf, (start_x, start_y))
 
             self.screen.blit(
-                text_surf, (start_x + lable_surf.get_width() + 10,
-                    start_y)
+                text_surf, (
+                    start_x + lable_surf.get_width() + 10,
+                    start_y
+                )
             )
 
             start_y += 28
@@ -162,10 +167,17 @@ class Instructions(View):
     def _draw_spliter(self) -> None:
         x1, y1 = self.screen.get_width() // 2, self.start_y
         x2, y2 = x1, self.screen.get_height() - self.start_y
-        draw_line(surface=self.screen, x1=x1, x2=x2, y1=y1, y2=y2, color='#269EFF')
-        draw_line(surface=self.screen, x1=x1+1, x2=x2+1, y1=y1, y2=y2, color='#5882A6')
-        draw_line(surface=self.screen, x1=x1-1, x2=x2-1, y1=y1, y2=y2, color='#5882A6')
-
+        draw_line(
+            surface=self.screen, x1=x1, x2=x2, y1=y1, y2=y2, color='#269EFF'
+        )
+        draw_line(
+            surface=self.screen, x1=x1+1, x2=x2+1,
+            y1=y1, y2=y2, color='#5882A6'
+        )
+        draw_line(
+            surface=self.screen, x1=x1-1, x2=x2-1,
+            y1=y1, y2=y2, color='#5882A6'
+        )
 
     def handle_event(self, event):
         if event.type == pygame.KEYDOWN:
