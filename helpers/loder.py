@@ -10,7 +10,7 @@ class Loader:
     """
 
     @staticmethod
-    def load_commented_json(file_path: str) -> dict:
+    def load_commented_json(file_path: str | Path) -> dict:
         """
             Load a JSON file while ignoring lines starting with '#'.
 

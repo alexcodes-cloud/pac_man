@@ -2,10 +2,11 @@ import pygame
 from helpers.draw import draw_rect
 from Views.View import View
 from helpers.loder import Loader
+from typing import Any
 
 
 class Menu(View):
-    def __init__(self, screen: pygame.Surface):
+    def __init__(self, screen: pygame.Surface) -> None:
 
         self.screen = screen
 
@@ -33,14 +34,16 @@ class Menu(View):
         self.start_y = (self.height - self.total_height) // 2
         self.center_x = self.width // 2
 
-        self.background_color = (16,  31,  64)
-        self.selected_color = (53, 105, 205)
+        self.background_color = "#101F40"
+        self.selected_color = "#3569CD"
         self.text_color = (255, 255, 255)
 
-    def render(self):
+    def render(self) -> None:
         self.draw()
 
-    def draw_button(self, text, x, y, index):
+    def draw_button(
+            self, text: str, x: int, y: int, index: int
+    ) -> None:
         fill_color = (
             self.selected_color if self.selected == index
             else self.background_color
@@ -59,7 +62,7 @@ class Menu(View):
         )
         self.screen.blit(text_surface, text_rect)
 
-    def draw(self):
+    def draw(self) -> None:
         self.screen.blit(self.background, (0, 0))
 
         for index, text in enumerate(self.buttons):
@@ -71,7 +74,7 @@ class Menu(View):
                 index
             )
 
-    def handle_event(self, event):
+    def handle_event(self, event: pygame.event.Event) -> Any:
         if event.key in (pygame.K_w, pygame.K_UP):
             self.selected = (self.selected - 1) % len(self.buttons)
 

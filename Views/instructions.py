@@ -2,11 +2,12 @@ from helpers.loder import Loader
 from .View import View
 import pygame
 from helpers.draw import draw_line
+from typing import Any
 
 
 class Instructions(View):
 
-    def __init__(self, screen) -> None:
+    def __init__(self, screen: pygame.Surface) -> None:
         self.screen = screen
         self.background_image = Loader.load_image(
             "assets/instructions/instruction_background.jpeg"
@@ -179,7 +180,7 @@ class Instructions(View):
             y1=y1, y2=y2, color='#5882A6'
         )
 
-    def handle_event(self, event):
+    def handle_event(self, event: pygame.event.Event) -> Any:
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_ESCAPE:
                 return "menu"

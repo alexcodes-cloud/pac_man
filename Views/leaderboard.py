@@ -2,6 +2,7 @@ import pygame
 from .View import View
 from pathlib import Path
 from helpers.loder import Loader
+from typing import Any
 
 
 class LeaderBoard(View):
@@ -107,7 +108,7 @@ class LeaderBoard(View):
             y += 47
 
     def _draw_score(
-        self, score: str, x: int, y: int, color: str
+        self, score: int, x: int, y: int, color: str
     ) -> None:
         score_text = str(score)
 
@@ -137,12 +138,12 @@ class LeaderBoard(View):
         name_sur = self.font.render(name, True, color)
         self.screen.blit(name_sur, (x, y))
 
-    def handle_event(self, event):
+    def handle_event(self, event: pygame.event.Event) -> Any:
         if event.key == pygame.K_ESCAPE:
             self.loded = False
             return "menu"
 
-    def get_color(self, rank: int):
+    def get_color(self, rank: int) -> str:
         if rank in range(1, 4):
             return 'yellow'
         if rank == 4:

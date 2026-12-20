@@ -23,7 +23,7 @@ class MazeCore:
         self.initial_hearts = self.player_config.get("hearts")
         self.hearts = self.initial_hearts
 
-        self.levels = config.get("levels")
+        self.levels: list = config.get("levels")
 
         self.score = 0
         self.game_over = False
@@ -37,15 +37,17 @@ class MazeCore:
         self.pause_time()
 
     def _load_level(self, level: dict) -> None:
-        self.level_name = level.get("level")
-        self.width = level.get("width")
-        self.height = level.get("height")
-        self.seed = level.get("seed")
+        self.level_name: str = level.get("level")
+        self.width: int = level.get("width")
+        self.height: int = level.get("height")
+        self.seed: int = level.get("seed")
+
+        self.pacgums_count: int
         if level.get("pacgums") == -1:
             self.pacgums_count = self.width * self.height
         else:
             self.pacgums_count = level.get("pacgums")
-        self.time_limit = level.get("time_limit")
+        self.time_limit: int = level.get("time_limit")
 
         self.maze_generator = MazeGenerator(
             (self.width, self.height),

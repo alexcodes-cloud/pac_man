@@ -3,7 +3,7 @@ from pygame import Surface
 
 def draw_line(
         surface: Surface, x1: int, y1: int,
-        x2: int, y2: int, color: tuple
+        x2: int, y2: int, color: str
 ) -> None:
     """Bresenham's Line Algorithm."""
     dx = abs(x2 - x1)
@@ -27,7 +27,7 @@ def draw_line(
 
 def draw_rect(
         surface: Surface, x: int, y: int,
-        w: int, h: int, color: tuple
+        w: int, h: int, color: str
 ) -> None:
 
     for row in range(y, y + h):
