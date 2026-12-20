@@ -36,7 +36,7 @@ class NameView(View):
             pygame.K_SPACE: " "
         }
 
-    def handle_event(self, event):
+    def handle_event(self, event: pygame.event.Event) -> Any:
 
         if event.type != pygame.KEYDOWN:
             return None
@@ -63,7 +63,7 @@ class NameView(View):
 
         return None
 
-    def render(self):
+    def render(self) -> None:
 
         self.screen.blit(self.image)
 

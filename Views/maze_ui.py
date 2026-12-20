@@ -5,32 +5,12 @@ from backend.maze_logic import MazeCore
 from characters.player import PacMan
 from backend.events import GameEventType
 from helpers.loder import Loader
+from typing import Any
 
 
 class MazeUI(View):
-    def assets_init(
-        self
-    ) -> None:
-        """
-
-        """
-
-        self.background = Loader.load_image(
-            "assets/maze/game_background.png"
-        )
-
-        self.gum_image = Loader.load_image("assets/maze/gum.png")
-
-        self.super_gum_image = Loader.load_image(
-            "assets/maze/super_gum.png"
-        )
-
-        self.hurt_image = Loader.load_image("assets/maze/hurt.png")
-
     def __init__(
-        self,
-        screen: pygame.Surface,
-        config: dict
+        self, screen: pygame.Surface, config: dict
     ) -> None:
 
         self.screen = screen
@@ -54,7 +34,7 @@ class MazeUI(View):
             pygame.K_DOWN: "down",
             pygame.K_s: "down"
         }
-        self.game_result = None
+        self.game_result: Any = None
 
         self.cheat_codes = {
             "freeze": [pygame.K_c, pygame.K_t],
@@ -64,7 +44,20 @@ class MazeUI(View):
         self._cheat_max_len = max(
             len(code) for code in self.cheat_codes.values()
         )
-        self.cheat_buffer = []
+        self.cheat_buffer: list = []
+
+    def assets_init(self) -> None:
+        self.background = Loader.load_image(
+            "assets/maze/game_background.png"
+        )
+
+        self.gum_image = Loader.load_image("assets/maze/gum.png")
+
+        self.super_gum_image = Loader.load_image(
+            "assets/maze/super_gum.png"
+        )
+
+        self.hurt_image = Loader.load_image("assets/maze/hurt.png")
 
     def _sync_character_positions(self) -> None:
         for character in self.game.characters:
@@ -118,10 +111,10 @@ class MazeUI(View):
             x += self.hurt_image.get_width() * 0.3
             self.screen
 
-    def _init_ui_config(self):
+    def _init_ui_config(self) -> None:
 
-        self.wall_color = "#0690EC"
-        self.text_color = "#B8DCE2"
+        self.wall_color: str = "#0690EC"
+        self.text_color: str = "#B8DCE2"
         self.hud_h = 60
 
         self.cell_size = min(
@@ -146,7 +139,7 @@ class MazeUI(View):
         self._draw_characters()
         self._draw_game_states()
 
-    def _draw_maze(self):
+    def _draw_maze(self) -> None:
 
         for row in range(self.game.height):
 
@@ -159,7 +152,7 @@ class MazeUI(View):
 
                 self._draw_wall(cell, x, y)
 
-    def _draw_wall(self, cell: int, x: int, y: int):
+    def _draw_wall(self, cell: int, x: int, y: int) -> None:
 
         if cell & self.game.NORTH:
             draw_line(
@@ -189,14 +182,14 @@ class MazeUI(View):
                 self.wall_color
             )
 
-    def _draw_characters(self):
+    def _draw_characters(self) -> None:
         for character in self.game.characters:
             self.screen.blit(
                 character.image,
                 (int(character.visual_x), int(character.visual_y))
             )
 
-    def _draw_pacgums(self):
+    def _draw_pacgums(self) -> None:
 
         for x, y in self.game.gums_pos:
             self._draw_gum(x, y, self.gum_image)
@@ -204,7 +197,7 @@ class MazeUI(View):
         for x, y in self.game.super_gums_pos:
             self._draw_gum(x, y, self.super_gum_image)
 
-    def _draw_gum(self, x, y, image):
+    def _draw_gum(self, x: int, y: int, image: pygame.Surface) -> None:
 
         screen_x, screen_y = self.get_screen_position(
             x, y,
@@ -232,7 +225,7 @@ class MazeUI(View):
 
     def handle_event(
         self, key: pygame.event.Event
-    ) -> str:
+    ) -> Any:
 
         if key.key == pygame.K_ESCAPE:
             self.game.pause_time()
@@ -245,7 +238,7 @@ class MazeUI(View):
         if direction:
             self.game.pacman.set_direction(direction)
 
-    def update(self, dt: float) -> None:
+    def update(self, dt: float) -> Any:
         pacman_position = self.game.pacman.get_position()
 
         for char in self.game.characters:

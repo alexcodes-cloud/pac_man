@@ -12,6 +12,18 @@ class PacMan:
         self.direction: str = "start"
         self.next_direction: str = self.direction
 
+    def _init_position(
+        self, x: int, y: int, v_x: float, v_y: float,
+    ) -> None:
+        self.x: int = x
+        self.y: int = y
+        self.visual_x: float = v_x
+        self.visual_y: float = v_y
+        self.target_x:  int = x
+        self.target_y: int = y
+        self.target_pxl_x: float = v_x
+        self.target_pxl_y: float = v_y
+
     def get_direction(self, x: int, y: int) -> str:
         new_x = x - self.x
         new_y = y - self.y
@@ -57,15 +69,15 @@ class PacMan:
 
         distance = self.speed * dt
 
-        dx = self.target_pxl_x - self.visual_x
-        dy = self.target_pxl_y - self.visual_y
+        dx: float = self.target_pxl_x - self.visual_x
+        dy: float = self.target_pxl_y - self.visual_y
 
         if abs(dx) <= distance and abs(dy) <= distance:
             self.visual_x = self.target_pxl_x
             self.visual_y = self.target_pxl_y
 
-            self.x = self.target_x
-            self.y = self.target_y
+            self.x = int(self.target_x)
+            self.y = int(self.target_y)
 
             self.moving = False
             return
@@ -80,7 +92,7 @@ class PacMan:
         if direction in self.set_of_directions:
             self.next_direction = direction
 
-    def _set_directions(self) -> dict:
+    def _set_directions(self) -> None:
 
         self.start = Loader.load_image(
             "characters/images/pacman_images/start.png"
@@ -119,18 +131,6 @@ class PacMan:
             dir: name
             for name, dir in self.set_of_directions.items()
         }
-
-    def _init_position(
-        self, x: int, y: int, v_x: int, v_y: int,
-    ) -> None:
-        self.x = x
-        self.y = y
-        self.visual_x = v_x
-        self.visual_y = v_y
-        self.target_x = x
-        self.target_y = y
-        self.target_pxl_x = v_x
-        self.target_pxl_y = v_y
 
     def sync_visual_position(self, screen_x: float, screen_y: float) -> None:
         self.visual_x = screen_x
