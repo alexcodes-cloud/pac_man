@@ -29,7 +29,6 @@ class MazeCore:
 
         self.score = 0
         self.game_over = False
-        self.game_won = False
 
         self.level_index: int = 0
         self.frozen = False
@@ -44,7 +43,7 @@ class MazeCore:
         self.height: int = level.get("height") or 0
         self.seed = level.get("seed")
         if level.get("pacgums") == -1:
-            self.pacgums_count = self.width * self.height
+            self.pacgums_count = (self.width * self.height) - 5
         else:
             self.pacgums_count = level.get("pacgums")
         self.time_limit = level.get("time_limit", 0)
@@ -163,19 +162,11 @@ class MazeCore:
             if (x, y) not in reserved
         ]
 
-        if self.pacgums_count == -1:
+        count = self.pacgums_count
 
-            self.gums_pos = set(available_cells)
-
-        else:
-            count = min(
-                self.pacgums_count,
-                len(available_cells)
-            )
-
-            self.gums_pos = set(
-                random.sample(available_cells, count)
-            )
+        self.gums_pos = set(
+            random.sample(available_cells, count)
+        )
 
         self.gums_total = (
             len(self.gums_pos) +
@@ -295,7 +286,7 @@ class MazeCore:
 
             collision_distance = (
                 self.pacman.image.get_width() + ghost.image.get_width()
-            ) * 0.5
+            ) * 0.50
 
             if distance <= collision_distance:
                 if ghost.is_scared:
@@ -303,15 +294,13 @@ class MazeCore:
                     self.eaten_ghosts.append(ghost)
                     continue
 
-                if self.pass_through:
-                    continue
-
-                self.hearts -= 1
-                if self.hearts <= 0:
-                    self.game_over = True
-                else:
-                    self.reset_game()
-                return "hit"
+                if not self.pass_through:
+                    self.hearts -= 1
+                    if self.hearts <= 0:
+                        self.game_over = True
+                    else:
+                        self.reset_game()
+                    return "hit"
 
         return "eat" if self.eaten_ghosts else None
 
@@ -368,7 +357,6 @@ class MazeCore:
             self._load_level(self.levels[self.level_index])
             return GameEvent(GameEventType.NEXT_LEVEL)
 
-        self.game_won = True
         return GameEvent(
             GameEventType.GAME_OVER,
             message="Game over!",
@@ -385,9 +373,9 @@ class MazeCore:
                 score=self.score
             )
 
-        collision = self.check_ghost_lose()
+        event = self.check_ghost_lose()
 
-        if collision == "hit":
+        if event == "hit":
             if self.game_over:
                 return GameEvent(
                     GameEventType.GAME_OVER,
@@ -397,7 +385,7 @@ class MazeCore:
                 )
             return GameEvent(GameEventType.HIT)
 
-        if collision == "eat":
+        if event == "eat":
             return GameEvent(GameEventType.EAT_GHOST, score=self.score)
 
         if self.is_time_over():
@@ -423,7 +411,6 @@ class MazeCore:
         self._load_level(self.levels[self.level_index])
         self.score = 0
         self.game_over = False
-        self.game_won = False
         self.hearts = self.initial_hearts
         self.pause_time()
 
