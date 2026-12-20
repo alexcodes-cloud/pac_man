@@ -242,7 +242,7 @@ class MazeUI(View):
         pacman_position = self.game.pacman.get_position()
 
         for char in self.game.characters:
-            if type(char) is PacMan:
+            if isinstance(char, PacMan):
                 char.update(dt)
             elif not self.game.frozen:
                 char.update(

@@ -27,12 +27,12 @@ class GameManager:
         menu = Menu(self.screen)
         leaderboard = LeaderBoard(
             self.screen,
-            self.game_config.get("highscore_filename")
+            self.game_config.get("highscore_filename", "")
         )
         maze = MazeUI(self.screen, self.game_config)
         name = NameView(
                 self.screen,
-                self.game_config.get("highscore_filename")
+                self.game_config.get("highscore_filename", "")
         )
         instruction = Instructions(self.screen)
 

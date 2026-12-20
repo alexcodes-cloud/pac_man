@@ -92,7 +92,7 @@ class Config_Parser:
         """levels"""
         default_levels = default_values["levels"]
         if (not isinstance(file_content.get("levels"), list) or
-                len(file_content.get("levels")) == 0):
+                len(file_content.get("levels", [])) == 0):
             Config_Parser.Print_Warning(
                 f"'levels' must be a non empty list :(\n"
                 f"Using default: {default_levels}"
