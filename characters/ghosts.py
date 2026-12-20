@@ -1,4 +1,5 @@
 import pygame
+from typing import Any
 from pathlib import Path
 from collections import deque
 
@@ -19,7 +20,7 @@ class Ghosts:
 
         self._init_position(x, y)
 
-    def _init_position(self, x: int, y: int):
+    def _init_position(self, x: int, y: int) -> None:
         self.x = x
         self.y = y
 
@@ -36,22 +37,30 @@ class Ghosts:
         self.is_scared = False
         self.flee_target = None
 
-    def sync_visual_position(self, screen_x: float, screen_y: float):
+    def sync_visual_position(self, screen_x: float, screen_y: float) -> None:
         self.visual_x = screen_x
         self.visual_y = screen_y
         self.target_pxl_x = screen_x
         self.target_pxl_y = screen_y
 
-    def bfs(self, current_position, target_position, maze):
+    def bfs(
+        self,
+        current_position: tuple[int, int],
+        target_position: tuple[int, int],
+        maze: list[list[int]]
+    ) -> list[tuple[int, int]]:
         queue = deque([current_position])
-        visited = {current_position: None}
+        visited: dict[
+            tuple[int, int],
+            tuple[int, int] | None
+        ] = {current_position: None}
 
         while queue:
             (x, y) = queue.popleft()
 
             if (x, y) == target_position:
                 path = []
-                pos = (x, y)
+                pos: tuple[int, int] | None = (x, y)
                 while pos is not None:
                     path.append(pos)
                     pos = visited[pos]
@@ -84,7 +93,9 @@ class Ghosts:
 
         return []
 
-    def move(self, x: int, y: int, target_pxl_x: float, target_pxl_y: float):
+    def move(
+        self, x: int, y: int, target_pxl_x: float, target_pxl_y: float
+    ) -> None:
         if self.moving:
             return
 
@@ -97,9 +108,12 @@ class Ghosts:
         self.moving = True
 
     def update(
-        self, dt: float, pacman_position: tuple[int, int], maze,
-        get_screen_position, is_chasing: bool
-    ):
+        self, dt: float,
+        pacman_position: tuple[int, int],
+        maze: list[list[int]],
+        get_screen_position: Any,
+        is_chasing: bool
+    ) -> None:
         if self.moving:
             distance = self.speed * dt
 
@@ -129,7 +143,7 @@ class Ghosts:
                     pacman_position,
                     maze
                 )
-            target = self.flee_target
+            target: Any = self.flee_target
         else:
             target = pacman_position
 
@@ -146,11 +160,12 @@ class Ghosts:
 
         self.move(next_x, next_y, target_pxl, y_pxl)
 
-    @property
     def get_position(self) -> tuple[int, int]:
         return (self.x, self.y)
 
-    def farthest_cell_from(self, pacman_position, maze):
+    def farthest_cell_from(
+        self, pacman_position: tuple[int, int], maze: list[list[int]]
+    ) -> Any:
         """BFS running from Pac-Man, return the cell with max distance"""
         queue = deque([pacman_position])
         visited = {pacman_position: 0}

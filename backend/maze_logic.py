@@ -1,12 +1,14 @@
 import time
 import math
 import random
+from typing import Any
+from pathlib import Path
 from characters.player import PacMan
 from characters.ghosts import Ghosts
-from mazegenerator import MazeGenerator
 from backend.events import (
     GameEvent, GameEventType
 )
+from mazegenerator import MazeGenerator
 
 
 class MazeCore:
@@ -18,18 +20,18 @@ class MazeCore:
 
     def __init__(self, config: dict) -> None:
         self.config = config
-        self.score_config = config.get("score")
-        self.player_config = config.get("player")
+        self.score_config = config.get("score", {})
+        self.player_config = config.get("player", {})
         self.initial_hearts = self.player_config.get("hearts")
         self.hearts = self.initial_hearts
 
-        self.levels = config.get("levels")
+        self.levels: list[dict] = config.get("levels") or []
 
         self.score = 0
         self.game_over = False
         self.game_won = False
 
-        self.level_index = 0
+        self.level_index: int = 0
         self.frozen = False
         self.pass_through = False
 
@@ -38,14 +40,14 @@ class MazeCore:
 
     def _load_level(self, level: dict) -> None:
         self.level_name = level.get("level")
-        self.width = level.get("width")
-        self.height = level.get("height")
+        self.width: int = level.get("width") or 0
+        self.height: int = level.get("height") or 0
         self.seed = level.get("seed")
         if level.get("pacgums") == -1:
             self.pacgums_count = self.width * self.height
         else:
             self.pacgums_count = level.get("pacgums")
-        self.time_limit = level.get("time_limit")
+        self.time_limit = level.get("time_limit", 0)
 
         self.maze_generator = MazeGenerator(
             (self.width, self.height),
@@ -53,16 +55,16 @@ class MazeCore:
         )
         self.maze = self.maze_generator.maze
 
-        self.characters = []
+        self.characters: list[PacMan | Ghosts] = []
         self._init_characters()
         self._init_pacgums()
 
         self.game_timer = time.monotonic()
-        self.pause_started = None
+        self.pause_started: float | None = None
 
         self.level = level.get("level")
 
-        self.chasing_until = None
+        self.chasing_until: float | None = None
         self.was_chasing = False
         self.frozen = False
         self.pass_through = False
@@ -86,23 +88,23 @@ class MazeCore:
 
         self.Pinky = Ghosts(
             x=0, y=0,
-            image="characters/images/ghosts/pinky.png"
+            image=Path("characters/images/ghosts/pinky.png")
         )
 
         self.Blinky = Ghosts(
             x=self.width - 1, y=0,
-            image="characters/images/ghosts/blinky.png"
+            image=Path("characters/images/ghosts/blinky.png")
         )
 
         self.Inky = Ghosts(
             x=0, y=self.height - 1,
-            image="characters/images/ghosts/inky.png"
+            image=Path("characters/images/ghosts/inky.png")
         )
 
         self.Clyde = Ghosts(
             x=self.width - 1,
             y=self.height - 1,
-            image="characters/images/ghosts/clyde.png"
+            image=Path("characters/images/ghosts/clyde.png")
         )
 
         self.characters = [
@@ -115,10 +117,10 @@ class MazeCore:
 
         self.start_positions = {
             "pacman": self.pacman.get_position(),
-            "pinky": self.Pinky.get_position,
-            "blinky": self.Blinky.get_position,
-            "inky": self.Inky.get_position,
-            "clyde": self.Clyde.get_position
+            "pinky": self.Pinky.get_position(),
+            "blinky": self.Blinky.get_position(),
+            "inky": self.Inky.get_position(),
+            "clyde": self.Clyde.get_position()
         }
 
         self.ghost_homes = {
@@ -143,7 +145,7 @@ class MazeCore:
 
         for character in self.characters:
 
-            position = character.get_position
+            position = character.get_position()
 
             reserved.add(position)
 
@@ -272,7 +274,7 @@ class MazeCore:
         """track the time is it over or not, True if over False if not"""
         return self.get_remaining_time() <= 0
 
-    def check_ghost_lose(self) -> str:
+    def check_ghost_lose(self) -> str | None:
         """checking for all ghost characters if you got ate by them"""
 
         pacman_x = self.pacman.visual_x
@@ -281,6 +283,8 @@ class MazeCore:
         self.eaten_ghosts = []
 
         for ghost in self.characters[1:]:
+            if not isinstance(ghost, Ghosts):
+                continue
             dx = ghost.visual_x - pacman_x
             dy = ghost.visual_y - pacman_y
             distance = math.sqrt(dx * dx + dy * dy)
@@ -307,17 +311,18 @@ class MazeCore:
 
         return "eat" if self.eaten_ghosts else None
 
-    def reset_game(self):
+    def reset_game(self) -> None:
         """reset all characters to there original position
         + quick note: told you to add the target stuffs i added them now"""
-
-        for character, (x, y) in [
+        characters: list[tuple[Any, tuple[int, int]]] = [
             (self.pacman, self.start_positions["pacman"]),
             (self.Pinky, self.start_positions["pinky"]),
             (self.Blinky, self.start_positions["blinky"]),
             (self.Inky, self.start_positions["inky"]),
             (self.Clyde, self.start_positions["clyde"]),
-        ]:
+        ]
+
+        for character, (x, y) in characters:
             character.x = x
             character.y = y
             character.target_x = x
@@ -367,7 +372,7 @@ class MazeCore:
             score=self.score
         )
 
-    def update_stats(self) -> GameEvent:
+    def update_stats(self) -> GameEvent | None:
         if self.game_over:
             return GameEvent(
                 GameEventType.GAME_OVER,
@@ -418,16 +423,17 @@ class MazeCore:
         self.hearts = self.initial_hearts
         self.pause_time()
 
-    def is_chasing(self) -> None:
+    def is_chasing(self) -> bool:
         """check if the ghosts must start running from you or not"""
         return (
             self.chasing_until is not None
             and time.monotonic() < self.chasing_until
         )
 
-    def set_ghosts_images(self, is_chasing: bool = False):
+    def set_ghosts_images(self, is_chasing: bool = False) -> None:
         for ghost in self.characters[1:]:
-            ghost.set_scared(is_chasing)
+            if isinstance(ghost, Ghosts):
+                ghost.set_scared(is_chasing)
 
     def _update_ghost_images(self) -> None:
         """
@@ -439,7 +445,7 @@ class MazeCore:
             self.set_ghosts_images(currently_chasing)
             self.was_chasing = currently_chasing
 
-    def _eat_ghost(self, ghost) -> None:
+    def _eat_ghost(self, ghost: Ghosts) -> None:
         self.score += self.score_config.get("ghost", 0)
 
         home_x, home_y = self.ghost_homes[ghost]
