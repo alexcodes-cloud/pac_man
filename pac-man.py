@@ -14,6 +14,8 @@ try:
 
     manager = GameManager(sys.argv[1])
 
+except ValueError as e:
+    print(e)
 except ParseError as e:
     print(e)
 except KeyboardInterrupt:
