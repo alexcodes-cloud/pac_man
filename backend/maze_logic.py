@@ -372,7 +372,7 @@ class MazeCore:
 
         return GameEvent(
             GameEventType.GAME_OVER,
-            message="Game over!",
+            message="CONGRATULATION !",
             color="#3CB371",
             score=self.score
         )

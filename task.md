@@ -1,7 +1,3 @@
-maze_ui:
-    add the cheat activated to the game_ui
-    fix the huge number and text in the game hud
-
 game_ending:
     fix the congrat_message
 
