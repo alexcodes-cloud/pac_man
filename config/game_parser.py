@@ -1,8 +1,8 @@
-import json
 import rich
 from typing import Any
-from config.default_config import default_values
+from helpers.loder import Loader
 from errors.errors import ParseError
+from config.default_config import default_values
 
 
 class Config_Parser:
@@ -21,21 +21,7 @@ class Config_Parser:
         if not file:
             raise ParseError("Config file didn't received !")
 
-        try:
-            with open(file) as f:
-                file_content: dict[str, Any] = json.load(f)
-        except FileNotFoundError:
-            raise ParseError(f"Config file '{file}' was not found :(")
-        except PermissionError:
-            raise ParseError(
-                "Theres no enough permissions to read "
-                f"the following file: '{file}' :("
-            )
-        except json.JSONDecodeError as e:
-            raise ParseError(
-                f"Invalid JSON format {e.msg}: "
-                f"(line {e.lineno}, column {e.colno})"
-            )
+        file_content: dict[str, Any] = Loader.load_commented_json(file)
 
         """highscore_filename"""
         default_hs = default_values["highscore_filename"]

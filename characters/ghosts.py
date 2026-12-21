@@ -2,6 +2,7 @@ import pygame
 from typing import Any
 from pathlib import Path
 from collections import deque
+from helpers.loder import Loader
 
 
 class Ghosts:
@@ -14,8 +15,8 @@ class Ghosts:
         self.running_img = "characters/images/ghosts/run.png"
         self.speed = speed
 
-        self.normal_image = pygame.image.load(image)
-        self.scared_image = pygame.image.load(self.running_img)
+        self.normal_image = Loader.load_image(image)
+        self.scared_image = Loader.load_image(self.running_img)
         self.image = self.normal_image
 
         self._init_position(x, y)
