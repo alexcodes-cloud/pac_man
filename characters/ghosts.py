@@ -1,4 +1,3 @@
-import pygame
 from typing import Any
 from pathlib import Path
 from collections import deque
@@ -219,4 +218,5 @@ class Ghosts:
             self.image = self.dead_image
             self.moving = False
         else:
-            self.image = self.scared_image if self.is_scared else self.normal_image
+            self.image = self.scared_image\
+                if self.is_scared else self.normal_image

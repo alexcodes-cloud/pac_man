@@ -59,7 +59,7 @@ class Loader:
             )
 
     @staticmethod
-    def load_image(image_path: str) -> pygame.Surface:
+    def load_image(image_path: str | Path) -> pygame.Surface:
         """
             Load an image from the given path
 

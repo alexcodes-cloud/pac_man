@@ -20,7 +20,6 @@ class PauseMenu(View):
 
         self.buttons = ["RESUME GAME", "MAIN MENU"]
 
-
         self.button_width = 250
         self.button_height = 75
         self.gap = 20
@@ -35,25 +34,25 @@ class PauseMenu(View):
 
         self.selected = 0
 
-
         self.font = pygame.font.Font(None, 40)
 
         self.background_color = "#101F40"
         self.selected_color = "#3569CD"
         self.text_color = "white"
 
-    def render(self):
+    def render(self) -> None:
         self.screen.blit(self.background)
         self.draw_buttons()
 
     def draw_buttons(self) -> None:
 
         for index, button in enumerate(self.buttons):
-            x, y = self.center_x, self.start_y + index * (self.button_height + self.gap)
+            x = self.center_x
+            y = self.start_y + index * (self.button_height + self.gap)
 
             color = (
                 self.selected_color
-                if self.selected == index 
+                if self.selected == index
                 else self.background_color
             )
 
@@ -69,8 +68,7 @@ class PauseMenu(View):
 
             self.screen.blit(text, (x, y))
 
-
-    def handle_event(self, event):
+    def handle_event(self, event: pygame.event.Event) -> None:
 
         if event.key in (pygame.K_w, pygame.K_UP):
             self.selected = (self.selected - 1) % len(self.buttons)
@@ -86,7 +84,7 @@ class PauseMenu(View):
             if self.selected == 0:
                 self.window.switch_view("maze")
                 self.window.view.game.resume_time()
-                
+
             elif self.selected == 1:
                 self.window.switch_view("maze")
                 self.window.view.game.restart_game()
