@@ -77,7 +77,7 @@ class PauseMenu(View):
 
         elif event.key == pygame.K_ESCAPE:
             self.window.switch_view(
-                "menu"
+                "maze"
             )
 
         elif event.key == pygame.K_RETURN:
