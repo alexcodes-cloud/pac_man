@@ -118,11 +118,11 @@ class NameView(View):
     def update_file(self, data: dict) -> None:
         try:
             with self.file.open("w") as f:
-                json.dump(data, f)
+                json.dump(data, f, indent=3)
 
         except OSError as e:
             print(
-                "Failed to create the score file",
+                "Failed to Update the score file",
                 "\nBecause of :", e.strerror or e
             )
         return
