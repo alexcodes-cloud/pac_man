@@ -66,7 +66,7 @@ class MazeUI(View):
             )
             character.sync_visual_position(screen_x, screen_y)
 
-    def get_state_texts(self) -> list[str]:
+    def get_state_texts(self) -> list[pygame.Surface]:
         score_text = str(self.game.score)
 
         if len(score_text) >= 9:
@@ -116,7 +116,6 @@ class MazeUI(View):
         y -= (self.hurt_image.get_height() * 0.34)
         x = self.start_x + (lives.get_width() * 0.80)
 
-
         for _ in range(self.game.hearts):
             self.screen.blit(self.hurt_image, (x, y))
             x += self.hurt_image.get_width() * 0.3
@@ -133,7 +132,7 @@ class MazeUI(View):
             text += "TIME IS FREEZED"
 
         if text:
-            text = "CHEAT MODE: " + text 
+            text = "CHEAT MODE: " + text
             text_surf = self.font.render(text, True, self.text_color)
             x = (self.screen.get_width() // 2) - (text_surf.get_width() // 2)
             y = self.start_y + (self.game.height * self.cell_size) + 20
