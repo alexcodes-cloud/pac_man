@@ -6,6 +6,7 @@ from Views.menu_view import Menu
 from Views.name import NameView
 from Views.leaderboard import LeaderBoard
 from Views.instructions import Instructions
+from Views.pause_menu import PauseMenu
 
 
 class GameManager:
@@ -35,13 +36,15 @@ class GameManager:
                 self.game_config.get("highscore_filename", ""), self
         )
         instruction = Instructions(self.screen, self)
+        pause = PauseMenu(self.screen, self)
 
         self.VIEWS = {
             "menu": menu,
             "leaderboard": leaderboard,
             "maze": maze,
             "name": name,
-            "instructions": instruction
+            "instructions": instruction,
+            "pause": pause
         }
         name.ui_result = maze
 

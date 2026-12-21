@@ -230,7 +230,7 @@ class MazeUI(View):
 
         if key.key == pygame.K_ESCAPE:
             self.game.pause_time()
-            self.window.switch_view("menu")
+            self.window.switch_view("pause")
 
         self._handle_cheat_code(key.key)
 

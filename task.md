@@ -8,12 +8,6 @@ yassin:
 Brahim:
     Cheat Mode UI display
 
-    Pause Menu:
-    ◦ Resume the game - Allows the player to return to the ongoing game.
-    ◦ Return to the main menu - Allows the player to exit the current game and go
-        back to the main menu.
-
-
 
 Team:
     Deployment to a public gaming platform !
