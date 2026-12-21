@@ -67,6 +67,7 @@ class MazeCore:
         self.was_chasing = False
         self.frozen = False
         self.pass_through = False
+        self.dead_until: dict[Ghosts, float] = {}
 
     def _init_characters(self) -> None:
 
@@ -280,6 +281,10 @@ class MazeCore:
         for ghost in self.characters[1:]:
             if not isinstance(ghost, Ghosts):
                 continue
+
+            if ghost.is_dead:
+                continue
+
             dx = ghost.visual_x - pacman_x
             dy = ghost.visual_y - pacman_y
             distance = math.sqrt(dx * dx + dy * dy)
@@ -321,6 +326,8 @@ class MazeCore:
             character.target_x = x
             character.target_y = y
             character.moving = False
+
+        self.dead_until.clear()
 
         self.pacman.image = self.pacman.start
         self.pacman.direction = "start"
@@ -398,6 +405,7 @@ class MazeCore:
             )
 
         self._update_ghost_images()
+        self._update_dead_ghosts()
         self._eat_gums()
 
         if self.is_won():
@@ -447,6 +455,9 @@ class MazeCore:
         ghost.target_y = home_y
         ghost.moving = False
         ghost.set_scared(False)
+        ghost.set_dead(True)
+
+        self.dead_until[ghost] = time.monotonic() + 5
 
     def toggle_cheat_freeze(self) -> None:
         self.frozen = not self.frozen
@@ -457,3 +468,14 @@ class MazeCore:
 
     def toggle_pass_through(self) -> None:
         self.pass_through = not self.pass_through
+
+    def _update_dead_ghosts(self) -> None:
+        """Bring back any ghost who is 5 second dead timer has completed"""
+        now = time.monotonic()
+        revived = [
+            ghost for ghost, revive_at in self.dead_until.items()
+            if now >= revive_at
+        ]
+        for ghost in revived:
+            ghost.set_dead(False)
+            del self.dead_until[ghost]

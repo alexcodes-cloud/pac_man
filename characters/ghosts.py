@@ -13,10 +13,12 @@ class Ghosts:
         self.EAST = 0b0010
 
         self.running_img = "characters/images/ghosts/run.png"
+        self.dead_img = "characters/images/ghosts/dead.png"
         self.speed = speed
 
         self.normal_image = Loader.load_image(image)
         self.scared_image = Loader.load_image(self.running_img)
+        self.dead_image = Loader.load_image(self.dead_img)
         self.image = self.normal_image
 
         self._init_position(x, y)
@@ -36,6 +38,7 @@ class Ghosts:
 
         self.moving = False
         self.is_scared = False
+        self.is_dead = False
         self.flee_target = None
 
     def sync_visual_position(self, screen_x: float, screen_y: float) -> None:
@@ -115,6 +118,9 @@ class Ghosts:
         get_screen_position: Any,
         is_chasing: bool
     ) -> None:
+        if self.is_dead:
+            return
+
         if self.moving:
             distance = self.speed * dt
 
@@ -202,3 +208,15 @@ class Ghosts:
         self.image = self.scared_image if is_scared else self.normal_image
         if not is_scared:
             self.flee_target = None
+
+    def set_dead(self, is_dead: bool) -> None:
+        """
+            Swap to the dead image and freeze the ghost on its place
+            or restore it to normal or scared once it's done being dead
+        """
+        self.is_dead = is_dead
+        if is_dead:
+            self.image = self.dead_image
+            self.moving = False
+        else:
+            self.image = self.scared_image if self.is_scared else self.normal_image
