@@ -128,7 +128,9 @@ class MazeUI(View):
         if self.game.is_passable:
             text += "GHOSTES PASSABLE"
         if self.game.is_freezed:
-            text += " + TIME IS FREEZED"
+            if text:
+                text += " | "
+            text += "TIME IS FREEZED"
 
         if text:
             text = "CHEAT MODE: " + text 
