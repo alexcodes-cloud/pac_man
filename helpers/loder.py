@@ -32,7 +32,7 @@ class Loader:
                 valid_lines = ""
 
                 for line in f:
-                    if line.lstrip().startswith("#"):
+                    if line.lstrip().startswith(("#", "//")):
                         continue
 
                     valid_lines += line
