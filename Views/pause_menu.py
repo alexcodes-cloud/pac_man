@@ -1,0 +1,97 @@
+from .View import View
+import pygame
+from helpers.loder import Loader
+from typing import Any
+from helpers.draw import draw_rect
+
+
+class PauseMenu(View):
+    def __init__(
+        self, screen: pygame.Surface, window: Any
+    ) -> None:
+        self.background = Loader.load_image(
+            image_path="assets/pause_menu/pause_menu_background.png"
+        )
+        self.window = window
+        self.screen = screen
+
+        self.width = screen.get_width()
+        self.height = screen.get_height()
+
+        self.buttons = ["RESUME GAME", "MAIN MENU"]
+
+
+        self.button_width = 250
+        self.button_height = 75
+        self.gap = 20
+
+        self.total_height = (
+            len(self.buttons) * self.button_height
+            + (len(self.buttons)) * self.gap
+        )
+
+        self.start_y = (self.height - self.total_height) // 2
+        self.center_x = (self.width // 2) - (self.button_width // 2)
+
+        self.selected = 0
+
+
+        self.font = pygame.font.Font(None, 40)
+
+        self.background_color = "#101F40"
+        self.selected_color = "#3569CD"
+        self.text_color = "white"
+
+    def render(self):
+        self.screen.blit(self.background)
+        self.draw_buttons()
+
+    def draw_buttons(self) -> None:
+
+        for index, button in enumerate(self.buttons):
+            x, y = self.center_x, self.start_y + index * (self.button_height + self.gap)
+
+            color = (
+                self.selected_color
+                if self.selected == index 
+                else self.background_color
+            )
+
+            draw_rect(
+                self.screen, x, y,
+                self.button_width, self.button_height, color
+            )
+
+            text = self.font.render(button, True, self.text_color)
+
+            x += (self.button_width - text.get_width()) // 2
+            y += (self.button_height - text.get_height()) // 2
+
+            self.screen.blit(text, (x, y))
+
+
+    def handle_event(self, event):
+
+        if event.key in (pygame.K_w, pygame.K_UP):
+            self.selected = (self.selected - 1) % len(self.buttons)
+        elif event.key in (pygame.K_s, pygame.K_DOWN):
+            self.selected = (self.selected + 1) % len(self.buttons)
+
+        elif event.key == pygame.K_ESCAPE:
+            self.window.switch_view(
+                "menu"
+            )
+
+        elif event.key == pygame.K_RETURN:
+            if self.selected == 0:
+                self.window.switch_view("maze")
+                self.window.view.game.resume_time()
+                
+            elif self.selected == 1:
+                self.window.switch_view("maze")
+                self.window.view.game.restart_game()
+                self.window.view._init_ui_config()
+                self.window.view._sync_character_positions()
+                self.window.switch_view("menu")
+
+            self.selected = 0

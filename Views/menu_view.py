@@ -6,7 +6,9 @@ from helpers.draw import draw_rect
 
 
 class Menu(View):
-    def __init__(self, screen: pygame.Surface, window: Any) -> None:
+    def __init__(
+        self, screen: pygame.Surface, window: Any
+    ) -> None:
 
         self.screen = screen
         self.window = window
@@ -74,7 +76,10 @@ class Menu(View):
                 index
             )
 
-    def handle_event(self, event: pygame.event.Event) -> Any:
+    def handle_event(
+        self, event: pygame.event.Event
+    ) -> Any:
+
         if event.key in (pygame.K_w, pygame.K_UP):
             self.selected = (self.selected - 1) % len(self.buttons)
 
