@@ -19,7 +19,6 @@ class MazeUI(View):
 
         self.assets_init()
         self._init_ui_config()
-        self._sync_character_positions()
 
         self.font = pygame.font.Font(
             None, size=int(self.hud_h * 0.6)
@@ -35,17 +34,15 @@ class MazeUI(View):
             pygame.K_DOWN: "down",
             pygame.K_s: "down"
         }
-        self.game_result: Any = None
 
-        self.cheat_codes = {
-            "freeze": [pygame.K_c, pygame.K_t],
-            "pass_through": [pygame.K_c, pygame.K_p],
-            "skip_level": [pygame.K_c, pygame.K_s]
+        self.cheat_keys = {
+            pygame.K_c: "c",
+            pygame.K_t: "t",
+            pygame.K_p: "p",
+            pygame.K_n: "n",
         }
-        self._cheat_max_len = max(
-            len(code) for code in self.cheat_codes.values()
-        )
-        self.cheat_buffer: list = []
+
+        self.game_result: Any = None
 
     def assets_init(self) -> None:
         self.background = Loader.load_image(
@@ -130,6 +127,8 @@ class MazeUI(View):
         ) // 2
 
         self.start_y = self.hud_h
+
+        self._sync_character_positions()
 
     def render(self) -> None:
 
@@ -232,7 +231,9 @@ class MazeUI(View):
             self.game.pause_time()
             self.window.switch_view("pause")
 
-        self._handle_cheat_code(key.key)
+        self.game._cheat(
+            self.cheat_keys.get(key.key, ""), self._init_ui_config
+        )
 
         direction = self.events_directions.get(key.key)
 
@@ -245,7 +246,7 @@ class MazeUI(View):
         for char in self.game.characters:
             if isinstance(char, PacMan):
                 char.update(dt)
-            elif not self.game.frozen:
+            elif not self.game.is_freezed:
                 char.update(
                     dt, pacman_position, self.game.maze,
                     self.get_screen_position, char.is_scared
@@ -271,12 +272,10 @@ class MazeUI(View):
                 self.game_result = result
                 self.game.restart_game()
                 self._init_ui_config()
-                self._sync_character_positions()
                 self.window.switch_view("name")
 
             elif result.event_type == GameEventType.NEXT_LEVEL:
                 self._init_ui_config()
-                self._sync_character_positions()
 
         self._player_movement()
 
@@ -308,30 +307,3 @@ class MazeUI(View):
         self.game.player_move(
             new_x, new_y, screen_x, screen_y
         )
-
-    def _skip_level(self) -> None:
-        if self.game.level_index + 1 >= len(self.game.levels):
-            return None
-        result = self.game._load_next_level()
-
-        if result.event_type == GameEventType.GAME_OVER:
-            self.game_result = result
-
-        self._init_ui_config()
-        self._sync_character_positions()
-
-    def _handle_cheat_code(self, key: int) -> None:
-        self.cheat_buffer.append(key)
-        self.cheat_buffer = self.cheat_buffer[-self._cheat_max_len:]
-
-        for name, code in self.cheat_codes.items():
-            if self.cheat_buffer[-len(code):] == code:
-                if name == "freeze":
-                    self.game.toggle_cheat_freeze()
-                elif name == "pass_through":
-                    self.game.toggle_pass_through()
-                elif name == "skip_level":
-                    self._skip_level()
-
-                self.cheat_buffer = []
-                break

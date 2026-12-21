@@ -31,8 +31,11 @@ class MazeCore:
         self.game_over = False
 
         self.level_index: int = 0
-        self.frozen = False
-        self.pass_through = False
+
+        self.cheat_keys = {"t", "p", "n"}
+        self.pre_cheat = False
+        self.is_freezed = False
+        self.is_passable = False
 
         self._load_level(self.levels[self.level_index])
         self.pause_time()
@@ -65,9 +68,10 @@ class MazeCore:
 
         self.chasing_until: float | None = None
         self.was_chasing = False
-        self.frozen = False
-        self.pass_through = False
         self.dead_until: dict[Ghosts, float] = {}
+        self.pre_cheat = False
+        self.is_freezed = False
+        self.is_passable = False
 
     def _init_characters(self) -> None:
 
@@ -285,6 +289,9 @@ class MazeCore:
             if ghost.is_dead:
                 continue
 
+            if self.is_passable:
+                continue
+
             dx = ghost.visual_x - pacman_x
             dy = ghost.visual_y - pacman_y
             distance = math.sqrt(dx * dx + dy * dy)
@@ -299,13 +306,12 @@ class MazeCore:
                     self.eaten_ghosts.append(ghost)
                     continue
 
-                if not self.pass_through:
-                    self.hearts -= 1
-                    if self.hearts <= 0:
-                        self.game_over = True
-                    else:
-                        self.reset_game()
-                    return "hit"
+                self.hearts -= 1
+                if self.hearts <= 0:
+                    self.game_over = True
+                else:
+                    self.reset_game()
+                return "hit"
 
         return "eat" if self.eaten_ghosts else None
 
@@ -459,16 +465,6 @@ class MazeCore:
 
         self.dead_until[ghost] = time.monotonic() + 5
 
-    def toggle_cheat_freeze(self) -> None:
-        self.frozen = not self.frozen
-        if self.frozen:
-            self.pause_time()
-        else:
-            self.resume_time()
-
-    def toggle_pass_through(self) -> None:
-        self.pass_through = not self.pass_through
-
     def _update_dead_ghosts(self) -> None:
         """Bring back any ghost who is 5 second dead timer has completed"""
         now = time.monotonic()
@@ -479,3 +475,36 @@ class MazeCore:
         for ghost in revived:
             ghost.set_dead(False)
             del self.dead_until[ghost]
+
+    def _freeze_ghosts_time(self) -> None:
+        if self.is_freezed:
+            self.resume_time()
+            self.is_freezed = False
+        else:
+            self.pause_time()
+            self.is_freezed = True
+
+    def _pass_through_ghosts(self) -> None:
+        if self.is_passable:
+            self.is_passable = False
+        else:
+            self.is_passable = True
+
+    def _cheat(self, key: str, method: Any = None) -> None:
+
+        if key == "c":
+            self.pre_cheat = True
+            return
+        elif key not in self.cheat_keys:
+            self.pre_cheat = False
+            return
+
+        if self.pre_cheat and key == "t":
+            self._freeze_ghosts_time()
+        elif self.pre_cheat and key == "p":
+            self._pass_through_ghosts()
+        elif self.pre_cheat and key == "n":
+            self._load_next_level()
+            method()
+
+        self.pre_cheat = False
