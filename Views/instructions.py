@@ -157,7 +157,7 @@ class Instructions(View):
         self.cheat_mode = [
             ("C + T", "Used to freeze Ghosts and the time"),
             ("C + P", "Used to Pass through the Ghosts"),
-            ("C + S", "Used to Skip the current level")
+            ("C + N", "Used to Skip the current level")
         ]
 
     def render(self) -> None:

@@ -66,27 +66,39 @@ class MazeUI(View):
             )
             character.sync_visual_position(screen_x, screen_y)
 
-    def _draw_game_states(self) -> None:
+    def get_state_texts(self) -> list[str]:
+        score_text = str(self.game.score)
+
+        if len(score_text) >= 9:
+            score_text = "+999999999"
+
         score = self.font.render(
-            f"SCORE: {self.game.score}", True, self.text_color
+            f"SCORE: {score_text}", True, self.text_color
         )
+
         level = self.font.render(
             f"LEVEL: {self.game.level}", True, self.text_color
         )
+
+        time_str = str(self.game.get_remaining_time())
+
+        if len(time_str) >= 9:
+            time_str = "+999999999"
+
         time = self.font.render(
-            f"TIME: {self.game.get_remaining_time()}", True, self.text_color
-        )
-        lives = self.font.render(
-            "LIVES:", True, self.text_color
+            f"TIME: {time_str}", True, self.text_color
         )
 
-        texts = [score, level, time]
+        return [score, level, time]
+
+    def _draw_game_states(self) -> None:
+
+        texts = self.get_state_texts()
 
         available_width = self.game.width * self.cell_size
         total_text_width = sum(text.get_width() for text in texts)
 
-        number_of_gaps = len(texts) - 1
-        gap = max(0, (available_width - total_text_width) // number_of_gaps)
+        gap = (available_width - total_text_width) // (len(texts) - 1)
 
         x = self.start_x
         y = self.start_y - self.hud_h * 0.70
@@ -95,19 +107,36 @@ class MazeUI(View):
             self.screen.blit(text, (x, y))
             x += text.get_width() + gap
 
+        lives = self.font.render(
+            "LIVES:", True, self.text_color
+        )
         y = self.start_y + (self.game.height * self.cell_size) + 20
         self.screen.blit(lives, (self.start_x, y))
 
         y -= (self.hurt_image.get_height() * 0.34)
-        x = (
-                self.start_x + lives.get_width() -
-                self.hurt_image.get_width() * 0.20
-            )
+        x = self.start_x + (lives.get_width() * 0.80)
+
 
         for _ in range(self.game.hearts):
             self.screen.blit(self.hurt_image, (x, y))
             x += self.hurt_image.get_width() * 0.3
-            self.screen
+
+        self._draw_cheat_state()
+
+    def _draw_cheat_state(self) -> None:
+        text = ""
+        if self.game.is_passable:
+            text += "GHOSTES PASSABLE"
+        if self.game.is_freezed:
+            text += " + TIME IS FREEZED"
+
+        if text:
+            text = "CHEAT MODE: " + text 
+            text_surf = self.font.render(text, True, self.text_color)
+            x = (self.screen.get_width() // 2) - (text_surf.get_width() // 2)
+            y = self.start_y + (self.game.height * self.cell_size) + 20
+
+            self.screen.blit(text_surf, (x, y))
 
     def _init_ui_config(self) -> None:
 
@@ -152,7 +181,9 @@ class MazeUI(View):
 
                 self._draw_wall(cell, x, y)
 
-    def _draw_wall(self, cell: int, x: int, y: int) -> None:
+    def _draw_wall(
+        self, cell: int, x: int, y: int
+    ) -> None:
 
         if cell & self.game.NORTH:
             draw_line(
@@ -197,7 +228,9 @@ class MazeUI(View):
         for x, y in self.game.super_gums_pos:
             self._draw_gum(x, y, self.super_gum_image)
 
-    def _draw_gum(self, x: int, y: int, image: pygame.Surface) -> None:
+    def _draw_gum(
+        self, x: int, y: int, image: pygame.Surface
+    ) -> None:
 
         screen_x, screen_y = self.get_screen_position(
             x, y,
@@ -240,7 +273,9 @@ class MazeUI(View):
         if direction:
             self.game.pacman.set_direction(direction)
 
-    def update(self, dt: float) -> Any:
+    def update(
+        self, dt: float
+    ) -> Any:
         pacman_position = self.game.pacman.get_position()
 
         for char in self.game.characters:
@@ -252,7 +287,6 @@ class MazeUI(View):
                     self.get_screen_position, char.is_scared
                 )
 
-        """Update the following stats with the correct event type"""
         result = self.game.update_stats()
 
         if result:
