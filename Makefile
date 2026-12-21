@@ -1,5 +1,5 @@
 run: install
-	uv run pac_man.py game_config.json
+	uv run pac-man.py game_config.json
 
 install:
 	uv sync
@@ -11,3 +11,5 @@ lint:
 	flake8 .
 	mypy . --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs --exclude=resourses
 
+debug:
+	uv run -m pdb pac-man.py game_config.json
