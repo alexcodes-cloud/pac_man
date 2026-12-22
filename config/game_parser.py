@@ -6,16 +6,34 @@ from config.default_config import default_values
 
 
 class Config_Parser:
+    """Parses and validates the game's JSON configuration file"""
     @staticmethod
     def Print_Warning(msg: str) -> None:
+        """Print a config parsing warning using rich
+
+        Args:
+            msg: The warning message to display
+        """
+
         rich.print(
             f"[red]Parse Warning: {msg}[/red]", end="\n\n"
         )
 
     @staticmethod
     def parse_config(file: str = "") -> dict:
-        """
-            Parsing the file content and fill missing values or keys
+        """Load, validate, and fill in defaults for the game config file
+
+        Args:
+            file: Path to the JSON configuration file to load
+
+        Returns:
+            The fully validated configuration dict, guaranteed to
+            contain a valid content
+
+        Raises:
+            ParseError: If no file path was given.
+            ValueError: If the file can't be read or isn't valid JSON
+                (raised by ``Loader.load_commented_json``)
         """
 
         if not file:

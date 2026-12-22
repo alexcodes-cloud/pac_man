@@ -12,6 +12,8 @@ from mazegenerator import MazeGenerator
 
 
 class MazeCore:
+    """A manager for all gameplay rules and states for the pac-man game.
+    """
 
     NORTH = 0b0001
     EAST = 0b0010
@@ -19,6 +21,12 @@ class MazeCore:
     WEST = 0b1000
 
     def __init__(self, config: dict) -> None:
+        """Initialize the game engine from a valid config dict
+
+        Args:
+            config: The parsed and validated game configuration
+                    produced by ``Config_Parser.parse_config``
+        """
         self.config = config
         self.score_config = config.get("score", {})
         self.player_config = config.get("player", {})
@@ -41,6 +49,11 @@ class MazeCore:
         self.pause_time()
 
     def _load_level(self, level: dict) -> None:
+        """Load a the maze level's, resets characters, pac-gums and timer.
+
+        Args:
+            level: A single level's config dict used to know the level structure
+        """
         self.level_name = level.get("level")
         self.width: int = level.get("width") or 0
         self.height: int = level.get("height") or 0
@@ -74,6 +87,8 @@ class MazeCore:
         self.is_passable = False
 
     def _init_characters(self) -> None:
+        """Create Pac-Man and the four ghosts at their starting corners
+        """
 
         pacman_x = (
             self.width // 2 - 1
@@ -139,6 +154,7 @@ class MazeCore:
         }
 
     def _init_pacgums(self) -> None:
+        """place pac-gums across the maze, place super-pacgums in the corners"""
 
         self.super_gums_pos = set()
         self.gums_pos = set()
@@ -181,6 +197,18 @@ class MazeCore:
     def player_move(
         self, new_x: int, new_y: int, next_target_x: int, next_target_y: int
     ) -> bool:
+        """Attempt to move Pac-Man one cell, respecting walls and bounds
+
+        Args:
+            new_x: Target grid column
+            new_y: Target grid row
+            next_target_x: Target pixel x-coordinate to animate toward
+            next_target_y: Target pixel y-coordinate to animate toward
+
+        Returns:
+            ``True`` if the move was valid and started
+            ``False`` if blocked by a wall or out of bounds
+        """
 
         old_x, old_y = self.pacman.get_position()
 
@@ -213,6 +241,8 @@ class MazeCore:
         return True
 
     def _eat_gums(self) -> None:
+        """Consume a pacgum or super-pacgum at Pac-Man's current cell"""
+
         if self.pacman.moving:
             return
 
@@ -230,26 +260,22 @@ class MazeCore:
             self.chasing_until = time.monotonic() + 5
 
     def is_won(self) -> bool:
+        """Check whether every pacgum and super-pacgum has been eaten
+
+        Returns:
+            ``True`` if the current level is cleared, ``False`` otherwise.
+        """
         return self.pacman.eat == self.gums_total
 
-    def get_remaining_gums(self) -> int:
-        """get the remaining time in seconds for the game"""
-        return (
-            len(self.gums_pos) +
-            len(self.super_gums_pos)
-        )
-
     def pause_time(self) -> None:
-        """
-            pause_started variable filled with the current
-            time the game stoped at
-        """
+        """Pause the level timer by storing the current time"""
+
         if self.pause_started is None:
             self.pause_started = time.monotonic()
 
     def resume_time(self) -> None:
         """
-            Resume the game timer after a pause
+            Resume the level timer after a pause
         """
         if self.pause_started is not None:
             paused_duration = time.monotonic() - self.pause_started
@@ -257,9 +283,8 @@ class MazeCore:
             self.pause_started = None
 
     def get_remaining_time(self) -> int:
-        """
-            Return the remaining gameplay time in seconds excluding paused time
-        """
+        """Compute the remaining gameplay time for the current level"""
+
         current_time = (
             self.pause_started
             if self.pause_started is not None
@@ -271,11 +296,28 @@ class MazeCore:
         return max(0, int(self.time_limit - elapsed))
 
     def is_time_over(self) -> bool:
-        """track the time is it over or not, True if over False if not"""
+        """Check whether the current level time limit has been reached
+
+        Returns:
+            ``True`` if no time remains, ``False`` otherwise.
+        """
+
         return self.get_remaining_time() <= 0
 
     def check_ghost_lose(self) -> str | None:
-        """checking for all ghost characters if you got ate by them"""
+        """Check Pac-Man's position against every ghost for a collision.
+
+        A collision with a scared ghost eats that ghost; a collision
+        with a non-scared ghost costs a life (unless pass-through cheat
+        is active) and either ends the game or resets positions.
+        Dead ghosts and when ``is_passable`` is active, all ghosts are
+        ignored for collision purposes.
+
+        Returns:
+            ``"hit"`` if Pac-Man was caught by a non scared ghost
+            ``"eat"`` if at least one scared ghost was eaten this frame
+            ``None`` if nothing happened.
+        """
 
         pacman_x = self.pacman.visual_x
         pacman_y = self.pacman.visual_y
@@ -316,8 +358,8 @@ class MazeCore:
         return "eat" if self.eaten_ghosts else None
 
     def reset_game(self) -> None:
-        """reset all characters to there original position
-        + quick note: told you to add the target stuffs i added them now"""
+        """reset all characters to there original positions"""
+
         characters: list[tuple[Any, tuple[int, int]]] = [
             (self.pacman, self.start_positions["pacman"]),
             (self.Pinky, self.start_positions["pinky"]),
@@ -340,7 +382,17 @@ class MazeCore:
         self.pacman.next_direction = "start"
 
     def _can_move(self, new_x: int, new_y: int) -> bool:
-        """Check whether Pac-Man can move to the target cell."""
+        """Check whether Pac-Man can move to the target cell
+
+        Args:
+            new_x: grid column
+            new_y: grid row
+
+        Returns:
+            ``True`` if the target cell is in bounds and not blocked by
+                a wall on the side Pac-Man would be crossing
+            ``False`` otherwise
+        """
 
         old_x, old_y = self.pacman.get_position()
 
@@ -364,6 +416,14 @@ class MazeCore:
         return not (current_cell & wall)
 
     def _load_next_level(self) -> GameEvent:
+        """Advance to the next level, or end the game if none remain
+
+        Returns:
+            ``GameEvent`` of type ``NEXT_LEVEL`` if another level was
+            loaded
+            ``GAME_OVER`` (with a congratulations message) if
+            the player has cleared the final level
+        """
         self.level_index += 1
 
         if self.level_index < len(self.levels):
@@ -378,6 +438,13 @@ class MazeCore:
         )
 
     def update_stats(self) -> GameEvent | None:
+        """Advance game state by one frame and report what happened
+
+        Returns:
+            ``GameEvent`` describing a game over, hit, ghost-eaten, or
+            next-level event happened
+            ``None`` if nothing happened on this frame
+        """
         if self.game_over:
             return GameEvent(
                 GameEventType.GAME_OVER,
@@ -420,7 +487,8 @@ class MazeCore:
         return None
 
     def restart_game(self) -> None:
-        """Reset the Game to the first level"""
+        """Reset the whole game back to the first level"""
+
         self.level_index = 0
         self._load_level(self.levels[self.level_index])
         self.score = 0
@@ -429,21 +497,34 @@ class MazeCore:
         self.pause_time()
 
     def is_chasing(self) -> bool:
-        """check if the ghosts must start running from you or not"""
+        """Check whether ghosts should currently running from Pac-Man
+
+        Returns:
+            ``True`` if a super-pacgum's 5-second effect is still
+            active
+            ``False`` otherwise.
+        """
         return (
             self.chasing_until is not None
             and time.monotonic() < self.chasing_until
         )
 
     def set_ghosts_images(self, is_chasing: bool = False) -> None:
+        """Set the scared/normal image state on every ghost
+
+        Args:
+            is_chasing: If ``True`` every ghost is switched to its
+                scared image;
+                        If ``False`` every ghost is switched back
+                to its normal sprite.
+        """
         for ghost in self.characters[1:]:
             if isinstance(ghost, Ghosts):
                 ghost.set_scared(is_chasing)
 
     def _update_ghost_images(self) -> None:
-        """
-            Swap ghost images one time, on the start or the end of the chasing
-        """
+        """Swap ghost images, on a chase state change"""
+
         currently_chasing = self.is_chasing()
 
         if currently_chasing != self.was_chasing:
@@ -451,6 +532,13 @@ class MazeCore:
             self.was_chasing = currently_chasing
 
     def _eat_ghost(self, ghost: Ghosts) -> None:
+        """Sends the ghost back to its home corner, marks it dead (so it
+        stops moving and ignores further collisions), and starts a
+        5 second respawn timer for it.
+
+        Args:
+            ghost: The ghost that was just eaten
+        """
         self.score += self.score_config.get("ghost", 0)
 
         home_x, home_y = self.ghost_homes[ghost]
@@ -466,7 +554,7 @@ class MazeCore:
         self.dead_until[ghost] = time.monotonic() + 5
 
     def _update_dead_ghosts(self) -> None:
-        """Bring back any ghost who is 5 second dead timer has completed"""
+        """Revive any ghost whose 5 second dead timer has completed"""
         now = time.monotonic()
         revived = [
             ghost for ghost, revive_at in self.dead_until.items()
@@ -477,6 +565,7 @@ class MazeCore:
             del self.dead_until[ghost]
 
     def _freeze_ghosts_time(self) -> None:
+        """Toggle the "freeze" cheat, pausing or resuming the level timer"""
         if self.is_freezed:
             self.resume_time()
             self.is_freezed = False
@@ -485,13 +574,21 @@ class MazeCore:
             self.is_freezed = True
 
     def _pass_through_ghosts(self) -> None:
+        """Toggle the "pass through" cheat, disabling ghost collisions"""
         if self.is_passable:
             self.is_passable = False
         else:
             self.is_passable = True
 
     def _cheat(self, key: str, method: Any = None) -> None:
+        """Process a single keypress
 
+        Args:
+            key: The key just pressed (ex: ``"c"``, ``"t"``,
+                ``"p"``, ``"n"``).
+            method: A callable function used after advancing to the next level
+                via the ``c + n`` skip level cheat (to resync the UI)
+        """
         if key == "c":
             self.pre_cheat = True
             return
