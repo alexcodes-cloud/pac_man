@@ -14,4 +14,15 @@ lint:
 debug:
 	uv run -m pdb pac-man.py game_config.json
 
-.PHONY: run install clean lint debug
+build:
+	uv run pyinstaller \
+    --clean \
+    --noconfirm \
+    --name PacMan \
+    --windowed \
+    --onedir \
+    --add-data "assets:assets" \
+    --add-data "game_config.json:." \
+    pac-man.py
+
+.PHONY: run install clean lint debug build
