@@ -25,4 +25,4 @@ def draw_rect(
 ) -> None:
 
     for row in range(y, y + h):
-        draw_line(surface, (x, row), (x + w - 1, row), color)
+        draw_line(surface, (x, row), (x + w, row), color)

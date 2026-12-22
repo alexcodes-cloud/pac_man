@@ -59,10 +59,11 @@ class Menu(View):
         )
 
         text_surface = self.font.render(text, True, self.text_color)
-        text_rect = text_surface.get_rect(
-            center=(x + self.button_width // 2, y + self.button_height // 2)
-        )
-        self.screen.blit(text_surface, text_rect)
+
+        x += (self.button_width - text_surface.get_width()) // 2
+        y += (self.button_height - text_surface.get_height()) // 2
+
+        self.screen.blit(text_surface, (x, y))
 
     def draw(self) -> None:
         self.screen.blit(self.background, (0, 0))
@@ -78,11 +79,10 @@ class Menu(View):
 
     def handle_event(
         self, event: pygame.event.Event
-    ) -> Any:
+    ) -> None:
 
         if event.key in (pygame.K_w, pygame.K_UP):
             self.selected = (self.selected - 1) % len(self.buttons)
-
         elif event.key in (pygame.K_s, pygame.K_DOWN):
             self.selected = (self.selected + 1) % len(self.buttons)
 
