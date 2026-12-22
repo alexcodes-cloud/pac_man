@@ -9,9 +9,18 @@ from backend.events import GameEventType
 
 
 class MazeUI(View):
+    """Displays the maze and manages its game view."""
     def __init__(
         self, screen: pygame.Surface, config: dict, window: Any
     ) -> None:
+        """
+            Set up the maze view and initialize the game.
+
+            Args:
+                screen: Surface used to draw the game.
+                config: Configuration used to create the game.
+                window: Window that manages view switching.
+        """
 
         self.screen = screen
         self.window = window
@@ -45,6 +54,8 @@ class MazeUI(View):
         self.game_result: Any = None
 
     def assets_init(self) -> None:
+        """Load the images used by the maze view."""
+
         self.background = Loader.load_image(
             "assets/maze/game_background.png"
         )
@@ -58,6 +69,8 @@ class MazeUI(View):
         self.hurt_image = Loader.load_image("assets/maze/hurt.png")
 
     def _sync_character_positions(self) -> None:
+        """Update character visual positions to match their game positions."""
+
         for character in self.game.characters:
             screen_x, screen_y = self.get_screen_position(
                 character.x, character.y,
@@ -67,6 +80,12 @@ class MazeUI(View):
             character.sync_visual_position(screen_x, screen_y)
 
     def get_state_texts(self) -> list[pygame.Surface]:
+        """
+            Create surfaces for the score, level, and remaining time.
+
+            Returns:
+                list[pygame.Surface]: Text surfaces for the current game state.
+        """
         score_text = str(self.game.score)
 
         if len(score_text) >= 9:
@@ -92,6 +111,7 @@ class MazeUI(View):
         return [score, level, time]
 
     def _draw_game_states(self) -> None:
+        """Draw the score, level, time, lives, and cheat status."""
 
         texts = self.get_state_texts()
 
@@ -123,6 +143,8 @@ class MazeUI(View):
         self._draw_cheat_state()
 
     def _draw_cheat_state(self) -> None:
+        """Draw the active cheat mode status, if any."""
+
         text = ""
         if self.game.is_passable:
             text += "GHOSTES PASSABLE"
@@ -140,6 +162,7 @@ class MazeUI(View):
             self.screen.blit(text_surf, (x, y))
 
     def _init_ui_config(self) -> None:
+        """Set the maze layout and HUD display settings."""
 
         self.wall_color: str = "#0690EC"
         self.text_color: str = "#B8DCE2"
@@ -161,6 +184,7 @@ class MazeUI(View):
         self._sync_character_positions()
 
     def render(self) -> None:
+        """Draw the background, maze, items, characters, and game status."""
 
         self.screen.blit(self.background, (0, 0))
 
@@ -170,6 +194,7 @@ class MazeUI(View):
         self._draw_game_states()
 
     def _draw_maze(self) -> None:
+        """Draw the maze walls."""
 
         for row in range(self.game.height):
 
@@ -185,6 +210,14 @@ class MazeUI(View):
     def _draw_wall(
         self, cell: int, x: int, y: int
     ) -> None:
+        """
+            Draw the walls marked in a maze cell.
+
+            Args:
+                cell: Maze cell wall data.
+                x: Cell's horizontal screen position.
+                y: Cell's vertical screen position.
+        """
 
         if cell & self.game.NORTH:
             Drawer.draw_line(
@@ -215,6 +248,8 @@ class MazeUI(View):
             )
 
     def _draw_characters(self) -> None:
+        """Draw the game characters."""
+
         for character in self.game.characters:
             self.screen.blit(
                 character.image,
@@ -222,6 +257,7 @@ class MazeUI(View):
             )
 
     def _draw_pacgums(self) -> None:
+        """Draw regular and super pacgums."""
 
         for x, y in self.game.gums_pos:
             self._draw_gum(x, y, self.gum_image)
@@ -232,6 +268,14 @@ class MazeUI(View):
     def _draw_gum(
         self, x: int, y: int, image: pygame.Surface
     ) -> None:
+        """
+            Draw a gum image centered in its maze cell.
+
+            Args:
+                x: Gum's horizontal maze position.
+                y: Gum's vertical maze position.
+                image: Gum image to draw.
+        """
 
         screen_x, screen_y = self.get_screen_position(
             x, y,
@@ -248,6 +292,18 @@ class MazeUI(View):
         image_w: int,
         image_h: int
     ) -> tuple[int, int]:
+        """
+            Convert a maze position to a centered screen position.
+
+            Args:
+                x: Horizontal maze position.
+                y: Vertical maze position.
+                image_w: Image width in pixels.
+                image_h: Image height in pixels.
+
+            Returns:
+                tuple[int, int]: Image's screen coordinates.
+        """
 
         screen_x = self.start_x + x * self.cell_size
         screen_y = self.start_y + y * self.cell_size
@@ -260,6 +316,15 @@ class MazeUI(View):
     def handle_event(
         self, key: pygame.event.Event
     ) -> Any:
+        """
+            Handle keyboard input for pausing, cheats, and movement.
+
+            Args:
+                key: Keyboard event to process.
+
+            Returns:
+                Any: The result of handling the event, if applicable.
+        """
 
         if key.key == pygame.K_ESCAPE:
             self.game.pause_time()
@@ -277,6 +342,15 @@ class MazeUI(View):
     def update(
         self, dt: float
     ) -> Any:
+        """
+            Update characters and game state for a frame.
+
+            Args:
+                dt: Time elapsed since the previous update.
+
+            Returns:
+                Any: The result of the game state update, if applicable.
+        """
         pacman_position = self.game.pacman.get_position()
 
         for char in self.game.characters:
@@ -315,6 +389,7 @@ class MazeUI(View):
         self._player_movement()
 
     def _player_movement(self) -> None:
+        """Move Pac-Man when it is ready to enter the next maze cell."""
         pacman = self.game.pacman
 
         if pacman.moving:

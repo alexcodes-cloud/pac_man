@@ -6,9 +6,18 @@ from helpers.draw import Drawer
 
 
 class PauseMenu(View):
+    """Displays pause options and handles pause menu input."""
+
     def __init__(
         self, screen: pygame.Surface, window: Any
     ) -> None:
+        """
+            Set up the pause menu buttons and display settings.
+
+            Args:
+                screen: Surface used to draw the pause menu.
+                window: Window that manages view switching.
+        """
         self.background = Loader.load_image(
             image_path="assets/pause_menu/pause_menu_background.png"
         )
@@ -41,10 +50,14 @@ class PauseMenu(View):
         self.text_color = "white"
 
     def render(self) -> None:
+        """Draw the pause menu background and buttons."""
+
         self.screen.blit(self.background)
         self.draw_buttons()
 
     def draw_buttons(self) -> None:
+        """Draw the pause menu buttons and highlight the selected option."""
+
 
         for index, button in enumerate(self.buttons):
             x = self.center_x
@@ -69,6 +82,12 @@ class PauseMenu(View):
             self.screen.blit(text, (x, y))
 
     def handle_event(self, event: pygame.event.Event) -> None:
+        """
+            Handle menu navigation and pause menu selections.
+
+            Args:
+                event: Keyboard event to process.
+        """
 
         if event.key in (pygame.K_w, pygame.K_UP):
             self.selected = (self.selected - 1) % len(self.buttons)

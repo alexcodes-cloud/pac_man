@@ -6,10 +6,18 @@ from helpers.draw import Drawer
 
 
 class Menu(View):
+    """Displays the main menu and handles menu selection."""
+
     def __init__(
         self, screen: pygame.Surface, window: Any
     ) -> None:
+        """
+            Set up the menu buttons and display settings.
 
+            Args:
+                screen: Surface used to draw the menu.
+                window: Window that manages view switching.
+        """
         self.screen = screen
         self.window = window
         self.width = screen.get_width()
@@ -41,11 +49,23 @@ class Menu(View):
         self.text_color = (255, 255, 255)
 
     def render(self) -> None:
+        """Draw the menu."""
+
         self.draw()
 
     def draw_button(
             self, text: str, x: int, y: int, index: int
     ) -> None:
+        """
+            Draw a menu button and its label.
+
+            Args:
+                text: Label displayed on the button.
+                x: Button's horizontal position.
+                y: Button's vertical position.
+                index: Button index used to determine selection styling.
+        """
+
         fill_color = (
             self.selected_color if self.selected == index
             else self.background_color
@@ -66,6 +86,8 @@ class Menu(View):
         self.screen.blit(text_surface, (x, y))
 
     def draw(self) -> None:
+        """Draw the background and all menu buttons."""
+
         self.screen.blit(self.background, (0, 0))
 
         for index, text in enumerate(self.buttons):
@@ -80,6 +102,12 @@ class Menu(View):
     def handle_event(
         self, event: pygame.event.Event
     ) -> None:
+        """
+            Handle menu navigation and button selection.
+
+            Args:
+                event: Keyboard event to process.
+        """
 
         if event.key in (pygame.K_w, pygame.K_UP):
             self.selected = (self.selected - 1) % len(self.buttons)
