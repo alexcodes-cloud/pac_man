@@ -27,7 +27,7 @@ class PauseMenu(View):
         self.width = screen.get_width()
         self.height = screen.get_height()
 
-        self.buttons = ["RESUME GAME", "MAIN MENU"]
+        self.buttons = ["RESUME GAME", "MAIN MENU", "EXIT"]
 
         self.button_width = 250
         self.button_height = 75
@@ -109,5 +109,8 @@ class PauseMenu(View):
                 self.window.view._init_ui_config()
                 self.window.view._sync_character_positions()
                 self.window.switch_view("menu")
+
+            elif self.selected == 2:
+                self.window.switch_view("exit")
 
             self.selected = 0
