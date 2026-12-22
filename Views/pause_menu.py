@@ -58,7 +58,6 @@ class PauseMenu(View):
     def draw_buttons(self) -> None:
         """Draw the pause menu buttons and highlight the selected option."""
 
-
         for index, button in enumerate(self.buttons):
             x = self.center_x
             y = self.start_y + index * (self.button_height + self.gap)

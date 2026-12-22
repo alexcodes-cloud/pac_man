@@ -14,7 +14,8 @@ class GameManager:
 
     def __init__(self, config_file: str) -> None:
         """
-            Initialize Pygame, load configuration, build views, and start the game.
+            Initialize Pygame, load configuration,
+            build views, and start the game.
 
             Args:
                 config_file: Path to the game configuration file.

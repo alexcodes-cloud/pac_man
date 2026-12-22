@@ -52,7 +52,8 @@ class MazeCore:
         """Load a the maze level's, resets characters, pac-gums and timer.
 
         Args:
-            level: A single level's config dict used to know the level structure
+            level: A single level's config dict
+                used to know the level structure
         """
         self.level_name = level.get("level")
         self.width: int = level.get("width") or 0
@@ -154,7 +155,9 @@ class MazeCore:
         }
 
     def _init_pacgums(self) -> None:
-        """place pac-gums across the maze, place super-pacgums in the corners"""
+        """place pac-gums across the maze,
+        place super-pacgums in the corners
+        """
 
         self.super_gums_pos = set()
         self.gums_pos = set()

@@ -137,7 +137,7 @@ class Instructions(View):
             rules_text_y += 40
 
     def _init_text(self) -> None:
-        """Initialize the description, controls, rules, and cheat sheet text."""
+        """Initialize the description, controls, rules, and cheat sheet text"""
 
         self.description = [
             "Pac-Man is a maze game where your goal is to collect",

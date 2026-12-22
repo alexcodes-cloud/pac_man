@@ -56,8 +56,8 @@ class LeaderBoard(View):
             Load and validate leaderboard data from the file.
 
             Returns:
-                dict: Valid player names and their scores, or an empty dictionary
-                    if the data cannot be loaded.
+                dict: Valid player names and their scores,
+                or an empty dictionary if the data cannot be loaded.
         """
         try:
             loded = Loader.load_commented_json(self.file)
