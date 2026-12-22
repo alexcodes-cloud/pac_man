@@ -1,8 +1,4 @@
-game_ending:
-    fix the congrat_message
+Team:
+    write the doc str for each part (Views, pac_man, game_manger == is mine)
 
-Others:
-    remove the forbid function from the main menu
-
-at the end:
-    add the doc-str
+    make the game publishable
