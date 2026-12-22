@@ -2,7 +2,7 @@ import pygame
 from .View import View
 from typing import Any
 from helpers.loder import Loader
-from helpers.draw import draw_line
+from helpers.draw import Drawer
 
 
 class Instructions(View):
@@ -170,16 +170,16 @@ class Instructions(View):
         x1, y1 = self.screen.get_width() // 2, self.start_y
         x2, y2 = x1, self.screen.get_height() - self.start_y
 
-        draw_line(
+        Drawer.draw_line(
             self.screen, (x1, y1), (x2, y2), '#269EFF'
         )
 
-        draw_line(
+        Drawer.draw_line(
             self.screen, (x1+1, y1),
             (x2+1, y2), '#5882A6'
         )
 
-        draw_line(
+        Drawer.draw_line(
             self.screen, (x1-1, y1),
             (y1, y2), '#5882A6'
         )

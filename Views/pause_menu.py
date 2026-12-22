@@ -2,7 +2,7 @@ from .View import View
 import pygame
 from helpers.loder import Loader
 from typing import Any
-from helpers.draw import draw_rect
+from helpers.draw import Drawer
 
 
 class PauseMenu(View):
@@ -56,7 +56,7 @@ class PauseMenu(View):
                 else self.background_color
             )
 
-            draw_rect(
+            Drawer.draw_rect(
                 self.screen, x, y,
                 self.button_width, self.button_height, color
             )

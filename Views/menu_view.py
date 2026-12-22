@@ -2,7 +2,7 @@ import pygame
 from typing import Any
 from Views.View import View
 from helpers.loder import Loader
-from helpers.draw import draw_rect
+from helpers.draw import Drawer
 
 
 class Menu(View):
@@ -51,7 +51,7 @@ class Menu(View):
             else self.background_color
         )
 
-        draw_rect(
+        Drawer.draw_rect(
             self.screen,
             x, y,
             self.button_width, self.button_height,

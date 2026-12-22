@@ -2,7 +2,7 @@ import pygame
 from typing import Any
 from Views.View import View
 from helpers.loder import Loader
-from helpers.draw import draw_line
+from helpers.draw import Drawer
 from characters.player import PacMan
 from backend.maze_logic import MazeCore
 from backend.events import GameEventType
@@ -187,28 +187,28 @@ class MazeUI(View):
     ) -> None:
 
         if cell & self.game.NORTH:
-            draw_line(
+            Drawer.draw_line(
                 self.screen, (x, y),
                 (x + self.cell_size, y),
                 self.wall_color
             )
 
         if cell & self.game.WEST:
-            draw_line(
+            Drawer.draw_line(
                 self.screen, (x, y),
                 (x, y + self.cell_size),
                 self.wall_color
             )
 
         if cell & self.game.SOUTH:
-            draw_line(
+            Drawer.draw_line(
                 self.screen, (x, y + self.cell_size),
                 (x + self.cell_size, y + self.cell_size),
                 self.wall_color
             )
 
         if cell & self.game.EAST:
-            draw_line(
+            Drawer.draw_line(
                 self.screen, (x + self.cell_size, y),
                 (x + self.cell_size, y + self.cell_size),
                 self.wall_color
