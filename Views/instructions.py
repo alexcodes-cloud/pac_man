@@ -6,8 +6,16 @@ from helpers.draw import Drawer
 
 
 class Instructions(View):
+    """Displays the game instructions, controls, rules, and cheat sheet."""
 
     def __init__(self, screen: pygame.Surface, window: Any) -> None:
+        """
+            Set up the instructions view.
+
+            Args:
+                screen: Surface used to draw the view.
+                window: Window that manages view switching.
+        """
         self.screen = screen
         self.window = window
         self.background_image = Loader.load_image(
@@ -27,6 +35,7 @@ class Instructions(View):
         self._init_text()
 
     def draw_right_side(self) -> None:
+        """Draw the controls and cheat sheet on the right side."""
         start_x = self.left_half_w + 30
         start_y = self.start_y + 10
 
@@ -89,7 +98,8 @@ class Instructions(View):
             start_y += 28
 
     def draw_left_side(self) -> None:
-        """Description:"""
+        """Draw the description and rules on the left side."""
+
         des_text = self.section_title_font.render(
             "DESCRIPTION", True, self.section_title_color
         )
@@ -108,7 +118,6 @@ class Instructions(View):
             self.screen.blit(des_text, (text_x, des_text_y))
             des_text_y += 40
 
-        """rules"""
         rules_start_y = des_text_y + 20
 
         rules_titile = self.section_title_font.render(
@@ -128,6 +137,7 @@ class Instructions(View):
             rules_text_y += 40
 
     def _init_text(self) -> None:
+        """Initialize the description, controls, rules, and cheat sheet text."""
 
         self.description = [
             "Pac-Man is a maze game where your goal is to collect",
@@ -161,12 +171,16 @@ class Instructions(View):
         ]
 
     def render(self) -> None:
+        """Draw the background, divider, and instruction sections."""
+
         self.screen.blit(self.background_image)
         self._draw_spliter()
         self.draw_left_side()
         self.draw_right_side()
 
     def _draw_spliter(self) -> None:
+        """Draw the vertical divider between the instruction sections."""
+
         x1, y1 = self.screen.get_width() // 2, self.start_y
         x2, y2 = x1, self.screen.get_height() - self.start_y
 
@@ -185,6 +199,15 @@ class Instructions(View):
         )
 
     def handle_event(self, event: pygame.event.Event) -> Any:
+        """
+            Handle keyboard input for the instructions view.
+
+            Args:
+                event: Pygame event to process.
+
+            Returns:
+                Any: The result of handling the event, if applicable.
+        """
         if event.type == pygame.KEYDOWN:
             if event.key == pygame.K_ESCAPE:
                 self.window.switch_view("menu")

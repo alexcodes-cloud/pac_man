@@ -2,28 +2,35 @@ import pygame
 
 
 class View:
-    """
-        Inerface that should evry view in the game follow.
-    """
+    """Base class that defines the methods each game view should implement."""
 
     def __init__(self, screen: pygame.Surface) -> None:
+        """
+            Initialize the view with a surface for drawing.
+
+            Args:
+                screen: Surface used to draw the view.
+        """
         self.screen = screen
 
     def render(self) -> None:
-        """
-            Method That render the current View for the GameManger.
-        """
+        """Draw the current view."""
         ...
 
     def handle_event(self, event: pygame.Event) -> None:
         """
-            Handle the received event base on the curent.
+            Handle an event for the current view.
+
+            Args:
+                event: Event to process.
         """
         ...
 
     def update(self, dt: float) -> None:
         """
-            Update the View state evry dt
-            dt = delta time = time of processing evry single frame
+            Update the view state.
+
+            Args:
+                dt: Time elapsed since the previous update.
         """
         ...

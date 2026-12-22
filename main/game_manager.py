@@ -10,10 +10,15 @@ from Views.pause_menu import PauseMenu
 
 
 class GameManager:
-    """Manage game logic and view switching."""
+    """Sets up the game, manages views, and runs the main loop."""
 
     def __init__(self, config_file: str) -> None:
+        """
+            Initialize Pygame, load configuration, build views, and start the game.
 
+            Args:
+                config_file: Path to the game configuration file.
+        """
         pygame.init()
 
         self.screen = pygame.display.set_mode(size=(1280, 720))
@@ -25,6 +30,8 @@ class GameManager:
         self.run()
 
     def _build_views(self) -> None:
+        """Create the game views and store them by name."""
+
         menu = Menu(self.screen, self)
         leaderboard = LeaderBoard(
             self.screen,
@@ -49,6 +56,12 @@ class GameManager:
         name.ui_result = maze
 
     def switch_view(self, view_name: str) -> None:
+        """
+            Switch to a named view or stop the game when asked to exit.
+
+            Args:
+                view_name: Name of the view to display, or "exit".
+        """
         if view_name in self.VIEWS:
             self.view = self.VIEWS[view_name]
 
@@ -59,6 +72,10 @@ class GameManager:
             self.running = False
 
     def run(self) -> None:
+        """
+            Run the main game loop, processing events
+            and updating the view.
+        """
         self.running = True
 
         previous_time = time.perf_counter()
