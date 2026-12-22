@@ -22,6 +22,7 @@ build:
     --windowed \
     --onedir \
     --add-data "assets:assets" \
+    --add-data "characters/images:characters/images" \
     --add-data "game_config.json:." \
     pac-man.py
 
