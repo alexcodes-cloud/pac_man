@@ -1,4 +1,4 @@
-run: install
+run:
 	uv run pac-man.py game_config.json
 
 install:
@@ -13,3 +13,5 @@ lint:
 
 debug:
 	uv run -m pdb pac-man.py game_config.json
+
+.PHONY: run install clean lint debug

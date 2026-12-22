@@ -204,7 +204,8 @@ class Ghosts:
             Swap images between normal and running image and track ghost state
         """
         self.is_scared = is_scared
-        self.image = self.scared_image if is_scared else self.normal_image
+        if not self.is_dead:
+            self.image = self.scared_image if is_scared else self.normal_image
         if not is_scared:
             self.flee_target = None
 
