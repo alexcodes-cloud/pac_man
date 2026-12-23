@@ -76,7 +76,7 @@ Wipes `__pycache__`, `.mypy_cache`.
 | Esc | Back to previous screen / quit |
 | C + T | Cheat: freeze ghosts & timer |
 | C + P | Cheat: pass through ghosts |
-| C + S | Cheat: skip current level |
+| C + N | Cheat: skip current level |
 
 ## Resources
 

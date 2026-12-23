@@ -1,5 +1,6 @@
 import rich
 from typing import Any
+from pathlib import Path
 from helpers.loder import Loader
 from errors.errors import ParseError
 from config.default_config import default_values
@@ -36,10 +37,18 @@ class Config_Parser:
                 (raised by ``Loader.load_commented_json``)
         """
 
-        if not file:
-            raise ParseError("Config file didn't received !")
+        if file.split(".")[-1] != "json":
+            raise ParseError(
+                "'config file name' must end with .json :("
+            )
 
-        file_content: dict[str, Any] = Loader.load_commented_json(file)
+        if not Path(file).is_file():
+            raise ParseError("Config file is not found")
+
+        try:
+            file_content: dict[str, Any] = Loader.load_commented_json(file)
+        except ValueError:
+            file_content = dict()
 
         """highscore_filename"""
         default_hs = default_values["highscore_filename"]

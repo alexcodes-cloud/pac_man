@@ -186,8 +186,7 @@ class MazeCore:
             if (x, y) not in reserved
         ]
 
-        count = self.pacgums_count
-
+        count = min(len(available_cells), self.pacgums_count)
         self.gums_pos = set(
             random.sample(available_cells, count)
         )
