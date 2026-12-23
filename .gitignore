@@ -222,3 +222,4 @@ pyrightconfig.json
 *.whl
 mlx-2.2
 highscores.json
+test.py
